@@ -116,6 +116,28 @@ function init() {
   let datHash = '';
   const cacheKey = (cmd, args) => (engineHash && datHash) ? [engineHash, datHash, cmd, JSON.stringify(args)].join('|') : null;
 
+  // ---- results shipped with the page for the built-in systems (scripts/precompute_vis3d.cjs),
+  // used only when the database text matches the one they were computed from; line endings are
+  // normalised so the Windows checkout and the served copy agree. Both systems have a single
+  // anion, so the Chi weight cannot change them and is not part of the key.
+  let shipped = null, shippedHash = '';
+  const TYPED = { Float32Array, Float64Array, Int32Array, Uint32Array };
+  function decodeMesh(enc) {
+    const m = {};
+    for (const [k, v] of Object.entries(enc)) {
+      if (k === 'labels' || v === null) { m[k] = v; continue; }
+      const bin = atob(v.b64), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      m[k] = new TYPED[v.type](bytes.buffer);
+    }
+    return m;
+  }
+  async function shippedGet(cmd, args) {
+    if (!shipped) shipped = fetch('./vis3d_precomputed.json').then(r => r.ok ? r.json() : null).catch(() => null);
+    const s = await shipped, e = s && shippedHash && s.entries[[shippedHash, cmd, JSON.stringify(args)].join('|')];
+    return e ? { mesh: decodeMesh(e.mesh), seconds: e.seconds } : null;
+  }
+
   // ---- the scene -------------------------------------------------------------------
   let renderer;
   try {
@@ -409,7 +431,8 @@ function init() {
   let lastSectionNote = '';
   async function computeSection(T, gen) {
     const args = { T, latticeN: 40, zPerKelvin: zpk };
-    let r = await cacheGet(cacheKey('section', args)), cached = !!r;
+    let r = await shippedGet('section', args), from = r ? 'precomputed' : '';
+    if (!r) { r = await cacheGet(cacheKey('section', args)); from = r ? 'saved' : ''; }
     if (!r) {
       sayTimed('quick', 'Section at ' + tLab(T), 'section');
       r = await ask('section', args);
@@ -423,7 +446,7 @@ function init() {
     sectionT = T;
     world.add(section);
     setLegend(); render();
-    lastSectionNote = 'Section at ' + tLab(T) + (cached ? ' ready (saved)' : ' ready (' + fmt(r.seconds) + ')');
+    lastSectionNote = 'Section at ' + tLab(T) + ' ready (' + (from || fmt(r.seconds)) + ')';
     sayDone('quick', lastSectionNote);
   }
 
@@ -458,18 +481,19 @@ function init() {
     const steps = [{ latticeN: 12, xTol: 5e-3, label: 'coarse' }, { latticeN: 24, xTol: 2e-3, label: 'refined' }];
     const argsOf = s => ({ tLo: sys.tLo, tHi: sys.tHi, nTemps: Math.ceil((sys.tHi - sys.tLo) / 50) + 1,
       latticeN: s.latticeN, xTol: s.xTol, zPerKelvin: zpk });
-    const show = (r, s, cached) => {
+    const show = (r, s, from) => {
       if (liquidus) world.remove(liquidus);
       liquidus = meshFrom(r.mesh, 0.9, clipBox.checked);
       world.add(liquidus);
       setLegend(); render();
-      return 'Surface ready, ' + s.label + (cached ? ' (saved)' : ' (' + fmt(r.seconds) + ')');
+      return 'Surface ready, ' + s.label + ' (' + (from || fmt(r.seconds)) + ')';
     };
     let first = 0;
     for (let i = steps.length - 1; i >= 0; i--) {
-      const hit = await cacheGet(cacheKey('liquidus', argsOf(steps[i])));
+      let hit = await shippedGet('liquidus', argsOf(steps[i])), from = 'precomputed';
+      if (!hit) { hit = await cacheGet(cacheKey('liquidus', argsOf(steps[i]))); from = 'saved'; }
       if (gen !== generation) return;
-      if (hit) { sayDone('surface', show(hit, steps[i], true)); first = i + 1; break; }
+      if (hit) { sayDone('surface', show(hit, steps[i], from)); first = i + 1; break; }
     }
     for (let i = first; i < steps.length; i++) {
       const s = steps[i];
@@ -503,7 +527,7 @@ function init() {
     try {
       say('quick', 'Loading the database…');
       const text = await loadText(sys.dat);
-      [datHash] = await Promise.all([digest(text), engineVersion()]);
+      [datHash, shippedHash] = await Promise.all([digest(text), digest(text.replace(/\r\n/g, '\n')), engineVersion()]);
       await Promise.all([ask('load', { text }, 'quick'), ask('load', { text }, 'slow')]);
       if (gen !== generation) return;
       await Promise.all([wantQuick('section', sys.tDef), computeLiquidus(gen)]);

@@ -3381,7 +3381,8 @@ const GUIDE_TIPS = {
     steps.forEach(s => { const li = document.createElement(steps.length > 1 ? 'li' : 'div');
                          li.textContent = s; ol.appendChild(li); });
     const off = document.createElement('div'); off.className = 'guide-off';
-    off.textContent = 'These notes come from the ? switch at the top of the page; turn it off to hide them.';
+    off.textContent = 'These notes come from the ? switch at the top of the page; turn it off to hide them. '
+      + 'Hover over a control to see what it does, or on a phone press and hold it.';
     box.append(t, ol, off);
     h.after(box);
   }
@@ -3396,7 +3397,7 @@ const GUIDE_TIPS = {
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on);
     btn.dataset.tip = on
-      ? 'Guide is on: step-by-step notes in each section, and help on the controls (hover, or tap on a phone). Click to turn it off.'
+      ? 'Guide is on: step-by-step notes in each section, and help on the controls (hover, or press and hold on a phone). Click to turn it off.'
       : 'Guide is off. Click to show step-by-step notes and help on the controls for first-time users.';
     if (!on && window.pageTip) window.pageTip.hide();
   }

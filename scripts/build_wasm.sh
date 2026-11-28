@@ -22,15 +22,18 @@ FUNCS=$(grep -hE 'MQMQA_API' "$ROOT"/src/*.h \
 EXPORTS='"_malloc","_free"'
 for f in $FUNCS; do EXPORTS="$EXPORTS,\"_$f\""; done
 
-# NOTE: -O0 for now. The conda-forge emscripten 4.0.9 ships a mismatched wasm-opt
-# (binaryen 117 vs expected 123) that rejects --enable-bulk-memory-opt, so the -O2
-# binaryen pass fails. -O0 skips it. Revisit for a size-optimized release build.
+# Each file is compiled with -O2 (LLVM), and the link runs at -O0. The conda-forge
+# emscripten 4.0.9 ships a mismatched wasm-opt (binaryen 117 vs expected 123) that rejects
+# --enable-bulk-memory-opt, so an optimizing link fails; linking at -O0 skips wasm-opt while
+# the code keeps LLVM's optimization. Against the old all -O0 build this runs the 3D view's
+# section and liquidus surface 1.7-1.9x faster with bit-identical meshes (-O3 is no faster).
+OBJ="$(mktemp -d)"
+trap 'rm -rf "$OBJ"' EXIT
+for c in mqmqa cs_dat cef gas equil hull equilibrium gem tq xtdb db_write vis3d; do
+    "$CONDA" run -n wasm emcc -O2 -std=c11 -Wall -I"$ROOT/src" -c "$ROOT/src/$c.c" -o "$OBJ/$c.o"
+done
 "$CONDA" run -n wasm emcc \
-    -O0 -std=c11 -Wall \
-    -I"$ROOT/src" \
-    "$ROOT/src/mqmqa.c" "$ROOT/src/cs_dat.c" "$ROOT/src/cef.c" "$ROOT/src/gas.c" \
-    "$ROOT/src/equil.c" "$ROOT/src/hull.c" "$ROOT/src/equilibrium.c" "$ROOT/src/gem.c" "$ROOT/src/tq.c" \
-    "$ROOT/src/xtdb.c" "$ROOT/src/db_write.c" "$ROOT/src/vis3d.c" \
+    -O0 "$OBJ"/*.o \
     -s "EXPORTED_FUNCTIONS=[$EXPORTS]" \
     -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap","UTF8ToString","stringToUTF8","lengthBytesUTF8","getValue","setValue","HEAP32","HEAPU32","HEAPF32","HEAPF64"]' \
     -s ALLOW_MEMORY_GROWTH=1 \

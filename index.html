@@ -77,6 +77,26 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
               border:1px solid transparent; color:var(--ink); padding:.38rem .55rem; border-radius:6px;
               cursor:pointer; font-size:var(--fs-sm); }
   .gasr-opt:hover, .gasr-opt:focus-visible { border-color:var(--line); }
+  .gasr-head { padding:.3rem .55rem .4rem; font-size:var(--fs-xs); color:var(--muted); line-height:1.35; }
+  /* first-time guide: numbered steps at the top of each section and hover help on the controls,
+     shown while the ? toggle is on */
+  #guide-toggle.on { border-color:var(--brand); color:var(--brand); font-weight:700; }
+  .guide-steps { display:none; margin:.2rem 0 1.3rem; padding:.8rem 1rem; border:1px dashed var(--brand);
+                 border-radius:8px; background:var(--field); font-size:var(--fs-sm); line-height:1.45; }
+  body.guide-on .guide-steps { display:block; }
+  .guide-steps .guide-title { font-weight:600; color:var(--brand); }
+  .guide-steps ol { margin:.3rem 0 0; padding-left:1.3rem; }
+  .guide-steps li { margin:.12rem 0; }
+  .guide-steps .guide-off { margin-top:.35rem; font-size:var(--fs-xs); color:var(--muted); }
+  body.guide-on [data-guide]:hover { outline:1px dashed var(--brand); outline-offset:2px; }
+  /* a long preset name must not widen the page on a phone */
+  .bld-ctl-row label { min-width:0; max-width:100%; }
+  .bld-ctl-row select { max-width:100%; }
+  /* on a phone the header buttons take their own row under the title instead of widening the page */
+  @media (max-width: 600px) {
+    header.hero { flex-wrap:wrap; justify-content:flex-start; gap:.5rem; }
+    header.hero .hero-left { flex:1 0 100%; }
+  }
   .gasr-opt.on { border-color:var(--brand); font-weight:600; }
   .tip { position:absolute; z-index:50; width:19rem; padding:.5rem .65rem; border-radius:8px;
          background:var(--card); color:var(--ink); border:1px solid var(--brand);
@@ -90,6 +110,18 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   .rdecl-opt { position:relative; }
   .rdecl-lab { margin-right:.6rem; }
   .rdecl-opt .tip { left:0; bottom:calc(100% + .45rem); }
+  /* on a narrow screen a header menu spans the screen under its button (top is set when it
+     opens), and a choice's explanation opens below it instead of off the left edge */
+  @media (max-width: 600px) {
+    .gasr-menu { position:fixed; left:.75rem; right:.75rem; width:auto; }
+    .gasr-opt .tip { right:auto; left:0; top:calc(100% + .3rem); width:auto; max-width:100%; }
+  }
+  /* touch screens cannot hover: every choice shows its explanation under its label */
+  @media (hover: none) {
+    .gasr-menu { max-height:70vh; overflow-y:auto; }
+    .gasr-opt .tip, .rdecl-opt .tip { display:block; position:static; width:auto; max-width:none;
+      margin-top:.2rem; padding:0; border:0; box-shadow:none; background:none; color:var(--muted); }
+  }
   .rnote-box { margin-top:.75rem; padding:.55rem .7rem; background:var(--field);
                border:1px solid var(--line); border-radius:8px; }
   .rnote-box[hidden] { display:none; }
@@ -99,9 +131,10 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
                 color:var(--muted); letter-spacing:.02em; margin-bottom:.4rem; }
 
   .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-          padding:1.1rem 1.15rem; box-shadow:0 1px 2px var(--shadow); margin:1rem 0; }
+          padding:1.5rem 1.6rem; box-shadow:0 1px 2px var(--shadow); margin:1.75rem 0; }
   .card h2 { font-size:var(--fs-xs); text-transform:uppercase; letter-spacing:.06em;
-             color:var(--muted); margin:0 0 .85rem; font-weight:600; }
+             color:var(--muted); margin:0 0 1.1rem; font-weight:600; }
+  @media (max-width: 600px) { .card { padding:1.15rem 1rem; margin:1.25rem 0; } }
 
   .row { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; }
   .row[hidden] { display:none; }
@@ -226,6 +259,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   .tern-tlab { display:flex; gap:.55rem; align-items:center; color:var(--muted);
                font-size:var(--fs-sm); }
   .tern-tlab b { font-family:var(--font-mono); color:var(--ink); min-width:4.2rem; }
+  .tern-tlab { max-width:100%; }
+  .tern-tlab input[type=range] { min-width:0; flex:1 1 auto; }
   .tern-live { margin-top:.8rem; padding-top:.7rem; border-top:1px dashed var(--line);
                font-size:var(--fs-sm); color:var(--muted); max-width:none; }
   .tern-live b { color:var(--brand); }
@@ -301,6 +336,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
              text-transform:none; letter-spacing:.005em; color:var(--ink); }
   .card { border-width:2px; }
   .wrap p, .bld-caution, .tern-note, .bld-note { text-align:justify; hyphens:auto; }
+  /* justified lines open wide gaps between words on a phone-width column */
+  @media (max-width: 600px) { .wrap p, .bld-caution, .tern-note, .bld-note { text-align:left; } }
   button, .theme-toggle, .seg, .chip, .tern-badge, input, select, textarea,
   .swatch, code { border-radius:0 !important; }
 </style>
@@ -319,6 +356,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
          and how much of each. No code to write and nothing to install; everything runs in your
          browser and nothing is uploaded. Reads ChemSage .dat, Thermo-Calc .tdb, .utdb and .xtdb files.</p>
     </div>
+    <button class="theme-toggle" id="guide-toggle" type="button" aria-pressed="true"
+            aria-label="Guide for first-time users">?</button>
     <button class="theme-toggle" id="tunit-toggle" type="button"
             aria-label="Toggle temperature unit" title="Temperature unit"></button>
     <div class="gasr" id="gasr">
@@ -335,7 +374,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
             aria-label="Toggle light and dark background" title="Toggle light / dark"></button>
   </header>
 
-  <div class="card">
+  <div class="card" id="loadcard">
     <h2>1 &middot; Load a thermodynamic database</h2>
     <div class="row">
       <label class="filebtn">Choose a .dat, .tdb, .utdb, or .xtdb file
@@ -399,7 +438,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   </div>
 
   <div id="results" class="hidden">
-    <div class="card">
+    <div class="card" id="syscard">
       <h2>System</h2>
       <dl class="kv">
         <dt>Elements</dt><dd id="els"></dd>
@@ -410,7 +449,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       </dl>
     </div>
 
-    <div class="card">
+    <div class="card" id="pairscard">
       <h2>Pair energies vs temperature</h2>
       <label class="temp">Temperature
         <input type="range" id="temp" min="500" max="3000" step="1" value="1873">
@@ -425,7 +464,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         loaded database.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="meltcard">
       <h2>What is in my melt?</h2>
       <p class="muted" style="margin:0 0 .8rem">
         Pick the components (the oxide or salt end members), set their mole fractions and a
@@ -466,7 +505,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="pdcard">
       <h2>Phase diagram</h2>
       <p class="muted" style="margin:0 0 .9rem">
         Pick a binary join between two end members of the loaded database. The engine
@@ -870,6 +909,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
 
 </div>
 
+<script src="./tips.js"></script>
 <script src="./hephaestus.js?v=37810e02785d"></script>
 <script>
 let api = null, db = 0, phase = 0, nPairs = 0, catNames = [], anNames = [];
@@ -902,6 +942,21 @@ const R_DECLARE_TIPS = [
   'The exact SI value (CODATA 2018), used by NASA and Cantera gas data. Declares that this '
     + 'database was assessed with 8.314462618; saving it records the value.',
 ];
+// The header menus (R, chi, database) open on hover with a mouse and on a tap on a touch screen.
+// A tap also sends mouse-style events, so only a real mouse opens on hover; otherwise the
+// hover would open the menu and the tap's click close it again. On a narrow screen the menu
+// spans the screen under its button.
+function headerMenu(box, btn, menu){
+  const open = on => {
+    box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on);
+    if (on && window.innerWidth <= 600) menu.style.top = (btn.getBoundingClientRect().bottom + 6) + 'px';
+  };
+  box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(true); });
+  box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') open(false); });
+  btn.addEventListener('click', () => open(!box.classList.contains('open')));
+  document.addEventListener('click', e => { if (!box.contains(e.target)) open(false); });
+  return open;
+}
 function rOption(cls, label, tip){
   const b = document.createElement('button');
   b.type = 'button'; b.className = cls;
@@ -3206,19 +3261,158 @@ window.onTUnit(()=>{ if(pdResult) drawDiagram(); });
     btn.classList.toggle('forced', m !== 0);
     btn.title = 'Gas constant: ' + R_CHOICES[m].label;
   }
-  const open = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
-  box.addEventListener('mouseenter', () => open(true));
-  box.addEventListener('mouseleave', () => open(false));
-  btn.addEventListener('click', () => open(!box.classList.contains('open')));
-  document.addEventListener('click', e => { if (!box.contains(e.target)) open(false); });
+  const open = headerMenu(box, btn, menu);
   sync();
+})();
+
+// First-time guide. While the ? toggle is on (the default until a visitor turns it off), each
+// section opens with numbered steps and the main controls explain themselves on hover. The
+// choice is remembered in this browser.
+const GUIDE_STEPS = {
+  loadcard: ['Start here: every calculator below works on the database you load.', [
+    'Press one of the green buttons to load an open database (slag, salt, alloy or steel), or choose a file of your own.',
+    'Wait for the line beside the buttons to say what loaded; the sections below then fill in.',
+    'Optional: save the loaded database in another format with the buttons that appear.']],
+  syscard: ['What the loaded database contains.', [
+    'Nothing to set here: read the elements, the liquid (solution) phase, its cations and anions, and the solid compounds.']],
+  pairscard: ['The building blocks of the melt model.', [
+    'Drag the temperature slider.',
+    'Read the Gibbs energy of each cation-anion pair at that temperature; the melt is a mixture of these pairs.']],
+  meltcard: ['Ask what is present at one composition and temperature.', [
+    'Tick the components (end members) you want in the melt.',
+    'Choose mole fraction or wt%, then type the amount of each.',
+    'Set the temperature.',
+    'Press Solve equilibrium: the answer lists the phases present, how much of each, and the liquid\'s own details.']],
+  pdcard: ['Draw a two-component phase diagram.', [
+    'Pick end member A and end member B (and the shared ion, when asked).',
+    'Set the temperature range and the composition window.',
+    'Press Generate diagram.',
+    'Move over the diagram to read it; tap to pin a point. Optional: overlay measured points, or run a Scheil solidification at one composition.']],
+  terncard: ['A precomputed map of the built-in iron-magnesium silicate slag.', [
+    'Choose Liquidus projection or Isothermal section (the slider sets the section temperature).',
+    'Move over the triangle to read a composition and its phase.',
+    'Click a point to solve the equilibrium there; each click is numbered and listed below.']],
+  crystcard: ['Which silicate crystallizes first from a steel slag, precomputed.', [
+    'Move over the triangle to read a composition, its first crystallizing phase and its liquidus.',
+    'Tap to keep a point in the numbered list below.']],
+  livecard: ['A three-component phase diagram solved live for the loaded database.', [
+    'Pick a system, or load a three-cation database above and it appears here.',
+    'Set the temperature with the slider.',
+    'Press Compute at this temperature.',
+    'Move over the diagram to read the stable phases; tap to pin a point to the list.']],
+  vis3dcard: ['The liquidus as a 3D surface, temperature as height.', [
+    'Pick a system and press Start the 3D view; the status line shows what is running and the time left.',
+    'Drag to turn the view and scroll to zoom.',
+    'Move the temperature slider and release: the section at that temperature is drawn in the green plane.',
+    'Click a point for the engine\'s own answer there; clicks are numbered and listed.']],
+  buildercard: ['Build a simple eutectic diagram from your own numbers.', [
+    'Choose the number of components and a preset to start from.',
+    'Change each component\'s melting point and heat of fusion, and the interaction W, with the sliders.',
+    'Watch the diagram and the eutectic move; press Save this eutectic to keep a result.']],
+  gascard: ['Equilibrium of a hot gas of C, H, O and N species.', [
+    'Type the moles of each element, or press a preset.',
+    'Set the temperature and the pressure.',
+    'Press Compute. Optional: tick real gas, or couple the gas to iron, wustite and graphite.']],
+  slaggascard: ['The gas a molten FeO-SiO2 slag sits under at iron saturation.', [
+    'Drag the silica slider.',
+    'Pick a temperature.',
+    'Read the FeO activity and the CO2/CO ratio of the gas in balance with it.']],
+  xtdbcard: ['Binary diagrams from third-generation XTDB files.', [
+    'Press an example, or choose an .xtdb file.',
+    'The diagram draws by itself; read the notes above it.',
+    'Optional: save the file in another format.']],
+  litcard: ['Ask for a database built for your system.', [
+    'Select a folder of PDFs (or individual PDFs). They are listed in your browser only and never uploaded.',
+    'Email the list it gives you to info@odinzen.io.']],
+};
+// Hover help on the controls: element id (or a selector) -> what it does.
+const GUIDE_TIPS = {
+  'file': 'Choose a database file from your computer: .dat (ChemSage), .tdb or .utdb (Thermo-Calc family), or .xtdb. It is read in this browser and never uploaded.',
+  'example': 'Load the open iron-magnesium silicate slag database that ships with this page.',
+  'temp': 'The temperature at which the pair energies below are evaluated.',
+  'compbasis': 'Choose whether the amounts below are mole fractions or weight percent.',
+  'eqT': 'The temperature of the equilibrium calculation.',
+  'solve': 'Find the phases present at this composition and temperature, and how much of each.',
+  'pdA': 'The left end of the diagram (0% B).',
+  'pdB': 'The right end of the diagram (100% B).',
+  'pdCommon': 'The ion both end members share, which fixes the join drawn.',
+  'pdTmin': 'Lowest temperature of the diagram.',
+  'pdTmax': 'Highest temperature of the diagram.',
+  'pdXmin': 'Draw only part of the composition axis, from this percentage of B.',
+  'pdXmax': '... to this percentage of B.',
+  'pdgen': 'Compute and draw the diagram in your browser. Wider ranges take longer.',
+  'scheil-x': 'The starting composition for the solidification path.',
+  'scheil-go': 'Follow the melt as it cools, with no diffusion in the solid (Scheil), next to the equilibrium path.',
+  'mode-proj': 'The first solid to crystallize at each composition, with liquidus temperatures.',
+  'mode-iso': 'Which phases are stable at one temperature; the slider picks the temperature.',
+  'live-sys': 'The three-component system to solve.',
+  'live-t': 'The temperature of the section.',
+  'live-go': 'Solve the whole diagram at this temperature. It takes a few seconds.',
+  'v3-sys': 'The three-component system to show.',
+  'v3-t': 'The temperature of the green plane; release the slider to compute the section there.',
+  'v3-clip': 'Hide the part of the surface below the plane, to see the section clearly.',
+  'v3-go': 'Start the background calculation of the 3D surface.',
+  'bld-nseg': 'How many components the diagram has (2, 3 or 4).',
+  'bld-preset': 'Start from a ready-made set of values.',
+  'bW-a': 'How strongly the components attract (negative) or repel (positive) in the liquid.',
+  'bW-b': 'How W changes with temperature.',
+  'bld-save': 'Keep this eutectic in the list below, to compare with later changes.',
+  'gas-T': 'Gas temperature.',
+  'gas-P': 'Total pressure, in atmospheres.',
+  'gas-go': 'Solve the gas equilibrium.',
+  'gas-real': 'Correct for non-ideal gas behaviour at high pressure (Peng-Robinson).',
+  'gas-couple': 'Let the gas react with iron, wustite (FeO) and graphite at one shared oxygen potential.',
+  'sg-x': 'The silica content of the slag.',
+  'sg-temp': 'The temperature of the slag and the gas.',
+  'xtdb-file': 'Choose an XTDB file from your computer; it is read in this browser only.',
+  'lit-dir': 'Pick a folder of papers; the files are listed here and never uploaded.',
+};
+(function(){
+  const btn = document.getElementById('guide-toggle'); if (!btn) return;
+  let on = true;
+  try { on = localStorage.getItem('hmqmqa-guide') !== 'off'; } catch (e) {}
+  for (const [id, [title, steps]] of Object.entries(GUIDE_STEPS)) {
+    const card = document.getElementById(id), h = card && card.querySelector('h2');
+    if (!h) continue;
+    const box = document.createElement('div'); box.className = 'guide-steps';
+    const t = document.createElement('div'); t.className = 'guide-title';
+    t.textContent = (steps.length > 1 ? 'How to use this: ' : '') + title;
+    const ol = document.createElement(steps.length > 1 ? 'ol' : 'div');
+    steps.forEach(s => { const li = document.createElement(steps.length > 1 ? 'li' : 'div');
+                         li.textContent = s; ol.appendChild(li); });
+    const off = document.createElement('div'); off.className = 'guide-off';
+    off.textContent = 'These notes come from the ? switch at the top of the page; turn it off to hide them.';
+    box.append(t, ol, off);
+    h.after(box);
+  }
+  for (const [id, tip] of Object.entries(GUIDE_TIPS)) {
+    let el = document.getElementById(id); if (!el) continue;
+    if (el.type === 'file') el = el.closest('label') || el;     // the visible part of a file picker
+    el.dataset.guide = tip;
+  }
+  // the help text itself is shown by tips.js, which reads data-guide while body.guide-on is set
+  function apply(){
+    document.body.classList.toggle('guide-on', on);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on);
+    btn.dataset.tip = on
+      ? 'Guide is on: step-by-step notes in each section, and help on the controls (hover, or tap on a phone). Click to turn it off.'
+      : 'Guide is off. Click to show step-by-step notes and help on the controls for first-time users.';
+    if (!on && window.pageTip) window.pageTip.hide();
+  }
+  btn.addEventListener('click', () => {
+    on = !on;
+    try { localStorage.setItem('hmqmqa-guide', on ? 'on' : 'off'); } catch (e) {}
+    apply();
+  });
+  apply();
 })();
 
 // Database menu: the library of shipped, in-progress and planned databases opens in its own
 // window and loads a shipped database back here through the buttons in section 1.
 (function(){ const box=document.getElementById('dbmenu'), btn=document.getElementById('dbmenu-toggle'),
       menu=document.getElementById('dbmenu-menu'); if(!box) return;
-  const open = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+  const open = headerMenu(box, btn, menu);
   const openLibrary = () => { const w = window.open('library.html', 'hmqmqa-library', 'width=1180,height=860');
                               if (w) w.focus(); else window.location.href = 'library.html'; };
   document.getElementById('more-dbs')?.addEventListener('click', openLibrary);
@@ -3234,10 +3428,6 @@ window.onTUnit(()=>{ if(pdResult) drawDiagram(); });
     b.addEventListener('click', () => { open(false); act(); });
     menu.appendChild(b);
   });
-  box.addEventListener('mouseenter', () => open(true));
-  box.addEventListener('mouseleave', () => open(false));
-  btn.addEventListener('click', () => open(!box.classList.contains('open')));
-  document.addEventListener('click', e => { if (!box.contains(e.target)) open(false); });
 })();
 
 (function(){ const root=document.documentElement, btn=document.getElementById('theme-toggle'); if(!btn) return;

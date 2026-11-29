@@ -24,8 +24,15 @@ are present and how much of each, or click any phase diagram to read the phases 
 amounts at that point. Files you load stay on your computer. A step-by-step guide for
 non-programmers is `paper/Supplementary_S1_primer.md`.
 
-To run the same page offline, serve the `web/` folder from any static web server, for
-example `cd web && python -m http.server 8123`, then open <http://localhost:8123>.
+To keep it, use the download button in the page header. **Install on this device** puts the
+calculator on a phone's home screen or a computer's desktop with its own icon, and after one
+visit it works without a connection. **Desktop app for Windows** is a small installer
+(about 8 MB, no administrator rights) for the same calculator in its own window; it opens
+.dat, .tdb, .utdb and .xtdb files with a double-click. Every figure has a **Save SVG**
+button for a vector copy to put in a paper or slides.
+
+To run the same page from your own machine, serve the `web/` folder from any static web
+server, for example `cd web && python -m http.server 8123`, then open <http://localhost:8123>.
 
 ## Getting help
 
@@ -348,6 +355,31 @@ third-party request, and the fonts are self-hosted. Serve it from any static hos
 locally:
 
     cd web && python -m http.server 8123
+
+The calculation code the page and its workers share is `web/calc_core.js`. A binary
+phase diagram's temperature columns are independent, so `web/calc_pool.js` spreads them over
+one Web Worker per spare core (`web/calc_worker.js`, each with its own engine instance) and
+falls back to the page itself when workers cannot run; the result is bit-identical either
+way. `web/svg_export.js` records each canvas's drawing commands and replays them into an SVG
+writer for the Save SVG buttons, in the light theme; phase fields painted pixel by pixel (the
+ternary maps) are embedded as an image under vector lines and labels.
+
+The page installs as an app and works offline: `web/manifest.webmanifest`, the icons in
+`web/icons/` (drawn from the favicon by `scripts/build_icons.py`), and the service worker
+`web/sw.js`, which fetches from the network first and keeps a copy for offline use.
+`web/sw.js` is generated: after adding or removing a file under `web/`, run
+`python scripts/build_offline.py` (`tests/test_offline_cache.py` fails until you do).
+`web/app_install.js` holds the header's download menu.
+
+The desktop app (`desktop/`) is the same `web/` folder in a Tauri window (Rust, using the
+WebView2 that Windows 10 and 11 already have). Build the installer with
+`python scripts/build_desktop.py`; it needs a conda env with conda-forge `rust` and `nodejs`
+(`conda create -n desktop -c conda-forge rust nodejs`) and writes
+`desktop/dist/Hephaestus-Windows-x64-setup.exe`, with the Rust libraries' license texts
+inside. Publish it, under that name, as its own release of the public repository (tag
+`desktop-v<engine version>`, not marked latest, so the engine release a paper cites stays
+the latest), and point `DESKTOP_URL` in `web/app_install.js` at that tag. The installer is
+unsigned, so Windows SmartScreen warns about an unknown publisher until it is signed.
 
 The hosted site is the `gh-pages` branch: the tracked contents of `web/` at the branch
 root, no CI and no build step. GitHub Pages serves it once enabled (Settings -> Pages ->

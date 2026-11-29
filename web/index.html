@@ -95,6 +95,13 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   .guide-steps li { margin:.12rem 0; }
   .guide-steps .guide-off { margin-top:.35rem; font-size:var(--fs-xs); color:var(--muted); }
   body.guide-on [data-guide]:hover { outline:1px dashed var(--brand); outline-offset:2px; }
+  /* numbered citations (refs.js) and the reference list */
+  .cite { white-space:nowrap; }
+  .cite a { color:var(--brand); text-decoration:none; }
+  .cite a:hover { text-decoration:underline; }
+  .reflist { margin:0; padding-left:1.8rem; font-size:var(--fs-xs); line-height:1.5; }
+  .reflist li { margin:.3rem 0; }
+  .reflist a { color:var(--brand); overflow-wrap:anywhere; }
   /* a long preset name must not widen the page on a phone */
   .bld-ctl-row label { min-width:0; max-width:100%; }
   .bld-ctl-row select { max-width:100%; }
@@ -422,14 +429,14 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         Converting a database does not change its license; convert only data you have the rights to use.</span>
     </div>
     <div class="muted" style="margin-top:.55rem; font-size:var(--fs-xs)">
-      Two dialects, one engine. <b>ChemSage .dat</b> (the FactSage, ChemApp and Thermochimica
+      Two dialects, one engine. <b>ChemSage .dat</b> <span class="cite" data-ref="eriksson1990"></span> (the FactSage, ChemApp and Thermochimica <span class="cite" data-ref="piro2013"></span>
       family) is the only format that carries the MQMQA melt model, so slags and salts live there.
-      <b>Thermo-Calc .tdb</b> (the Thermo-Calc, OpenCalphad and pycalphad family) covers alloy
+      <b>Thermo-Calc .tdb</b> (the Thermo-Calc, OpenCalphad and pycalphad family <span class="cite" data-ref="andersson2002,sundman2015,otis2017"></span>) covers alloy
       solid solution systems. The <b>.utdb</b> unified dialect, a documented open extension of
       TDB (<a href="https://github.com/odinzen/hephaestus-mqmqa-public/blob/main/docs/UNIFIED_TDB_SPEC.md">open specification</a>),
       holds both, so one file can carry an alloy, a slag and a salt together (see the
-      recycling and steelmaking demos). The open XML <b>.xtdb</b> format (Sundman et al.,
-      Calphad 90 (2025) 102849) loads here too and opens in the third-generation card below.
+      recycling and steelmaking demos). The open XML <b>.xtdb</b> format <span class="cite" data-ref="sundman2025"></span> loads here
+      too and opens in the third-generation card below.
       The sources, modeling judgments and known limits of every shipped system are in its
       PROVENANCE file in the
       <a href="https://github.com/odinzen/hephaestus-mqmqa-public/tree/main/data">open data directory</a>,
@@ -553,7 +560,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <div class="pdwrap"><canvas id="pdcanvas"></canvas></div>
         <div class="legend" id="pdlegend"></div>
         <div class="row" id="pdmeas-row">
-          <label class="filebtn ghost" title="A MOLTSA .exp file, or a CSV with one column per end member (mole fractions, headed by its formula), T or T_K or T_C, and optional type (liquidus, solidus, invariant) and reference columns. Read in this browser only.">Overlay measured points (MOLTSA .exp or .csv)
+          <label class="filebtn ghost" title="A MOLTSA .exp file, or a CSV with one column per end member (mole fractions, headed by its formula), T or T_K or T_C, and optional type (liquidus, solidus, invariant) and reference columns. Read in this browser only.">Overlay measured points (MOLTSA <span class="cite" data-ref="wilson2026"></span> .exp or .csv)
             <input type="file" id="pdmeas" accept=".exp,.EXP,.json,.JSON,.csv,.CSV,application/json,text/csv,text/plain" multiple>
           </label>
           <button class="filebtn ghost" id="pdmeas-clear" type="button" hidden>Clear measured points</button>
@@ -587,8 +594,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <h2>Ternary phase diagram &middot; FeO&ndash;MgO&ndash;SiO<sub>2</sub><span class="tern-badge">assessed</span></h2>
     <p class="tern-note">Liquidus projection of the open FeO&ndash;MgO&ndash;SiO<sub>2</sub> slag
       database, with the primary crystallizing phase of each field and the liquidus isotherms. It is
-      calculated on the refined equilibrium hull of the 3D view, checked with pycalphad, and
-      reproduces the topology of Bowen and Schairer (1935). The map is calculated in advance for this
+      calculated on the refined equilibrium hull of the 3D view, checked with pycalphad <span class="cite" data-ref="otis2017"></span>, and
+      reproduces the topology of Bowen and Schairer (1935) <span class="cite" data-ref="bowen1935"></span>. The map is calculated in advance for this
       built-in database only. Other and uploaded systems are solved by the live ternary diagram below.</p>
     <div class="tern-ctl">
       <div class="seg" role="tablist">
@@ -640,8 +647,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       stoichiometric compounds, and takes the lower convex hull to find which phases coexist. A
       three-cation database loaded above appears here and replaces the built-in demos. The built-in
       FeO&ndash;MgO&ndash;SiO<sub>2</sub> slag reproduces the assessed section above (checked with
-      pycalphad), and the CaO&ndash;Al<sub>2</sub>O<sub>3</sub>&ndash;SiO<sub>2</sub> demo is anchored to
-      45 published silica activities (Knudsen effusion and gas equilibrium).</p>
+      pycalphad <span class="cite" data-ref="otis2017"></span>), and the CaO&ndash;Al<sub>2</sub>O<sub>3</sub>&ndash;SiO<sub>2</sub> demo is anchored to
+      45 published silica activities (Knudsen effusion <span class="cite" data-ref="zaitsev1997"></span> and gas equilibrium <span class="cite" data-ref="kay1960"></span>).</p>
     <div class="tern-ctl">
       <label>System
         <select id="live-sys">
@@ -768,8 +775,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <h2>Gas equilibrium &middot; NASA polynomials<span class="tern-badge">gas engine</span></h2>
     <p class="tern-note">The ideal gas equilibrium of C, H, O and N species at a chosen temperature
       and pressure, solved in your browser from an open NASA polynomial database (the format of the
-      combustion community, used by NASA CEA and GRI-Mech). From the moles of each element you start
-      with, the engine obtains the equilibrium gas, in agreement with Cantera to one part in a million.
+      combustion community, used by NASA CEA <span class="cite" data-ref="mcbride2002"></span> and GRI-Mech <span class="cite" data-ref="smith1999"></span>). From the moles of each element you start
+      with, the engine obtains the equilibrium gas, in agreement with Cantera <span class="cite" data-ref="goodwin2025"></span> to one part in a million.
       With <b>couple to condensate</b> ticked, the same calculation holds the gas and a steelmaking
       condensate (graphite, wustite FeO, iron) at one shared oxygen potential. A reducing gas then
       reduces FeO to iron and an oxidizing one keeps it as FeO, in agreement with Cantera's own
@@ -783,7 +790,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <label>T <span id="gasT-unit">(K)</span> <input type="number" id="gas-T" value="1800" min="300" max="6000" step="50" style="width:5.5rem"></label>
       <label>P (atm) <input type="number" id="gas-P" value="1" min="0.01" step="0.1" style="width:5rem"></label>
       <button id="gas-go" type="button" class="seg-btn on" style="border-radius:8px">Calculate</button>
-      <label style="font-size:var(--fs-sm)"><input type="checkbox" id="gas-real"> real gas (Peng-Robinson)</label>
+      <label style="font-size:var(--fs-sm)"><input type="checkbox" id="gas-real"> real gas (Peng-Robinson <span class="cite" data-ref="peng1976"></span>)</label>
       <label style="font-size:var(--fs-sm)"><input type="checkbox" id="gas-couple"> couple to condensate (Fe/FeO/C)</label>
       <span id="gas-msg" class="muted"></span>
     </div>
@@ -805,7 +812,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       assessed FeO-SiO<sub>2</sub> slag held at iron saturation, the engine gives the FeO activity, and the
       gas engine converts it into the CO&#8322;/CO ratio of the gas above the melt. Adding silica lowers
       the FeO activity, so a more reducing gas is needed to keep iron from oxidizing, as in slag-gas
-      equilibration measurements. The pure FeO limit is the iron-wustite buffer, within 1% of Cantera.</p>
+      equilibration measurements. The pure FeO limit is the iron-wustite buffer, within 1% of Cantera <span class="cite" data-ref="goodwin2025"></span>.</p>
     <div class="row" style="gap:1.1rem; align-items:flex-end; flex-wrap:wrap">
       <label style="flex:1; min-width:14rem"><span id="sg-slabel">SiO&#8322; content x(SiO&#8322;)</span>
         <input type="range" id="sg-x" min="20" max="550" value="200" style="width:100%">
@@ -822,8 +829,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
 
   <div class="card" id="xtdbcard">
     <h2>Third-generation diagram &middot; XTDB<span class="tern-badge">3rd-gen</span></h2>
-    <p class="tern-note">A separate reader for the open XML <b>XTDB</b> format (Sundman et al.,
-      Calphad 90 (2025) 102849), which the CALPHAD community is standardizing on. It assembles
+    <p class="tern-note">A separate reader for the open XML <b>XTDB</b> format <span class="cite" data-ref="sundman2025"></span>, which the
+      CALPHAD community is standardizing on. It assembles
       <b>third-generation</b> Gibbs energies valid down to absolute zero, with an Einstein heat capacity
       term in place of the old polynomial and a two-state description of the liquid, so one function
       spans cryogenic to superheated temperatures. It is a distinct engine from the .dat and .tdb
@@ -837,7 +844,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <button class="filebtn ghost" id="xtdb-alc" type="button" data-shipped-xtdb="AlC.xtdb">Al–C example (3rd-gen, .xtdb)</button>
       <button class="filebtn ghost" id="xtdb-pbsn" type="button" data-shipped-xtdb="PbSn.xtdb">Pb–Sn example (classic, .xtdb)</button>
       <!-- /shipped-databases:xtdb -->
-      <span id="xtdb-msg" class="muted">Al&ndash;C is the third-generation assessment of He et&nbsp;al. (2021). Pb&ndash;Sn is a classic assessment written in the XTDB format.</span>
+      <span id="xtdb-msg" class="muted">Al&ndash;C is the third-generation assessment of He et&nbsp;al. (2021) <span class="cite" data-ref="he2021"></span>. Pb&ndash;Sn is a classic assessment <span class="cite" data-ref="ngai1981"></span> written in the XTDB format.</span>
     </div>
     <details class="rnote-box" id="xtdb-rnote-row" hidden>
       <summary class="rnote-head">Gas constant used for this file (advanced: open to check or change)</summary>
@@ -895,6 +902,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <div class="bld-caution" id="lit-next" hidden></div>
   </div>
 
+  <div class="card" id="refcard">
+    <h2>References</h2>
+    <ol class="reflist" id="reflist"></ol>
+  </div>
+
   <footer>
     <div class="madeby">
       <span class="oz-word"><span class="oz-odin">odin</span><span class="oz-zen">zen</span></span>
@@ -909,6 +921,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
 </div>
 
 <script src="./tips.js"></script>
+<script src="./references.js"></script>
+<script src="./refs.js"></script>
 <script src="./hephaestus.js?v=12471b9cba53"></script>
 <script src="./calc_core.js"></script>
 <script src="./calc_pool.js"></script>
@@ -927,9 +941,9 @@ const R_CHOICES = [
     + 'data. Recommended.'},
   {mode: 1, label: '8.3145 (CALPHAD)', tip: 'The convention of Thermo-Calc, pycalphad and '
     + 'OpenCalphad. Forces this value everywhere, including the gas phase.'},
-  {mode: 2, label: '8.31451 (SGTE)', tip: 'The value of the SGTE unary data and XTDB. Forces '
+  {mode: 2, label: '8.31451 (SGTE)', tip: 'The value of the SGTE unary data ' + Refs.cite('dinsdale1991') + ' and XTDB. Forces '
     + 'this value everywhere.'},
-  {mode: 3, label: '8.314462618 (exact SI)', tip: 'The exact SI value (CODATA 2018), used by '
+  {mode: 3, label: '8.314462618 (exact SI)', tip: 'The exact SI value (CODATA 2018 ' + Refs.cite('tiesinga2021') + '), used by '
     + 'NASA and Cantera gas data. Forces this value everywhere.'},
 ];
 // Declaring a database's own R uses the same labels; the tooltips say what a declaration does,
@@ -939,9 +953,9 @@ const R_DECLARE_TIPS = [
     + 'format.',
   'The convention of Thermo-Calc, pycalphad and OpenCalphad. Declares that this database was '
     + 'assessed with 8.3145; saving it records the value.',
-  'The value of the SGTE unary data and XTDB. Declares that this database was assessed with '
+  'The value of the SGTE unary data ' + Refs.cite('dinsdale1991') + ' and XTDB. Declares that this database was assessed with '
     + '8.31451; saving it records the value.',
-  'The exact SI value (CODATA 2018), used by NASA and Cantera gas data. Declares that this '
+  'The exact SI value (CODATA 2018 ' + Refs.cite('tiesinga2021') + '), used by NASA and Cantera gas data. Declares that this '
     + 'database was assessed with 8.314462618; saving it records the value.',
 ];
 // The header menus (R, chi, database) open on hover with a mouse and on a tap on a touch screen.
@@ -4184,7 +4198,8 @@ const GUIDE_TIPS = {
         +'FeO-SiO₂ slag held at iron saturation, the engine gives the FeO activity, and the gas engine converts '
         +'it into the CO₂/CO ratio of the gas above the melt. Adding silica lowers the FeO activity, so a more '
         +'reducing gas is needed to keep iron from oxidizing, as in slag-gas equilibration measurements. '
-        +'The pure FeO limit is the iron-wustite buffer, within 1% of Cantera.';
+        +'The pure FeO limit is the iron-wustite buffer, within 1% of Cantera <span class="cite" data-ref="goodwin2025"></span>.';
+      Refs.fill(note);
       lab.innerHTML='SiO₂ content x(SiO₂)';
       sl.min=20; sl.max=550; sl.step=1; sl.value=200;
       seg.style.display='inline-flex';
@@ -4192,10 +4207,12 @@ const GUIDE_TIPS = {
       title.innerHTML='Flux &harr; furnace vapor &middot; chloride fume<span class="tern-badge">coupled</span>';
       note.innerHTML='A molten salt cover fumes because its own components evaporate, each at its activity times '
         +'its pure vapor pressure. The engine gives the NaCl-KCl-MgCl₂ flux activities, and measured pure component '
-        +'vapor pressures (NaCl and KCl from NIST Antoine fits, MgCl₂ from NIST-JANAF, each reproducing its boiling '
+        +'vapor pressures (NaCl and KCl from NIST Antoine fits <span class="cite" data-ref="stull1947"></span>, MgCl₂ from NIST-JANAF '
+        +'<span class="cite" data-ref="chase1998"></span>, each reproducing its boiling '
         +'point) convert them into the fume. MgCl₂ is a fifth of the flux but only a few % of the fume, '
         +'because chlorocomplexing holds its activity far below its mole fraction. The total increases steeply with '
         +'temperature, which sets the practical fuming and metal loss limit for salt fluxing.';
+      Refs.fill(note);
       lab.innerHTML='Temperature';
       sl.min=1000; sl.max=1400; sl.step=10; sl.value=1200;
       seg.style.display='none';

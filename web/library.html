@@ -64,6 +64,14 @@
               margin:0; display:flex; align-items:baseline; gap:.6rem; }
   .shelf h2 .n { font-family:var(--font-mono); font-size:var(--fs-xs); color:var(--muted); font-weight:400; }
   .shelf .what { margin:.15rem 0 .7rem; color:var(--muted); font-size:var(--fs-sm); }
+  .cite { white-space:nowrap; }
+  .cite a { color:var(--brand); text-decoration:none; }
+  .cite a:hover { text-decoration:underline; }
+  .refs { margin-top:1.6rem; }
+  .refs h2 { font-size:var(--fs-md); margin:0 0 .4rem; }
+  .reflist { margin:0; padding-left:1.8rem; font-size:var(--fs-xs); line-height:1.5; color:var(--muted); }
+  .reflist li { margin:.3rem 0; }
+  .reflist a { color:var(--brand); overflow-wrap:anywhere; }
   /* the shelf itself: cards stand on a plank */
   .books { display:grid; grid-template-columns:repeat(auto-fill, minmax(15.5rem, 1fr)); gap:1rem;
            padding-bottom:1rem; border-bottom:6px solid var(--plank); }
@@ -129,8 +137,15 @@
   <p class="note">Progress is read from the assessment records each time this catalogue is
     rebuilt. Counts are published papers and measured values extracted with their source table and
     page. A database moves to the first shelf when it ships in the calculator.</p>
+
+  <section class="refs">
+    <h2>References</h2>
+    <ol class="reflist" id="reflist"></ol>
+  </section>
 </div>
 
+<script src="./references.js"></script>
+<script src="./refs.js"></script>
 <script>
 (function(){
   const KIND_LABEL = { slag:'Slags', salt:'Salts', alloy:'Alloys', oxide:'Oxides', reference:'Reference data' };
@@ -140,8 +155,8 @@
     { key:'reference',   title:'Reference data', what:'Pure-compound data sets that the assessed databases are built from.' },
     { key:'planned',     title:'On the list',    what:'Accepted for the open collection; assessment starts after the current work.' },
     { key:'orchid',      title:'From the SGTE collection',
-      what:'Binary datasets compiled by B. Hallstedt (Calphad 89 (2025) 102833) and distributed by ORCHID, '
-         + 'CC BY 4.0, every one the calculator reads. "Checked" means every phase agrees with pycalphad and '
+      what:'Binary datasets compiled by B. Hallstedt <span class="cite" data-ref="hallstedt2025"></span> and distributed by ORCHID <span class="cite" data-ref="arroyave2026"></span>, '
+         + 'CC BY 4.0, every one the calculator reads. "Checked" means every phase agrees with pycalphad <span class="cite" data-ref="otis2017"></span> and '
          + 'the assessment and every parameter trace to a verified publication or a stated rule; the rest are '
          + 'marked "Check before use" with what could not be traced. Checked datasets come first.' },
   ];
@@ -296,7 +311,10 @@
       const items = onShelf(s.key).filter(matches);
       const sec = el('section', 'shelf');
       const h = el('h2', null, s.title); h.appendChild(el('span', 'n', String(items.length)));
-      sec.append(h, el('p', 'what', s.what));
+      const what = el('p', 'what');
+      what.innerHTML = s.what;           // our own text, which may carry citations
+      Refs.fill(what);
+      sec.append(h, what);
       const books = el('div', 'books');
       const shown = s.key === 'orchid' ? items.slice(0, ORCHID_SHOWN) : items;
       shown.forEach(it => books.appendChild(book(it, s.key)));

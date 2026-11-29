@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Hephaestus",
+  "version": "0.8.1",
+  "identifier": "io.odinzen.hephaestus",
+  "build": {
+    "frontendDist": "../../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Hephaestus",
+        "width": 1400,
+        "height": 920,
+        "minWidth": 380,
+        "minHeight": 500
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Odinzen LLC",
+    "copyright": "Copyright (c) Odinzen LLC. Engine AGPL-3.0-only, databases CC BY-SA 4.0.",
+    "category": "Education",
+    "shortDescription": "Gibbs energy minimizer with MQMQA and open databases",
+    "license": "AGPL-3.0-only",
+    "resources": {
+      "../../LICENSE": "LICENSE.txt",
+      "THIRD_PARTY_LICENSES.txt": "THIRD_PARTY_LICENSES.txt"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      { "ext": ["dat"], "name": "ChemSage database", "description": "ChemSage thermodynamic database", "role": "Viewer" },
+      { "ext": ["tdb"], "name": "TDB database", "description": "Thermo-Calc TDB thermodynamic database", "role": "Viewer" },
+      { "ext": ["utdb"], "name": "uTDB database", "description": "Unified TDB thermodynamic database", "role": "Viewer" },
+      { "ext": ["xtdb"], "name": "XTDB database", "description": "XTDB thermodynamic database", "role": "Viewer" }
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

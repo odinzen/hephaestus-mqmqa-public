@@ -1,0 +1,20 @@
+[package]
+name = "hephaestus-desktop"
+version = "0.8.1"
+description = "Hephaestus desktop app: the browser calculator in its own window"
+authors = ["Odinzen LLC"]
+license = "AGPL-3.0-only"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

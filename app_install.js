@@ -5,7 +5,7 @@
   // The Windows installer on its own release of the public repository. A fixed tag rather than
   // "latest", so the engine release a paper cites stays the repository's latest release; point
   // this at the new tag whenever a new installer is published.
-  const DESKTOP_URL = 'https://github.com/odinzen/hephaestus-mqmqa-public/releases/download/desktop-v0.8.1-3/Hephaestus-Windows-x64-setup.exe';
+  const DESKTOP_URL = 'https://github.com/odinzen/hephaestus-mqmqa-public/releases/download/desktop-v0.8.1-4/Hephaestus-Windows-x64-setup.exe';
 
   const inDesktopApp = !!window.__TAURI__;
   const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;

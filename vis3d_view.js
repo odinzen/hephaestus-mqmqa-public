@@ -12,8 +12,6 @@ function init() {
   const $ = id => document.getElementById(id);
   const wrap = $('v3-wrap'), status = $('v3-status'), read = $('v3-read'), legend = $('v3-legend');
   const sysSel = $('v3-sys'), tIn = $('v3-t'), tOut = $('v3-tval'), startBtn = $('v3-go');
-  const pickSeg = $('v3-pick');
-  const pickPlane = () => !pickSeg || (pickSeg.querySelector('.on') || {}).dataset?.pick !== 'surface';
   const clipBox = $('v3-clip');
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const tLab = T => (typeof window.tLabel === 'function') ? window.tLabel(T) : T.toFixed(0) + ' K';
@@ -47,7 +45,11 @@ function init() {
     }
     return workers[which];
   }
+  // The workers run their own engine, so every request carries the page's mixed-liquid weight;
+  // it is part of the arguments, and so of the cache key.
+  const withChi = args => ({ ...args, chi: window.chiConvention ? window.chiConvention() : 0 });
   function ask(cmd, args, which = 'quick') {
+    args = withChi(args);
     const w = workerFor(which), id = nextId++;
     return new Promise((resolve, reject) => { pending.set(id, { resolve, reject }); w.postMessage({ id, cmd, args }); });
   }
@@ -116,7 +118,7 @@ function init() {
     return engineHash;
   }
   let datHash = '';
-  const cacheKey = (cmd, args) => (engineHash && datHash) ? [engineHash, datHash, cmd, JSON.stringify(args)].join('|') : null;
+  const cacheKey = (cmd, args) => (engineHash && datHash) ? [engineHash, datHash, cmd, JSON.stringify(withChi(args))].join('|') : null;
 
   // ---- results shipped with the page for the built-in systems (scripts/precompute_vis3d.cjs),
   // used only when the database text matches the one they were computed from; line endings are
@@ -587,38 +589,39 @@ function init() {
 
   // ---- reading a point: hover shows the mesh, click asks the engine -------------------
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  // A click reads what is in front: the plane where the plane is nearer, the surface where the
+  // surface is. Only the drawn surface counts (not a hidden field, not the part cut away above the
+  // plane), so ticking "Cut the surface at the plane" exposes the plane underneath.
   function hit(ev) {
     const r = renderer.domElement.getBoundingClientRect();
     ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
     ray.params.Line.threshold = 0;
-    if (pickPlane()) return hitPlane();
+    const onPlane = hitPlane();
     const targets = [liquidus].filter(Boolean).map(o => o.userData.mesh);
-    const hits = ray.intersectObjects(targets, false).filter(h => {
+    const h = ray.intersectObjects(targets, false).find(h => {
       const m = Array.isArray(h.object.material) ? h.object.material[h.face.materialIndex] : h.object.material;
       if (!m.visible) return false;
       const planes = m.clippingPlanes || [];
       return planes.every(p => p.distanceToPoint(h.point) >= 0);
     });
-    if (!hits.length) return null;
-    const h = hits[0], p = world.worldToLocal(h.point.clone());
-    const x3 = p.y / (Math.sqrt(3) / 2), x2 = p.x - x3 / 2, T = p.z / zpk;
-    const onSection = section && h.object === section.userData.mesh;
-    return { x2, x3, x1: 1 - x2 - x3, T: onSection ? sectionT : T, onSection, pos: p };
+    if (onPlane && (!h || onPlane.dist <= h.distance)) return onPlane;
+    if (!h) return null;
+    const p = world.worldToLocal(h.point.clone());
+    const x3 = p.y / (Math.sqrt(3) / 2), x2 = p.x - x3 / 2;
+    return { x2, x3, x1: 1 - x2 - x3, T: p.z / zpk, onSection: false, pos: p };
   }
   // the plane is picked exactly: where the ray meets it, if that is inside the triangle, whether
   // or not its section has been drawn yet
   function hitPlane() {
     const T = +tIn.value, at = new THREE.Vector3();
     if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -(T - sys.tLo) * zpk), at)) return null;
+    const dist = ray.ray.origin.distanceTo(at);
     const p = world.worldToLocal(at);
     const x3 = p.y / (Math.sqrt(3) / 2), x2 = p.x - x3 / 2, x1 = 1 - x2 - x3;
     if (x1 < -1e-9 || x2 < -1e-9 || x3 < -1e-9) return null;
-    return { x2: Math.max(0, x2), x3: Math.max(0, x3), x1: Math.max(0, x1), T, onSection: true, onPlane: true, pos: p };
+    return { x2: Math.max(0, x2), x3: Math.max(0, x3), x1: Math.max(0, x1), T, onSection: true, onPlane: true, pos: p, dist };
   }
-  if (pickSeg) pickSeg.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
-    pickSeg.querySelectorAll('.seg-btn').forEach(o => o.classList.toggle('on', o === b));
-  }));
   let dragged = false;
   renderer.domElement.addEventListener('pointerdown', () => { dragged = false; });
   renderer.domElement.addEventListener('pointermove', ev => {

@@ -1,0 +1,60 @@
+/* Desktop layout, used only inside the desktop app (html.desktop, set in the page head when the
+ * app's bridge is present, or with ?desktop=1 to try it in a browser). The website never matches
+ * these rules. Same house style as the site: its theme colours, fonts and square corners; the
+ * layout changes from one long page to a program window with one tool at a time. */
+html.desktop { font-size:104%; }
+html.desktop, html.desktop body { height:100%; overflow:hidden; }
+html.desktop .wrap { max-width:none; margin:0; padding:0; height:100%; display:grid;
+  grid-template-columns:13rem minmax(0,1fr) var(--dk-help-w, 22rem);
+  grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"top top top" "nav main help" "status status status"; }
+html.desktop body:not(.guide-on) .wrap { --dk-help-w:0px; }
+html.desktop body:not(.guide-on) #dk-help { display:none; }
+
+/* toolbar: the app name on the left, the page's own settings buttons on the right */
+html.desktop header.hero { grid-area:top; align-items:center; padding:.35rem .9rem; gap:.6rem;
+  background:var(--card); border-bottom:2px solid var(--line); }
+html.desktop .hero .tag { display:none; }
+html.desktop .pixmark { width:26px; height:26px; }
+html.desktop .hero h1 { font-size:1.75rem; }
+html.desktop .hero-left { flex:1 1 auto; }
+
+/* sidebar */
+html.desktop #dk-nav { grid-area:nav; overflow:auto; background:var(--card);
+  border-right:2px solid var(--line); padding:.6rem 0; display:flex; flex-direction:column; }
+html.desktop .dk-group { padding:.7rem 1rem .25rem; font-size:var(--fs-xs); color:var(--muted);
+  font-family:var(--font-mono); letter-spacing:.04em; }
+html.desktop .dk-item { display:flex; align-items:center; gap:.55rem; width:100%; text-align:left;
+  background:transparent; border:0; border-left:3px solid transparent; color:var(--ink);
+  padding:.42rem .9rem .42rem calc(1rem - 3px); font:inherit; font-size:var(--fs-sm); cursor:pointer; }
+html.desktop .dk-item:hover { background:var(--field); }
+html.desktop .dk-item.on { border-left-color:var(--brand); background:var(--field); font-weight:600; }
+html.desktop .dk-item kbd { margin-left:auto; font-family:var(--font-mono); font-size:var(--fs-xs);
+  color:var(--muted); }
+html.desktop .dk-spacer { flex:1; }
+
+/* the tool area: only the active tool's cards are shown */
+html.desktop #dk-main { grid-area:main; overflow:auto; padding:1rem 1.25rem 1.5rem; background:var(--bg); }
+html.desktop #dk-main .card { margin:0 auto 1rem; max-width:72rem; }
+html.desktop #dk-main .card:not(.dk-on), html.desktop #dk-main > footer:not(.dk-on) { display:none; }
+html.desktop #results:not(.dk-has) { display:none; }
+html.desktop #dk-main > footer { max-width:72rem; margin:0 auto; border-top:0; padding-top:0; }
+html.desktop #dk-empty { max-width:72rem; margin:0 auto; }
+html.desktop #dk-empty[hidden] { display:none; }
+
+/* help panel: the guide steps and the explanations of the active tool */
+html.desktop #dk-help { grid-area:help; overflow:auto; background:var(--card);
+  border-left:2px solid var(--line); padding:.9rem 1rem 1.5rem; font-size:var(--fs-sm); }
+html.desktop .dk-helpsec { display:none; }
+html.desktop .dk-helpsec.on { display:block; }
+html.desktop .dk-helpsec h3 { font-family:"Chakra Petch", var(--font-ui); font-weight:600;
+  font-size:1rem; margin:0 0 .7rem; }
+html.desktop #dk-help .guide-steps { margin:0 0 .9rem; }
+html.desktop #dk-help p, html.desktop #dk-help .tern-note, html.desktop #dk-help .bld-caution,
+html.desktop #dk-help .muted { text-align:left; hyphens:manual; margin:0 0 .75rem; font-size:var(--fs-sm); }
+
+/* status bar */
+html.desktop #dk-status { grid-area:status; display:flex; gap:1.2rem; align-items:center;
+  padding:.22rem .9rem; background:var(--card); border-top:2px solid var(--line);
+  font-family:var(--font-mono); font-size:var(--fs-xs); color:var(--muted); white-space:nowrap; overflow:hidden; }
+html.desktop #dk-status .dk-db { overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1; }

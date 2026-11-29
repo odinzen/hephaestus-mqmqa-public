@@ -220,7 +220,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
          padding:.05rem .3rem; border-radius:4px; }
 
   /* ternary phase-diagram showcase */
-  .v3-wrap { position:relative; max-width:52rem; margin:.4rem auto 0; }
+  .v3-wrap { position:relative; max-width:52rem; margin:.4rem auto 0; border:1px solid var(--muted); }
+  .v3-hint { position:absolute; left:50%; bottom:.8rem; transform:translateX(-50%); pointer-events:none;
+             padding:.35rem .7rem; background:var(--card); border:1px solid var(--brand); color:var(--ink);
+             font-size:var(--fs-xs); opacity:0; transition:opacity .2s; white-space:nowrap; }
+  .v3-hint.on { opacity:1; }
   .v3-wrap canvas { display:block; width:100%; cursor:crosshair; touch-action:none; }
   .v3-corner { position:absolute; transform:translate(-50%, -140%); pointer-events:none;
     font-weight:600; color:var(--ink); font-size:var(--fs-sm); white-space:nowrap; }
@@ -683,11 +687,19 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       height. Each colored field is where one solid crystallizes first, and the dark lines between
       fields are the eutectic valleys. The green plane marks one temperature, and the exact isothermal
       section at that temperature is drawn in it once the engine has solved it, which takes 5-30 s
-      for a new temperature. A click gives the engine's own answer at that point (its liquidus and the
-      phases present at the plane's temperature), while hovering only reads the drawn surface. A new
+      for a new temperature. A click on the plane gives the phases present at that composition and
+      the plane's temperature. With <b>Clicks read: Surface</b>, a click on the surface gives the
+      liquidus there and the first solid to crystallize. Hovering only reads the drawn mesh. A new
       section is calculated before any clicks still waiting, and <b>clear</b> on the list of points
       cancels those clicks. A legend entry hides or shows its field. Everything is calculated in the background in your
       browser, so the page stays responsive.</p>
+    <p class="tern-note"><b>How this relates to the 2D diagrams.</b> Seen from straight above, the surface
+      is the liquidus projection: each field is the primary phase field of one solid, and its height is
+      the liquidus temperature. The plane at one temperature is the isothermal section at that
+      temperature, the diagram the live ternary draws. Where the plane cuts the surface is the liquidus
+      isotherm, which is both the edge of the liquid field in the section and one of the isotherm lines
+      of the projection. A click on the plane gives the same answer as <b>What is in my melt?</b> at
+      that composition and temperature.</p>
     <div class="tern-ctl">
       <label>System
         <select id="v3-sys">
@@ -700,6 +712,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <b id="v3-tval">1873 K</b>
       </label>
       <label><input type="checkbox" id="v3-clip"> Cut the surface at the plane</label>
+      <span class="row" style="gap:.4rem; align-items:center"><span class="muted">Clicks read</span>
+        <span class="seg" id="v3-pick">
+          <button type="button" class="seg-btn on" data-pick="plane">Plane</button>
+          <button type="button" class="seg-btn" data-pick="surface">Surface</button>
+        </span></span>
       <button id="v3-go" class="seg-btn on" type="button" style="border-radius:8px">Start the 3D view</button>
     </div>
     <div class="tern-read" id="v3-status">Press Start. What is running, its time left and the queue show here.</div>
@@ -2672,9 +2689,9 @@ const GUIDE_STEPS = {
     'Move over the diagram to read the stable phases, and tap to pin a point to the list.']],
   vis3dcard: ['The liquidus as a 3D surface, temperature as height.', [
     'Pick a system and press Start the 3D view. The status line shows what is running and the time left.',
-    'Drag to turn the view and scroll to zoom.',
+    'Drag to turn the view. Hold Ctrl and scroll, or pinch on a trackpad, to zoom; a plain scroll moves the page.',
     'Move the temperature slider and release it. The old section fades, and the new one appears in the green plane when the status line says it is ready.',
-    'Click a point for the engine\'s own answer there. Clicks are numbered and listed.']],
+    'Click on the plane for the phases at that composition and temperature, or switch Clicks read to Surface for the liquidus there. Clicks are numbered and listed.']],
   buildercard: ['Build a simple eutectic diagram from your own numbers.', [
     'Choose the number of components and a preset to start from.',
     'Change each component\'s melting point and heat of fusion, and the interaction W, with the sliders.',
@@ -2720,7 +2737,8 @@ const GUIDE_TIPS = {
   'live-go': 'Solve the whole diagram at this temperature. It takes a few seconds.',
   'v3-sys': 'The three-component system to show.',
   'v3-t': 'The temperature of the green plane. Release the slider to calculate the section there.',
-  'v3-clip': 'Hide the part of the surface below the plane, to see the section clearly.',
+  'v3-clip': 'Hide the part of the surface above the plane, so the section shows from above.',
+  'v3-pick': 'What a click reads: the phases at the plane\'s temperature, or the liquidus on the surface.',
   'v3-go': 'Start the background calculation of the 3D surface.',
   'bld-nseg': 'How many components the diagram has (2, 3 or 4).',
   'bld-preset': 'Start from a ready-made set of values.',
@@ -4315,7 +4333,9 @@ const GUIDE_TIPS = {
     window.setT(info, '<b>' + esc(fname) + '</b> &middot; elements ' + esc(elems.join(', '))
       + ' &middot; ' + phases.length + ' phases: ' + esc(phases.join(', '))
       + '<br>Diagram: mole fraction x(' + esc(elemB) + ') vs temperature, '
-      + window.tTok(win[0]) + ' to ' + window.tTok(win[1]) + ', calculated live from the third-generation Gibbs energies.', true);
+      + window.tTok(win[0]) + ' to ' + window.tTok(win[1]) + ', calculated live from the third-generation Gibbs energies. '
+      + 'Shaded areas are one phase and blank areas two. Vertical lines are compounds of fixed composition, '
+      + 'and horizontal lines are invariant reactions such as a eutectic.', true);
     if (pin) pinUpload(fname, text);
     draw();
   }
@@ -4339,7 +4359,11 @@ const GUIDE_TIPS = {
       return { g, fixed: M.getValue(fx,'double'), ok: !!M.getValue(ok,'i32') };
     };
     const NS = 96;                       // composition samples per solution phase
-    const grid = new Int16Array(W*H);    // phase index, or -1 for a two-phase region
+    const NP = phases.length;
+    // phase index for a single-phase field; -(1 + a*NP + b) for the two-phase field of a and b,
+    // so the line where one two-phase field meets another (an invariant) is drawn too
+    const grid = new Int16Array(W*H);
+    const stoich = new Array(NP).fill(false), seen = new Set(), lines = new Map();
     for (let r=0; r<H; r++){
       const T = win[0] + (win[1]-win[0]) * (H-1-r) / (H-1);   // row 0 = top = hottest
       // collect points (x, G, phase)
@@ -4347,6 +4371,7 @@ const GUIDE_TIPS = {
       for (let p=0; p<phases.length; p++){
         const probe = pg(p, 1e-6, T);
         if (probe.fixed >= 0){                       // stoichiometric: single point
+          stoich[p] = true;
           const s = pg(p, probe.fixed, T);
           if (s.ok && isFinite(s.g)){ px.push(probe.fixed); pgv.push(s.g); pp.push(p); }
           continue;
@@ -4377,17 +4402,32 @@ const GUIDE_TIPS = {
         }
         hv.push(i);
       }
-      // for each column x, find the hull segment and whether its ends are the same phase
+      // neighbouring samples of one phase are a single-phase field; a wider step of the same
+      // phase is a miscibility gap, which is two-phase like any other tie line
+      const single = k => cp[hv[k]]===cp[hv[k+1]] && cx[hv[k+1]]-cx[hv[k]] <= 2.5/NS;
       for (let c=0;c<W;c++){
         const x = c/(W-1);
         let k=0; while (k<hv.length-1 && cx[hv[k+1]] < x) k++;
         if (k>=hv.length-1){ grid[r*W+c] = cp[hv[hv.length-1]]; continue; }
         const pa=cp[hv[k]], pb=cp[hv[k+1]];
-        grid[r*W+c] = (pa===pb) ? pa : -1;      // -1: two-phase (tie-line) region
+        grid[r*W+c] = single(k) ? pa : -(1 + pa*NP + pb);
+        if (single(k)) seen.add(pa);
+      }
+      // a compound of fixed composition, or a field narrower than one column (a pure end member,
+      // a sliver of solubility), would vanish between columns: mark it in its own column
+      for (let k=0;k<hv.length;k++){
+        const p = cp[hv[k]];
+        if (!stoich[p] && ((k>0 && single(k-1)) || (k<hv.length-1 && single(k)))) continue;
+        const c = Math.round(cx[hv[k]]*(W-1));
+        grid[r*W+c] = p; seen.add(p);
+        if (stoich[p]){
+          const L = lines.get(p) || { c, top: r, bottom: r };
+          L.top = Math.min(L.top, r); L.bottom = Math.max(L.bottom, r); lines.set(p, L);
+        }
       }
     }
     M._free(fx); M._free(ok);
-    return grid;
+    return { grid, seen, lines, stoich };
   }
 
   function draw(){
@@ -4400,13 +4440,20 @@ const GUIDE_TIPS = {
     const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
     g.clearRect(0,0,cssW,cssH);
 
-    const mL=54, mR=12, mT=30, mB=42;                 // plot margins
-    const PW=cssW-mL-mR, PH=cssH-mT-mB;
+    const mL=54, mR=12, mB=42;                         // plot margins; the top one holds the legend
+    const PW=cssW-mL-mR;
     const ink=css('--ink')||'#1b1f24', muted=css('--muted')||'#5b6470',
           line=css('--line')||'#e3e6ea', bg=css('--card')||'#fff';
 
-    const grid = stableMap(Math.max(160,Math.round(PW)), Math.max(140,Math.round(PH)));
-    const GW = Math.max(160,Math.round(PW)), GH = Math.max(140,Math.round(PH));
+    // the map's resolution is fixed here; it is scaled into the frame once the legend is laid out
+    const GW = Math.max(160,Math.round(PW)), GH = Math.max(140,Math.round(cssH*0.75));
+    const { grid, seen, lines, stoich } = stableMap(GW, GH);
+    const shown = phases.map((nm,p)=>p).filter(p => seen.has(p));
+    g.font='11px system-ui,sans-serif';
+    let rows = 1, rowW = 0;
+    shown.forEach(p => { const w = 26 + g.measureText(phases[p]).width + 12;
+      if (rowW && rowW + w > PW) { rows++; rowW = 0; } rowW += w; });
+    const mT = 26 + rows*15 + 6, PH = cssH - mT - mB;
     // phase -> color
     const color = {}; let ci=0;
     phases.forEach((nm,p)=>{ color[p] = (nm.toUpperCase().startsWith('LIQ')) ? (css('--accent')||'#2a9d4f') : PALETTE[ci++ % PALETTE.length]; });
@@ -4455,17 +4502,29 @@ const GUIDE_TIPS = {
     g.save(); g.translate(14, mT+PH/2); g.rotate(-Math.PI/2);
     g.fillText('Temperature / '+window.tSym(), 0, 0); g.restore();
     g.textAlign='left'; g.font='600 13px system-ui,sans-serif';
-    g.fillText(elems.join('–')+'  (XTDB, third generation)', mL, mT-10);
+    g.fillText(elems.join('–')+'  (XTDB, third generation)', mL, 16);
 
-    // legend of single-phase colors
-    let lx=mL, ly=mT+6;
-    g.font='11px system-ui,sans-serif'; g.textBaseline='middle';
-    phases.forEach((nm,p)=>{
-      g.fillStyle=color[p]; g.globalAlpha=0.55; g.fillRect(lx,ly-5,10,10); g.globalAlpha=1;
-      g.strokeStyle=line; g.strokeRect(lx,ly-5,10,10);
+    // compounds of fixed composition are lines; name each at the top of its line
+    g.font='11px system-ui,sans-serif'; g.textBaseline='bottom';
+    lines.forEach((L, p) => {
+      const x = mL + PW*L.c/(GW-1), y = mT + PH*L.top/(GH-1);
+      const right = x > mL + PW - 70;
+      g.fillStyle=ink; g.textAlign = right ? 'right' : 'left';
+      g.fillText(phases[p], x + (right ? -4 : 4), Math.max(mT + 12, y - 2));
+    });
+
+    // legend above the frame: the phases stable somewhere in the window, a swatch for an area
+    // and a short line for a compound of fixed composition
+    let lx=mL, ly=26 + 7;
+    g.textBaseline='middle';
+    shown.forEach(p=>{
+      const nm = phases[p], w = 26 + g.measureText(nm).width + 12;
+      if (lx > mL && lx + w > mL + PW){ lx=mL; ly+=15; }
+      if (stoich[p]){ g.strokeStyle=ink; g.lineWidth=2; g.beginPath(); g.moveTo(lx+5,ly-6); g.lineTo(lx+5,ly+6); g.stroke(); g.lineWidth=1; }
+      else { g.fillStyle=color[p]; g.globalAlpha=0.55; g.fillRect(lx,ly-5,10,10); g.globalAlpha=1;
+             g.strokeStyle=line; g.strokeRect(lx,ly-5,10,10); }
       g.fillStyle=ink; g.textAlign='left'; g.fillText(nm, lx+14, ly);
-      lx += 16 + g.measureText(nm).width + 12;
-      if (lx > mL+PW-60){ lx=mL; ly+=15; }
+      lx += w;
     });
   }
 

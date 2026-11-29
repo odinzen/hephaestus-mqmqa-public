@@ -8,6 +8,10 @@ Lewis and Thompson, J. Nucl. Mater. 366 (2007) 8-27, were read to write the QKTO
 no text from them is included. pycalphad's pycalphad/core/calculate.py and
 pycalphad/core/workspace.py were opened to read the default sampling density of its
 equilibrium call for validation/fig4_comparison; no code from them is included.
+Thermochimica's file parser (src/parser/ParseCS*.f90, ORNL-CEES/thermochimica, BSD-3-Clause)
+and its pure-species check (src/setup/CheckThermoData.f90) were read on 27 November 2026 to
+learn the ChemSage line layout written by src/db_write.c and checked by
+tests/test_dat_factsage_layout.py; no code from them is included.
 
 Hephaestus contains code translated from third-party software. Each source keeps its
 license and copyright notice, reproduced below. Which files are affected is listed in the

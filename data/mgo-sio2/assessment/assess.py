@@ -479,9 +479,10 @@ def report(pp, write=False):
             print(f"  excess heat capacity on (p={pw}, q={q}): {dcp:.2f} J/mol/K (a, b at {bd.XS_CP_T0:.0f} K)")
     if write:
         _, _, excess = build_db(pp)
-        (HERE.parent / "MgO-SiO2-liquid.dat").write_text(
+        from mqmqa.dbbuild import factsage_layout   # the shipped file in FactSage's line layout
+        (HERE.parent / "MgO-SiO2-liquid.dat").write_text(factsage_layout(
             bd.build(excess, version="assess", dcp_fus_sio2=pp[-2], mgo_liq_dcp=pp[-3],
-                     z_mixed=z_mixed(pp)), encoding="ascii")
+                     z_mixed=z_mixed(pp))), encoding="ascii")
         print("  wrote MgO-SiO2-liquid.dat; enstatite correction to record in "
               f"data/olivine/endmembers.py: ENSTATITE_DG_1830 = {pp[-1]:.1f}")
 

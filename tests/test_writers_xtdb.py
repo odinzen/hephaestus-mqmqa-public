@@ -212,7 +212,8 @@ def _compare_db_xtdb(db, x):
     """A database and an XTDB reading of the same model (either direction)."""
     worst = 0.0
     assert x.gas_constant == db.gas_constant        # the writers carry R across
-    names = db.phase_names + db.stoich
+    # a written .dat adds never-formed dummies, which an XTDB does not list
+    names = db.phase_names + [s for i, s in enumerate(db.stoich) if not db.stoich_dummy(i)]
     assert sorted(names) == sorted(x.phase_names)
     for p, name in enumerate(x.phase_names):
         if name in db.phase_names:

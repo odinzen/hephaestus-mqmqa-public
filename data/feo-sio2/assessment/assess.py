@@ -251,8 +251,9 @@ def report(pp, write=False):
         print(f"    {tag:34s} {info:16s} r={r:+6.2f}")
     print(f"\n  total cost = {0.5 * float(res @ res):.3f}   RMS residual = {np.sqrt(np.mean(res ** 2)):.2f}")
     if write:
-        (HERE.parent / "FeO-SiO2-liquid.dat").write_text(
-            bd.build(excess_of(pp), version="v0.4", feo_liq_beta=pp[5]), encoding="ascii")
+        from mqmqa.dbbuild import factsage_layout   # the shipped file in FactSage's line layout
+        (HERE.parent / "FeO-SiO2-liquid.dat").write_text(factsage_layout(
+            bd.build(excess_of(pp), version="v0.4", feo_liq_beta=pp[5])), encoding="ascii")
         print("  wrote FeO-SiO2-liquid.dat")
 
 

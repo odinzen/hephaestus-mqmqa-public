@@ -86,6 +86,7 @@ def test_feo_mgo_sio2_face_is_the_shipped_ternary():
     """Same grouping and the same terms: the Fe-Mg-Si face of the quaternary is the shipped
     FeO-MgO-SiO2 liquid line for line, only the title differs."""
     q = _load("cao-feo-mgo-sio2/build_dat.py", "q_face")
-    face = q.build(cations=["Fe", "Mg", "Si"]).splitlines()
+    from mqmqa.dbbuild import factsage_layout
+    face = factsage_layout(q.build(cations=["Fe", "Mg", "Si"])).splitlines()
     shipped = (ROOT / "data" / "feo-mgo-sio2" / "FeO-MgO-SiO2-liquid.dat").read_text().splitlines()
     assert face[1:] == shipped[1:]

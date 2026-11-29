@@ -1,0 +1,9 @@
+# Darken & Gurry 1945 JACS 67 1398, Table XII, PDF page 13 (journal page 1410): The Wüstite Field
+# Transcription conventions: digits and decimal points as printed (leading zero omitted where the journal omits it); thousands commas, typographic spaces and x10^n notation normalized; printed leaders (....) and blanks left empty; subscript last digits written inline (see note).
+"T, °C.",Fe-wüstite boundary pCO2/pCO Emmett and Schultz,Fe-wüstite boundary pCO2/pCO Schenck,Fe-wüstite boundary pCO2/pCO Fig. 2,Fe-wüstite boundary pCO2/pCO Selected value,Fe-wüstite boundary % O,Wüstite-magnetite boundary pCO2/pCO Emmett and Schultz,Wüstite-magnetite boundary pCO2/pCO Schenck,Wüstite-magnetite boundary pCO2/pCO Fig. 3,Wüstite-magnetite boundary pCO2/pCO Selected value,Wüstite-magnetite boundary % O,note
+600,,0.895,,0.895,23.22,1.198,1.228,,1.23,23.47,
+700,0.670,.664-0.620,,.667,23.15,1.875,1.831,1.840,1.84,23.88,Schenck Fe-wustite value printed as a range
+800,.530,.534,,.532,23.11,2.52,2.636,2.56,2.56,24.16,"uncertain: wustite-magnetite % O last digit broken in print, read 24.16 (could be 24.10); Fig. 9 open circle at 800 deg measures about 24.16"
+900,.460,.445-.466,0.460,.460,23.10,,3.67,3.47,3.47,24.40,Schenck Fe-wustite value printed as a range
+1000,,,.396,.396,23.09,,,4.62,4.62,24.62,
+1100,,,.355,.355,23.10,,,6.12,6.12,24.83,Fe-wustite % O printed 23.10 here vs 23.09 in Table VIII at 1100 deg

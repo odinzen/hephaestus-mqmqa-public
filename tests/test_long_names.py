@@ -33,6 +33,7 @@ def _define(path, name):
 NAME = _define("cs_dat_priv.h", "NAME_MAX") - 1    # longest name the readers keep
 DESC = _define("cs_dat_priv.h", "TDB_DESC") - 1    # longest PARAMETER descriptor
 XNAME = _define("xtdb.c", "XNAME") - 1             # longest XTDB name
+DAT_FIELD = _define("db_write.c", "DAT_FIELD")     # longest name a written .dat holds
 XEXPR = _define("xtdb.c", "XEXPR") - 1             # longest XTDB expression
 T_GRID = [300.37, 933.47, 1500.0, 2500.0]
 
@@ -116,8 +117,8 @@ def licl_kcl(li="Li+1", cl="Cl", element_li="Li", code="Q"):
     """The shipped LiCl-KCl liquid with its Li cation, Cl anion or Li element renamed."""
     with open(os.path.join(U.ROOT, "data", "licl-kcl", "LiCl-KCl.dat"), encoding="ascii") as f:
         text = f.read()
-    text = text.replace(" Li+1 ", f" {li} ", 1)
-    text = text.replace("\n Cl\n", f"\n {cl}\n", 1)
+    text = text.replace("\n LI+1 ", f"\n {li} ", 1)          # ion names sit in 25-column fields
+    text = re.sub(r"\n CL +\n", f"\n {cl}\n", text, count=1)
     text = text.replace("\n Li ", f"\n {element_li} ", 1)
     return text.replace("\n Q   1   2   3   3   0", f"\n {code}   1   2   3   3   0", 1)
 
@@ -155,8 +156,14 @@ def db_energies(db):
         subls = db.cef_sublattices(p)
         ys = [Y for Y in U._endmembers(subls)] + [U._random_Y(subls, rng) for _ in range(3)]
         out += [db.cef_gibbs(p, Y, T) for Y in ys for T in T_GRID]
-    out += [db.stoich_gibbs(i, T) for i in range(len(db.stoich)) for T in T_GRID]
+    out += [db.stoich_gibbs(i, T) for i in real_stoich(db) for T in T_GRID]
     return out
+
+
+def real_stoich(db):
+    """Compounds other than dummies: a written .dat adds a never-formed dummy of each
+    element that no compound holds alone."""
+    return [i for i in range(len(db.stoich)) if not db.stoich_dummy(i)]
 
 
 def xtdb_energies(x, B):
@@ -165,7 +172,7 @@ def xtdb_energies(x, B):
 
 
 def names_of(db):
-    return (db.phase_names, db.stoich,
+    return (db.phase_names, [db.stoich[i] for i in real_stoich(db)],
             [[s["constituents"] for s in db.cef_sublattices(p)] for p in range(len(db.phase_names))])
 
 
@@ -275,23 +282,28 @@ def test_dat_name_past_the_limit_fails(which):
 WRITER_LIMITS = [
     ("write_tdb", ".tdb", NAME, None),
     ("write_utdb", ".utdb", NAME, None),
-    # a TDB endmember is named by its constituents, SA:VA
-    ("write_dat", ".dat", NAME - 3, rf"species name .* is longer than the {NAME} characters"),
+    # a TDB endmember is named by its constituents, SA:VA, in a FactSage name field
+    ("write_dat", ".dat", DAT_FIELD - 3,
+     rf"species name .* is longer than the {DAT_FIELD} characters a ChemSage name field holds"),
     # the XTDB interaction SA,SC:VA is a parameter-Id field of XNAME characters
     ("write_xtdb", ".xtdb", (XNAME - 4) // 2, rf"interaction .* is longer than the XTDB engine's {XNAME}"),
 ]
 
 
-def _long_tdb(n_species, n_sc=None):
-    return Database.read_string(tdb_text(P=nm("P", NAME), SA=nm("SA", n_species),
+def _long_tdb(n_species, n_sc=None, n_phase=NAME):
+    return Database.read_string(tdb_text(P=nm("P", n_phase), SA=nm("SA", n_species),
                                          SC=nm("SC", n_species if n_sc is None else n_sc),
-                                         F=nm("F", NAME), Q=nm("Q", NAME)))
+                                         F=nm("F", NAME), Q=nm("Q", n_phase)))
+
+
+def _phase_fit(suffix):
+    return DAT_FIELD if suffix == ".dat" else NAME
 
 
 @pytest.mark.parametrize("fn,suffix,fit,why", WRITER_LIMITS, ids=[w[0] for w in WRITER_LIMITS])
 def test_writer_at_the_limit_keeps_every_name(fn, suffix, fit, why, tmp_path):
     n_sc = XNAME - 4 - fit if fn == "write_xtdb" else fit   # SA,SC:VA exactly XNAME long
-    db = _long_tdb(fit, n_sc)
+    db = _long_tdb(fit, n_sc, _phase_fit(suffix))
     path = tmp_path / ("out" + suffix)
     getattr(db, fn)(str(path))
     back = (XTDB.read if suffix == ".xtdb" else Database.read)(str(path))
@@ -313,10 +325,26 @@ def test_writer_at_the_limit_keeps_every_name(fn, suffix, fit, why, tmp_path):
                          ids=[w[0] for w in WRITER_LIMITS if w[3]])
 def test_writer_past_the_limit_fails_and_writes_nothing(fn, suffix, fit, why, tmp_path):
     n_sc = XNAME - 4 - fit + 1 if fn == "write_xtdb" else fit + 1
-    db = _long_tdb(fit, n_sc) if fn == "write_xtdb" else _long_tdb(fit + 1)
+    db = _long_tdb(fit, n_sc) if fn == "write_xtdb" else _long_tdb(fit + 1, n_phase=_phase_fit(suffix))
     path = tmp_path / ("out" + suffix)
     with pytest.raises(ConversionError, match=why):
         getattr(db, fn)(str(path))
+    assert not path.exists()
+
+
+@pytest.mark.parametrize("which", ["phase", "compound"])
+def test_dat_writer_phase_and_compound_names_fit_a_field(which, tmp_path):
+    """A phase or compound name of DAT_FIELD characters is written whole; one more is
+    refused, since FactSage and Thermochimica keep no more of it."""
+    n = {"phase": DAT_FIELD + 1, "compound": DAT_FIELD}
+    db = _long_tdb(4, n_phase=DAT_FIELD)
+    assert names_of(Database.read_string(db.write_dat())) == names_of(db)
+    long_ = Database.read_string(tdb_text(P=nm("P", n[which] if which == "phase" else DAT_FIELD),
+                                          Q=nm("Q", DAT_FIELD + 1 if which == "compound" else DAT_FIELD)))
+    path = tmp_path / "out.dat"
+    what = "phase" if which == "phase" else "species name"
+    with pytest.raises(ConversionError, match=rf"{what} \w+ is longer than the {DAT_FIELD} characters"):
+        long_.write_dat(str(path))
     assert not path.exists()
 
 
@@ -344,9 +372,9 @@ def test_tdb_writer_long_constituent_arrays():
         wide.write_tdb()
     with pytest.raises(ConversionError, match=r"20 sublattices; the XTDB engine reads 8"):
         wide.write_xtdb()
-    again = Database.read_string(wide.write_dat())
-    assert names_of(again) == names_of(wide)
-    assert_close(db_energies(again), db_energies(wide))
+    # its 63-character names overrun FactSage's name fields
+    with pytest.raises(ConversionError, match=rf"is longer than the {DAT_FIELD} characters a ChemSage name field"):
+        wide.write_dat()
 
 
 def test_species_composition_past_the_limit_fails():
@@ -360,10 +388,10 @@ def test_species_composition_past_the_limit_fails():
         Database.read_string(text).write_tdb()
 
 
-def _pair_dat(anion_base):
+def _pair_dat(anion_base, cation_base=33):
     """LiCl-KCl with ions named so the uTDB reading names its LiCl pair from them:
-    LI1.000...0+1 (base 33 characters) and CL1.000...0-1."""
-    li = "LI1." + "0" * 29 + "+1"
+    LI1.000...0+1 (base cation_base characters) and CL1.000...0-1."""
+    li = "LI1." + "0" * (cation_base - 4) + "+1"
     cl = "CL1." + "0" * (anion_base - 4) + "-1"
     return Database.read_string(licl_kcl(li=li, cl=cl))
 
@@ -371,11 +399,14 @@ def _pair_dat(anion_base):
 def test_pair_name_at_and_past_the_limit():
     ok = Database.read_string(_pair_dat(NAME - 33).write_utdb())
     assert ok.cations(0)[0]["name"] == "LI1." + "0" * 29 + "+1"
-    back = Database.read_string(ok.write_dat())
+    assert Database.read_string(ok.write_utdb()).cations(0) == ok.cations(0)
+    # the .dat name field holds DAT_FIELD characters of the pair name
+    fit = Database.read_string(_pair_dat(DAT_FIELD - 12, 12).write_utdb())
+    back = Database.read_string(fit.write_dat())
     for T in T_GRID:
-        assert back.pairs(0, T)["G"] == ok.pairs(0, T)["G"]
-    bad = Database.read_string(_pair_dat(NAME - 32).write_utdb())
-    with pytest.raises(ConversionError, match=rf"species name LI1\.0+CL1\.0+\.\.\. is longer than the {NAME}"):
+        assert back.pairs(0, T)["G"] == fit.pairs(0, T)["G"]
+    bad = Database.read_string(_pair_dat(DAT_FIELD - 11, 12).write_utdb())
+    with pytest.raises(ConversionError, match=rf"species name LI1\.0+CL1\.0+ is longer than the {DAT_FIELD}"):
         bad.write_dat()
 
 
@@ -385,7 +416,7 @@ def test_utdb_long_quadruplet_names():
     are LI000...01+ and CL000...01-, which the writer resolves to Li+ and Cl-."""
     li, cl = "LI" + "0" * (NAME - 4) + "1+", "CL" + "0" * (NAME - 4) + "1-"
     liq = nm("LIQ", NAME)
-    text = licl_kcl(li=li, cl=cl).replace(" LiCl-KCl-liquid\n", f" {liq}\n")
+    text = licl_kcl(li=li, cl=cl).replace(" LICL-KCL-LIQUID\n", f" {liq}\n")
     db = Database.read_string(text)
     utdb = db.write_utdb()
     assert f" PHASE {liq}:Q " in utdb

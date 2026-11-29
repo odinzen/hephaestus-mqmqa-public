@@ -150,7 +150,7 @@ def build(out=None, ternary=None, si_group=None):
     for name, (n_ca, n_al, n_si, cf) in SOLIDS.items():
         lines += _stoich_block(name, cf, n_ca, n_al, n_si)
     path = out or (HERE / "CaO-Al2O3-SiO2.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(dbbuild.factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

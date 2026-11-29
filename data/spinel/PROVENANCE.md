@@ -22,6 +22,18 @@ FeAl2O4 dHf and S298 are the TKV evaluation; MgAl2O4 S298 is the measured third-
 Cp(T) of both is Neumann-Kopp from the shipped oxide Cp models (MgO/FeO + Al2O3), the
 Maier-Kelley form; it reproduces the TKV FeAl2O4 Cp298 to ~5 J/K.
 
+### Hercynite enthalpy: TKV, and the measured EMF it disagrees with
+
+Elrefaie & Smeltzer's cell C (Fe + hercynite + alumina against Fe + wustite, Table II,
+E = 142 - 0.016 T mV, 1123-1423 K) gives dG(FeO + Al2O3 = FeAl2O4) against iron-saturated wustite, which
+is this database's FeO. On TKV's dHf the reaction is 13.3-13.6 kJ more negative than the EMF at every
+temperature, with the slope right within 0.8 J/K. From 2026-11-18 to 2026-11-23 the private branch
+moved TKV's enthalpy by +13.45 kJ onto it; `Spinel-CEF.dat` as released never did. Michael took the move
+out on 2026-11-23, after part of its support proved wrong, with the two papers that could settle it (Chan
+et al., Klemme & van Miltenburg 2003) not on the shelf. The FeO-Al2O3 phase diagram alone prefers about +7 to
++8 kJ (data/feo-al2o3/PROVENANCE.md), Fischer & Hoffmann's 1955 EMF range contains TKV's value, and neither is
+settled.
+
 ## Mixing: IDEAL (no excess term)
 
 The (Fe,Mg) A-site is shipped **ideal**. No open spinel-hercynite mixing calorimetry exists, so
@@ -62,6 +74,8 @@ choice, and as the harness a future DFT or measured excess would drop into.
 
 - Navrotsky & Kleppa, *Thermodynamics of formation of simple spinels*, J. Inorg. Nucl.
   Chem. 30 (1968) 479, DOI 10.1016/0022-1902(68)80475-0 (MgAl2O4 dHf_ox from oxides).
+- Elrefaie & Smeltzer, *Thermodynamics of the system iron-aluminum-oxygen between 1073 K and
+  1573 K*, Metall. Trans. B 14 (1983) 85, DOI 10.1007/bf02670873 (hercynite dG, cell C, compared, not used).
 - TKV evaluation (chem.msu.ru) for FeAl2O4 dHf, S298, Cp; MgO/FeO/Al2O3 from the shipped
   binary builders.
 - Spinel structure COD 9010342 (ambient MgAl2O4); hercynite is the all-Fe A-site

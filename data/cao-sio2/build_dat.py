@@ -220,9 +220,12 @@ def build(excess=None, version=None, cao_liq_beta=None, x_sro=None):
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+    from mqmqa.dbbuild import factsage_layout   # Thermochimica reads FactSage's line layout
     out = Path(__file__).with_name("CaO-SiO2-liquid.dat")
     # the assessed liquid; build() with no excess is the ideal v0.1 one
-    out.write_text(build(assessed_excess(), version="v0.4"), encoding="ascii")
+    out.write_text(factsage_layout(build(assessed_excess(), version="v0.4")), encoding="ascii")
     print(f"wrote {out}")
     for name in ("CaO", "SiO2"):
         print(name, "liquid G coeffs [A,B,C,D,E,F] =",

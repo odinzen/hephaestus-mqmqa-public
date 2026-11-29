@@ -208,6 +208,7 @@ _ffi.cdef(
 
     int mqmqa_db_num_stoich(const void *db);
     const char *mqmqa_db_stoich_name(const void *db, int i);
+    int mqmqa_db_stoich_dummy(const void *db, int i);
     double mqmqa_db_stoich_gibbs(const void *db, int i, double T);
     void mqmqa_db_stoich_elems(const void *db, int i, double *out);
 

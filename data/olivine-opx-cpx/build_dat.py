@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "python"))
+from mqmqa.dbbuild import factsage_layout  # noqa: E402  (Thermochimica reads FactSage's layout)
 D = HERE.parent
 
 
@@ -84,7 +86,9 @@ def _phase_block(name, endmembers, site_ratios, constituents, em_con_idx, excess
     return L
 
 
-def build(out=None):
+def text():
+    """The file as assembled here, before the .dat writer lays it out (the combined
+    CaO-FeO-MgO-SiO2 builder splices these lines)."""
     fo = _ol_em.gibbs_coeffs("forsterite")
     fa = _ol_em.gibbs_coeffs("fayalite")
     di = _cpx_em.gibbs_coeffs("diopside")
@@ -116,9 +120,12 @@ def build(out=None):
         [1.0, 1.0, 2.0, 6.0], [["CA"], ["FE", "MG"], ["SI"], ["O"]],
         [[1, 1], [1, 2], [1, 1], [1, 1]],
         _cpx.EXCESS)
+    return "\n".join(out_lines) + "\n"
 
+
+def build(out=None):
     path = out or (HERE / "Olivine-Opx-Cpx-CEF.dat")
-    Path(path).write_text("\n".join(out_lines) + "\n", encoding="ascii")
+    Path(path).write_text(factsage_layout(text()), encoding="ascii")
     return path
 
 

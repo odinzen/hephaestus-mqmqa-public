@@ -1,0 +1,9 @@
+# Darken & Gurry 1946 JACS 68 798, Table VII, PDF page 12 (journal page 809): Equilibrium of Wüstite with Liquid Oxide
+"M. p., °C.",Composition of Solid N2/N1,Composition of Liquid N2/N1,Log KFeO,note
+1371,1.052,1.038,0.0098,
+1374,1.060,1.045,.0106,
+1386,1.094,1.077,.0191,
+1392,1.112,1.096,.0227,
+1411,1.164,1.149,.0328,
+1421,1.191,1.175,.0383,
+# M.p. are the Table IV A melting temperatures; compositions derived by graphical interpolation (or slight extrapolation) from tables of pCO2/pCO vs composition and temperature (text p. 808). KFeO = a'FeO(l)/a'FeO(w), standard state N2/N1 = 1.07 for both solid and liquid.

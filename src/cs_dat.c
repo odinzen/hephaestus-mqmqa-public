@@ -2438,6 +2438,7 @@ double mqmqa_ph_cef_line_gibbs(const mqmqa_db *db, int p, double y, double T,
 
 int mqmqa_db_num_stoich(const mqmqa_db *db) { return ((const Db *)db)->n_stoich; }
 const char *mqmqa_db_stoich_name(const mqmqa_db *db, int i) { return ((const Db *)db)->stoich[i].name; }
+int mqmqa_db_stoich_dummy(const mqmqa_db *db, int i) { return ((const Db *)db)->stoich[i].dummy; }
 void mqmqa_db_stoich_elems(const mqmqa_db *db, int i, double *out)
 {
     const Db *d = (const Db *)db;

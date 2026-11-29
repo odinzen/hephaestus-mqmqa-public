@@ -88,6 +88,21 @@ Every case is reported in one class. None is dropped.
 
 (none)
 
+## Thermochimica source opened, 27 November 2026 (after the comparison)
+
+To make the .dat writer (`src/db_write.c`) write files that Thermochimica loads, its source was
+opened for the first time, after every comparison above had been run and reported. Read:
+`src/parser/ParseCSHeader.f90`, `ParseCSDataBlock.f90`, `ParseCSDataBlockGibbs.f90`,
+`ParseCSDataBlockSUBG.f90`, `ParseCSDataBlockSUBL.f90`, `ParseCSDataBlockRKMP.f90` and
+`ParseCSInterpolationOverrides.f90` in full (how a file is read, record by record);
+`src/setup/CheckThermoData.f90` (the rule that each element needs a pure species) and lines 90-140
+of `src/setup/CheckSystemExcess.f90` (which excess terms are kept); the error messages in
+`src/debug/ThermoDebug.f90`. A text search also displayed single lines of
+`src/gem/CompExcessGibbsEnergy{QKTO,RKMP,SUBI,SUBL,SUBM}.f90` (each branching on a term's size);
+no routine body of the energy code was read. Nothing was copied. The file layout was taken from
+this reading; no energy, model or solver code in Hephaestus was written or changed from it. Any
+comparison run from now on is no longer blind to Thermochimica's file reading.
+
 ## Notes recorded before unsealing (2026-11-14)
 
 - None of Thermochimica's test programs states where its reference values come from; none

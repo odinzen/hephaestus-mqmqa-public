@@ -280,6 +280,10 @@ class Database(_GasConstantInfo):
         return [_s(_lib.mqmqa_db_stoich_name(self._db, i))
                 for i in range(_lib.mqmqa_db_num_stoich(self._db))]
 
+    def stoich_dummy(self, i):
+        """True for a dummy compound (marked # in a ChemSage file), listed but never formed."""
+        return bool(_lib.mqmqa_db_stoich_dummy(self._db, i))
+
     def stoich_gibbs(self, i, T):
         return _lib.mqmqa_db_stoich_gibbs(self._db, i, T)
 

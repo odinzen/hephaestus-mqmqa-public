@@ -1,0 +1,19 @@
+# Darken & Gurry 1946 JACS 68 798, Table IV, PDF page 8 (journal page 805): Observed Transition Temperatures
+section,equilibrium,Composition of gas,Log pO2 (atm.),Log pCO2/pCO,"Temp., °C.",Temp. uncertainty (± °C.),note
+A,Wüstite-liquid equilibrium,(Iron crucible),,,1371,1,
+A,Wüstite-liquid equilibrium,"CO2-CO: pCO2/pCO = 0.376",-9.70,-0.423,1374,1,
+A,Wüstite-liquid equilibrium,"CO2-CO: pCO2/pCO = 1.00",-8.72,0,1386,1,
+A,Wüstite-liquid equilibrium,"CO2-H2: initial pCO2/pH2 = 2.23",-8.23,+0.215,1392,2,
+A,Wüstite-liquid equilibrium,"CO2-H2: initial pCO2/pH2 = 7.13",-6.84,0.810,1411,2,"gas label printed as 'pCO2/pH2 = 7.13' under the CO2-H2 initial heading"
+A,Wüstite-liquid equilibrium,"CO2-H2: initial pCO2/pH2 = 13.62",-6.14,1.111,1421,1,"gas label printed as 'pCO2/pH2 = 13.62' under the CO2-H2 initial heading"
+B,Magnetite-liquid equilibrium; fields IVS and VRR',"CO2-H2: initial pCO2/pH2 = 19.35",-5.59,1.270,1443,1,
+B,Magnetite-liquid equilibrium; fields IVS and VRR',"CO2-H2: initial pCO2/pH2 = 28.3",-4.88,1.440,1482,2,"gas label printed as 'pCO2/pH2 = 28.3' under the CO2-H2 initial heading"
+B,Magnetite-liquid equilibrium; fields IVS and VRR',"CO2, 1 atm.",-2.51,2.205,1575,2,
+B,Magnetite-liquid equilibrium; fields IVS and VRR',"O2-CO2: 3.91% O2",-1.40,2.675,1596,1,
+B,Magnetite-liquid equilibrium; fields IVS and VRR',"Air, 1 atm.",-0.68,3.042,1594,2,
+B,Magnetite-liquid equilibrium; fields IVS and VRR',"O2, 1 atm.",0,3.428,1583,2,
+C,Magnetite-hematite equilibrium; field TYZZ',O2,0,4.000,1457,2,
+C,Magnetite-hematite equilibrium; field TYZZ',Air,-0.68,3.990,1392,2,
+C,Magnetite-hematite equilibrium; field TYZZ',3.91% O2 in CO2,-1.41,4.066,1313,2,"log pO2 printed -1.41 here vs -1.40 for the same gas in section B; transcribed as printed"
+C,Magnetite-hematite equilibrium; field TYZZ',CO2,-4.18,3.884,1130,10,
+# Temperatures printed as e.g. "1371 ± 1"; split into value and ± columns. Text p. 805: 1443 ± 1° (19.35 gas) fixed from Fig. 6 specimens at 1441/1443/1445 °C.

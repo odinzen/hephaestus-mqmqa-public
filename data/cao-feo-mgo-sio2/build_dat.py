@@ -198,6 +198,9 @@ def build(excess=EXCESS, version="v0.3", cations=CATIONS):
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+    from mqmqa.dbbuild import factsage_layout   # Thermochimica reads FactSage's line layout
     out = HERE / "CaO-FeO-MgO-SiO2-liquid.dat"
-    out.write_text(build(), encoding="ascii")
+    out.write_text(factsage_layout(build()), encoding="ascii")
     print(f"wrote {out}")

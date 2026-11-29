@@ -1,0 +1,7 @@
+# Holmes O'Neill Arculus 1986 Geochim. Cosmochim. Acta 50 2439, Table 3, PDF page 10 (journal page 2448): Simplifying regressions for ΔfG°m(T). SUBSET: FesatO rows only (Cu2O, NiO, CoO rows omitted). Footnote *: uncertainties are only the regression's lack of fit to ΔfG°m from Eqn. (9) with the preferred ΔfH°m(298.15 K), ΔfS°m(298.15 K), ΔfC°p,m(T) of Tables 1 and 2; they exclude systematic or random errors in the experimental data. Regressions should not be extrapolated outside their fitted range. Wüstite regressions are for FesatO rather than Fe0.947O.
+section,oxide,ΔfG°m(T)/J·mol^-1,2σ*/J·mol^-1,T/K,note
+Overall Linear Regressions,FesatO,-264147 + 65.090 T,±155,800-1644,
+Segmented Curvilinear Regressions,FesatO,-303097 + 683.498 T - 91.3978 T ln T + 0.05180 T^2,±1,837-1042,
+Segmented Curvilinear Regressions,FesatO,-259869 + 29.852 T + 4.4638 T ln T,±4,1042-1184,
+Segmented Curvilinear Regressions,FesatO,-275770 + 134.841 T - 8.4742 T ln T,±1,1184-1644,
+Segmented Curvilinear Regressions,FesatO,-232987 - 308.894 T + 52.766 T ln T - 0.021762 T^2,±36,837-1644,"printed with ""or"" in the label column: single-equation alternative to the three segments"

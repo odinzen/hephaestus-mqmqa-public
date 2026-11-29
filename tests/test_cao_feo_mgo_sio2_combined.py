@@ -32,19 +32,21 @@ def combined():
 
 
 def test_all_phases(combined):
-    _, _, pdb = combined
-    assert sorted(pdb.phases.keys()) == [
+    _, db, pdb = combined
+    # pycalphad lists the file's '#' dummies (one per element, never formed) as phases
+    dummies = {s for i, s in enumerate(db.stoich) if db.stoich_dummy(i)}
+    assert dummies == {"CA", "FE", "MG", "SI", "O"}
+    assert sorted(set(pdb.phases) - dummies) == [
         "CAO-FEO-MGO-SIO2-LIQUID", "CLINOPYROXENE", "CRISTOBALITE", "HATRURITE", "LARNITE",
         "LIME", "MAGNESIOWUSTITE", "OLIVINE", "ORTHOPYROXENE", "RANKINITE", "WOLLASTONITE"]
 
 
 def test_splice_is_faithful(combined):
     path, db, _ = combined
-    liq_src = (ROOT / "data" / "cao-feo-mgo-sio2" / "CaO-FeO-MgO-SiO2-liquid.dat"
-               ).read_text().splitlines()[6:]
-    lines = Path(path).read_text().splitlines()
-    i0 = lines.index(" CaO-FeO-MgO-SiO2-liquid")
-    assert lines[i0:i0 + len(liq_src)] == liq_src            # liquid block byte-identical
+    liq = mqmqa.Database.read(str(ROOT / "data" / "cao-feo-mgo-sio2" / "CaO-FeO-MgO-SiO2-liquid.dat"))
+    for T in (1000.37, 1800.37, 2400.37):                     # the liquid, pair for pair and term for term
+        assert db.pairs(0, T) == liq.pairs(0, T)
+        assert db.mqmx(0, T) == liq.mqmx(0, T)
     s = mqmqa.Database.read(str(ROOT / "data" / "olivine-opx-cpx" / "Olivine-Opx-Cpx-CEF.dat"))
     for ph, Y in [("CLINOPYROXENE", [1, 0.3, 0.7, 1, 1]),
                   ("OLIVINE", [0.3, 0.7, 1, 1]),

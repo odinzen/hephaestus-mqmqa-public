@@ -1,0 +1,9 @@
+# Dieckmann 1982 Ber. Bunsenges. Phys. Chem. 86 112, NOT a table: fitted constants printed in the legends of Fig. 2a-2f and Fig. 3, PDF pages 5-6 (journal pages 115-116): "calculated with: K_V = ..., K_I = ..." (Eq. 13)
+figure,T [deg C],K_V,K_I,samples (m0 as printed),note
+Fig. 2a,900,2200,2·10^-13,sample 1 (m° = 61.87 mg),
+Fig. 2b,1000,420,5·10^-12,sample 1 (m° = 61.87 mg); sample 2 (m° = 126.16 mg); sample 3 (m° = 222.8 mg),
+Fig. 2c,1100,80,9·10^-11,sample 1 (m° = 61.87 mg),
+Fig. 2d,1200,20,8·10^-10,sample 4 (m° = 136.4 mg); sample 5 (m° = 489.9 mg),
+Fig. 2e,1300,6.3,1.1·10^-8,sample 5 (m° = 489.9 mg),
+Fig. 2f,1400,2.3,1.5·10^-7,sample 5 (m° = 315.9 mg),"sample 5 mass printed as 315.9 mg here vs 489.9 mg in Figs. 2d and 2e, as printed"
+Fig. 3,1200,22,9·10^-10,re-evaluation of coulometric titration data of Sockel and Schmalzried [18] (1968),not this author's measurement

@@ -78,7 +78,7 @@ def build(liq_terms=(), out=None):
     lines[1] = "    3    2    2    2    0"   # 3 elements, 2 solutions (2 cations, 2 subl-consts), 0 stoich
     lines += _halite_block()
     path = out or (HERE / "NaCl-KCl.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(dbbuild.factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

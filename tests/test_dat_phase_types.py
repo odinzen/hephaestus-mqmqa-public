@@ -176,12 +176,22 @@ def test_dummy_compound_never_forms():
     assert r.G > -1.0e5                  # the dummy alone would put G near -9e5 J/mol
 
 
-def test_writers_refuse_idmx_and_rkmp_phases():
-    for text in (GAS, RK):
-        db = mqmqa.Database.read_string(text)
-        for write in (db.write_dat, db.write_xtdb):
-            with pytest.raises(Exception, match="ChemSage (IDMX|RKMP) phase"):
-                write()
+def test_writers_refuse_idmx_and_xtdb_refuses_rkmp():
+    db = mqmqa.Database.read_string(GAS)
+    for write in (db.write_dat, db.write_xtdb):
+        with pytest.raises(Exception, match="ChemSage IDMX phase"):
+            write()
+    with pytest.raises(Exception, match="ChemSage RKMP phase"):
+        mqmqa.Database.read_string(RK).write_xtdb()
+
+
+def test_rkmp_phase_round_trips_through_dat():
+    """An RKMP phase of species is written back as RKMP (data/feo-al2o3 ships three)."""
+    db = mqmqa.Database.read_string(RK)
+    back = mqmqa.Database.read_string(db.write_dat())
+    for T in (800.0, 1600.0):
+        for xa in (0.1, 0.5, 0.8):
+            assert back.cef_gibbs(0, [xa, 1 - xa], T) == pytest.approx(db.cef_gibbs(0, [xa, 1 - xa], T), abs=1e-6)
 
 
 @pytest.mark.parametrize("name", ["Q", "Mg2"])
@@ -193,8 +203,8 @@ def test_ion_composition_comes_from_the_pair_records(name):
     path = ROOT / "data" / "feo-mgo-sio2" / "FeO-MgO-SiO2-combined.dat"
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
-    i = next(k for k, line in enumerate(lines) if line.split() == ["Fe+2", "Mg+2", "Si+4"])
-    lines[i] = lines[i].replace("Mg+2", f"{name:4s}")
+    i = next(k for k, line in enumerate(lines) if line.split() == ["FE+2", "MG+2", "SI+4"])
+    lines[i] = lines[i].replace("MG+2", f"{name:4s}")
     renamed = mqmqa.Database.read_string("\n".join(lines) + "\n")
     amt = {"FE": 0.3, "MG": 0.2, "SI": 0.5, "O": 1.5}
     for T in (1873.0, 1673.0):

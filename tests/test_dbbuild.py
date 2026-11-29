@@ -69,7 +69,7 @@ def _numbers(text):
 
 
 def test_reproduces_shipped_ternary_numerically():
-    built = db.write_dat(feo_mgo_sio2_spec())
+    built = db.factsage_layout(db.write_dat(feo_mgo_sio2_spec()))     # as the shipped file is laid out
     bn, sn = _numbers(built), _numbers(SHIPPED.read_text())
     assert len(bn) == len(sn), f"token count differs: built {len(bn)} vs shipped {len(sn)}"
     worst = max(abs(x - y) for x, y in zip(bn, sn))

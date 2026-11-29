@@ -95,6 +95,8 @@ def build():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(HERE.parents[1] / "python"))
+    from mqmqa.dbbuild import factsage_layout   # Thermochimica reads FactSage's line layout
     out = HERE / "Olivine-CEF.dat"
-    out.write_text(build(), encoding="ascii")
+    out.write_text(factsage_layout(build()), encoding="ascii")
     print(f"wrote {out}")

@@ -133,3 +133,30 @@ format = "dat"
 file = "nasa_gas.dat"
 source = "data/gas/nasa_gas.dat"
 format = "dat"
+
+# The FeO-Al2O3 binary under iron saturation; the five-oxide slag will read it.
+[[database]]
+file = "FeO-Al2O3.dat"
+source = "data/feo-al2o3/FeO-Al2O3.dat"
+format = "dat"
+
+# The MgO-Al2O3 binary (liquid, periclase and spinel solid solutions, corundum), for the
+# five-oxide slag build. Shipped without a load button until its browser card exists.
+[[database]]
+file = "MgO-Al2O3.dat"
+source = "data/mgo-al2o3/MgO-Al2O3.dat"
+format = "dat"
+
+# CaO-FeO under iron saturation: liquid, lime-wustite, iron. A building block of the
+# CaO-FeO-MgO-Al2O3-SiO2 slag; no card yet.
+[[database]]
+file = "CaO-FeO.dat"
+source = "data/cao-feo/CaO-FeO.dat"
+format = "dat"
+
+# Fe-O with ferric iron (wustite, magnetite, hematite, oxide liquid, O2, Fe), the redox piece of
+# the five-oxide slag program; no card yet, the program owner adds the browser card.
+[[database]]
+file = "Fe-O.dat"
+source = "data/fe-o/Fe-O.dat"
+format = "dat"

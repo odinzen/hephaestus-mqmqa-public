@@ -1,0 +1,8 @@
+# Darken & Gurry 1945 JACS 67 1398, Table III, PDF page 5 (journal page 1402): Definitive Measured Values of Ratio pCO2/pH2 or pCO2/pCO in Equilibrium with Wüstite and Magnetite
+# Transcription conventions: digits and decimal points as printed (leading zero omitted where the journal omits it); thousands commas, typographic spaces and x10^n notation normalized; printed leaders (....) and blanks left empty; subscript last digits written inline (see note).
+"Temp., °C.",pCO2/pH2,Water gas constant(a),pCO2/pCO,note
+1096,6.525,2.07,6.04,"pCO2/pH2 printed 6.52 with subscript 5; initial CO2-H2 mixture, pCO2/pCO calculated via water gas equilibrium"
+1203,8.65,2.51,8.08,"initial CO2-H2 mixture, pCO2/pCO calculated via water gas equilibrium"
+1312,11.82,2.96,11.18,"initial CO2-H2 mixture, pCO2/pCO calculated via water gas equilibrium"
+1365,,,13.5,"CO2-CO mixture, ratio by analysis"
+1388,,,14.6,"CO2-CO mixture, ratio by analysis"

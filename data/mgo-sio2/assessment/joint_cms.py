@@ -46,7 +46,7 @@ COMPS = [cms.cation_fractions(r) for r in ROWS]
 T_MEAS = np.array([(float(r["T_lo_C"]) + float(r["T_hi_C"])) / 2 + 273.15 for r in ROWS])
 SIG_T, TERN_PRIOR, PRIOR = 15.0, 30000.0, 15000.0      # as data/cao-feo-mgo-sio2/assessment
 T_LO, T_HI = 1300.0, 2300.0
-SOLIDS = cms.solid_blocks(cms.COMBINED.read_text().splitlines())
+SOLIDS = cms.solid_blocks(cms.combined_lines())
 NB = a.NLIQ + 4                                          # binary parameters, as in assess.py
 NAMES = ["casi_mg", "mgsi_ca", "cao_mgo"]
 

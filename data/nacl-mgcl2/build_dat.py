@@ -67,7 +67,7 @@ def build(liq_terms=(), out=None):
     lines += _stoich_block("NaCl_solid", NACL.dHf, NACL.S298, NACL.a, NACL.b, NACL.c, 1, 0)
     lines += _stoich_block("MgCl2_solid", MGCL2.dHf, MGCL2.S298, MGCL2.a, MGCL2.b, MGCL2.c, 0, 1)
     path = out or (HERE / "NaCl-MgCl2.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(dbbuild.factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

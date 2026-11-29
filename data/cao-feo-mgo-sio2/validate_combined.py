@@ -36,13 +36,13 @@ def main():
     print("1) phases read:", phases)
     assert len(phases) == 4 + len(bc.STOICH)    # liquid, ol, opx, cpx + stoichiometric
 
-    # 2) splice is verbatim: the liquid SUBQ block is byte-identical to the standalone file,
-    # and the CEF phase Gibbs equals the standalone solids database.
-    liq_src = (HERE / "CaO-FeO-MgO-SiO2-liquid.dat").read_text().splitlines()[6:]
-    combined = Path(path).read_text().splitlines()
-    i0 = combined.index(" CaO-FeO-MgO-SiO2-liquid")
-    spliced = combined[i0:i0 + len(liq_src)]
-    print(f"2) liquid block byte-identical to standalone: {spliced == liq_src}")
+    # 2) splice is verbatim: the liquid is the standalone file's, pair for pair and term for
+    # term, and the CEF phase Gibbs equals the standalone solids database.
+    liq = mqmqa.Database.read(str(HERE / "CaO-FeO-MgO-SiO2-liquid.dat"))
+    pc, pl = db.phase_index("CAO-FEO-MGO-SIO2-LIQUID"), liq.phase_index("CAO-FEO-MGO-SIO2-LIQUID")
+    same = all(db.pairs(pc, T) == liq.pairs(pl, T) and db.mqmx(pc, T) == liq.mqmx(pl, T)
+               for T in (1000.0, 1800.0, 2400.0))
+    print(f"2) liquid identical to standalone: {same}")
     s = mqmqa.Database.read(str(HERE.parents[0] / "olivine-opx-cpx" / "Olivine-Opx-Cpx-CEF.dat"))
     gc = db.cef_gibbs(db.phase_index("CLINOPYROXENE"), [1, 0.3, 0.7, 1, 1], 1800.0, per_mole_atoms=True)
     gcs = s.cef_gibbs(s.phase_index("CLINOPYROXENE"), [1, 0.3, 0.7, 1, 1], 1800.0, per_mole_atoms=True)

@@ -1,0 +1,31 @@
+# Phillips and Muan 1960 J. Phys. Chem. 64 1451, Table I, PDF page 3 (journal page 1453): Summary of Data. Sealed Pt-Rh tube quenching runs; no pO2 column is printed (pO2 set by hematite decomposition inside the sealed tube). Composition is printed only on the first row of each mixture group; mixture_group is inferred from the printed row spacing and is not a printed column.
+mixture_group,"Temp. of equilibration run, °C.",Phases present (a),"Compn. of mixture, weight % Fe3O4","Compn. of mixture, weight % Fe2O3",note
+1,1588,Magn.,82.3,17.7,
+1,1394,Magn.,,,
+1,1314,Magn. + hem.,,,
+2,1575,Liq. + magn.,58.6,41.4,
+2,1566,Liq. + magn. + hem.,,,
+2,1557,Magn. + hem.,,,
+2,1194,Magn. + hem.,,,
+3,1573,Liq. + magn.,52.1,47.9,
+3,1568,Liq. + magn.,,,
+3,1564,Magn. + hem.,,,
+4,1585,Liq.,42.0,58.0,
+4,1573,Liq.,,,
+4,1565,Magn. + hem.,,,
+5,1572,Tube split,39.5,60.5,
+6,1587,Tube split,30.3,69.7,
+6,1571,Tube split,,,
+6,1571,Liq. + hem.,,,footnote b: sealed tube subjected to an external pressure of approximately 27 atmospheres
+7,1588,Tube split,20.4,79.6,
+7,1573,Tube split,,,
+7,1571,Liq. + hem.,,,footnote b: sealed tube subjected to an external pressure of approximately 27 atmospheres
+7,1466,Magn. + hem.,,,
+8,1571,Liq. + hem.,8.1,91.9,footnote b: sealed tube subjected to an external pressure of approximately 27 atmospheres
+8,1408,Magn. + hem.,,,
+8,1231,Magn. + hem.,,,
+9,1568,Tube split,,99,Fe3O4 cell blank as printed; only 99 in the Fe2O3 column
+9,1556,Hem.,,,
+9,1543,Hem.,,,
+9,1533,Hem.,,,
+9,1502,Hem.,,,

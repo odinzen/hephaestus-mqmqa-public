@@ -138,7 +138,7 @@ def build(out=None, ternary=TERNARY, include_halite=True):
     for name, (n_na, n_k, n_mg, cf) in stoich.items():
         lines += _stoich_block(name, cf, n_na, n_k, n_mg)
     path = out or (HERE / "NaCl-KCl-MgCl2.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(dbbuild.factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

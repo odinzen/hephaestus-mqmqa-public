@@ -9,7 +9,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 D = HERE.parents[1]
-COMBINED = HERE.parent / "CaO-FeO-MgO-SiO2-combined.dat"
 TABLE = HERE / "bowen1914_liquidus.csv"
 
 # (name in the combined file, name here); element order there is Ca, Fe, Mg, Si, O
@@ -29,6 +28,12 @@ def _load(name, path):
     m = importlib.util.module_from_spec(s)
     s.loader.exec_module(m)
     return m
+
+
+def combined_lines():
+    """The combined file's lines as its builder assembles them, the layout read here (the
+    shipped file is the same model laid out by the .dat writer)."""
+    return _load("cms_bc", HERE.parent / "build_combined_dat.py").text().splitlines()
 
 
 def _gibbs_lines(lines, name):
@@ -60,7 +65,7 @@ def build(path, excess):
     """Write the face with the liquid excess `excess` (quaternary indexing) to `path`."""
     bq = _load("cms_bq", HERE.parent / "build_dat.py")
     liq = bq.build(excess=excess, cations=["Ca", "Mg", "Si"]).splitlines()
-    solids = solid_blocks(COMBINED.read_text().splitlines())
+    solids = solid_blocks(combined_lines())
     head = [" System CaO-MgO-SiO2 face of the combined quaternary (assessment scratch file)",
             f"    4    1    3    {len(SOLIDS)}"] + liq[2:6]
     Path(path).write_text("\n".join(head + liq[6:] + solids) + "\n", encoding="ascii")

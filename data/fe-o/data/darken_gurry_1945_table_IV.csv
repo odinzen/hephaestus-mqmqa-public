@@ -1,0 +1,8 @@
+# Darken & Gurry 1945 JACS 67 1398, Table IV, PDF page 6 (journal page 1403): Interpolated Values at Round Temperatures of Gas Composition in Equilibrium with: A. Iron-Wüstite; B. Wüstite-Magnetite
+# Transcription conventions: digits and decimal points as printed (leading zero omitted where the journal omits it); thousands commas, typographic spaces and x10^n notation normalized; printed leaders (....) and blanks left empty; subscript last digits written inline (see note).
+"T, °C.",A. Iron-Wüstite pCO2/pCO,A. Iron-Wüstite pH2O/pH2,"A. Iron-Wüstite pO2, atm.",B. Wüstite-Magnetite pCO2/pCO,B. Wüstite-Magnetite pH2O/pH2,"B. Wüstite-Magnetite pO2, atm.",note
+1100,0.355,0.738,5.01E-14,6.12,12.7,1.49E-11,
+1200,.322,.802,1.16E-12,8.02,20.0,7.21E-10,
+1300,.297,.861,1.81E-11,10.79,31.3,2.40E-8,B pCO2/pCO printed 10.7 with subscript 9
+1350,.285,.888,6.25E-11,,,,
+1400,,,,15.03,49.9,6.00E-7,B pCO2/pCO printed 15.0 with subscript 3

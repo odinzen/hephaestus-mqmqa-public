@@ -162,6 +162,7 @@ int mqmqa_equilibrium_ternary_ex(const mqmqa_db *db, int liq_phase,
     double *ev = malloc((size_t)ndbel*sizeof(double));
     for (int j = 0; j < nst; ++j) {
         if (stoich_suspend && stoich_suspend[j]) continue;
+        if (mqmqa_db_stoich_dummy(db, j)) continue;     /* listed, never formed */
         mqmqa_db_stoich_elems(db, j, ev);
         double ma=0, mb=0, catmol=0;
         for (int e = 0; e < ndbel; ++e) {

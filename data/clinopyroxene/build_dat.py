@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "python"))
+from mqmqa.dbbuild import factsage_layout  # noqa: E402  (Thermochimica reads FactSage's layout)
 
 # Load the endmember module by path under a unique name (a bare import collides with the
 # other systems' modules in the shared test process).
@@ -87,7 +89,7 @@ def build(out=None):
         [[1, 1], [1, 2], [1, 1], [1, 1]],
         EXCESS)
     path = out or (HERE / "Clinopyroxene-CEF.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

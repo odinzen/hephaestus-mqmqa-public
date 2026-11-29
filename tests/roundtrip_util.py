@@ -126,7 +126,21 @@ def _element(name):
     return re.match(r"[A-Z]+", name).group(0)
 
 
-def compare(orig, conv, rng_seed=11, T_grid=T_GRID, n_random=6):
+def _mqmx_terms(x):
+    """Each excess term with its mixing pair in increasing order and the pair's two
+    exponents swapped along, which is the same term."""
+    out = []
+    for k in range(len(x["A"])):
+        A, B, X, Y, p, q = (x[key][k] for key in ("A", "B", "X", "Y", "p", "q"))
+        if A > B:
+            A, B, p, q = B, A, q, p
+        elif X > Y:
+            X, Y, p, q = Y, X, q, p
+        out.append((x["mix"][k], x["code"][k], A, B, X, Y, p, q, x["r"][k], x["addcat"][k]))
+    return out
+
+
+def compare(orig, conv, rng_seed=11, T_grid=T_GRID, n_random=6, keeps_dummies=True):
     """Assert conv holds the same model as orig; return the worst relative deviation."""
     worst = 0.0
     rng = np.random.default_rng(rng_seed)
@@ -172,8 +186,8 @@ def compare(orig, conv, rng_seed=11, T_grid=T_GRID, n_random=6):
                 assert mo[k][1:] == mc[k][1:], (name, k)
                 worst = max(worst, d)
             xo, xc = orig.mqmx(p, T), conv.mqmx(p, T)
-            for key in ("mix", "code", "A", "B", "X", "Y", "p", "q", "r", "addcat"):
-                assert xo[key] == xc[key], (name, key)
+            # a .dat lists each mixing pair in increasing order, its exponents swapped with it
+            assert _mqmx_terms(xo) == _mqmx_terms(xc), name
             for a, b in zip(xo["L"], xc["L"]):
                 d = rel(a, b)
                 assert d < REL_TOL, (name, T, a, b)
@@ -193,11 +207,26 @@ def compare(orig, conv, rng_seed=11, T_grid=T_GRID, n_random=6):
                 d = rel(a, b)
                 assert d < REL_TOL, (name, T, comp, a, b)
                 worst = max(worst, d)
-    assert orig.stoich == conv.stoich
-    for i, name in enumerate(orig.stoich):
-        assert orig.stoich_elements(i) == conv.stoich_elements(i), name
+    # A dummy is listed and never formed. A .dat keeps every dummy in place and adds, after
+    # the compounds, one for each element the data have alone in no compound (Thermochimica
+    # needs one); a TDB or XTDB has no mark for one, so those writers leave dummies out.
+    n = len(orig.stoich)
+    if keeps_dummies:
+        assert conv.stoich[:n] == orig.stoich
+        assert [conv.stoich_dummy(i) for i in range(n)] == [orig.stoich_dummy(i) for i in range(n)]
+        for i in range(n, len(conv.stoich)):
+            assert conv.stoich_dummy(i), conv.stoich[i]
+            assert sorted(conv.stoich_elements(i)) == [0.0] * (len(conv.elements) - 1) + [1.0]
+        same = list(range(n))
+    else:
+        same = [i for i in range(n) if not orig.stoich_dummy(i)]
+        assert conv.stoich == [orig.stoich[i] for i in same]
+        assert not any(conv.stoich_dummy(i) for i in range(len(conv.stoich)))
+    for j, i in enumerate(same):            # compound i of orig is compound j of conv
+        name = orig.stoich[i]
+        assert orig.stoich_elements(i) == conv.stoich_elements(j), name
         for T in T_grid:
-            d = rel(orig.stoich_gibbs(i, T), conv.stoich_gibbs(i, T))
+            d = rel(orig.stoich_gibbs(i, T), conv.stoich_gibbs(j, T))
             assert d < REL_TOL, (name, T)
             worst = max(worst, d)
     return worst
@@ -239,7 +268,7 @@ def cef_binary_points(db, A, B, T):
             pts.append((nB / (nA + nB), db.cef_gibbs(p, Y, T, per_mole_atoms=True), name))
     for i, name in enumerate(db.stoich):
         el = dict(zip(elems, db.stoich_elements(i)))
-        if any(v and e not in (A, B) for e, v in el.items()):
+        if db.stoich_dummy(i) or any(v and e not in (A, B) for e, v in el.items()):
             continue
         tot = el.get(A, 0.0) + el.get(B, 0.0)
         pts.append((el.get(B, 0.0) / tot, db.stoich_gibbs(i, T) / tot, name))

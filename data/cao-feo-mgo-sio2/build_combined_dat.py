@@ -4,14 +4,19 @@ solid solutions (SUBL), cristobalite, lime and the four calcium silicates,
 so pycalphad can run a full multi-phase equilibrium: the ferromagnesian silicates
 crystallizing from the slag melt.
 
-The liquid and CEF blocks are spliced verbatim from the shipped files (data/cao-feo-mgo-sio2
-liquid, data/olivine-opx-cpx solids), so the energetics are identical by construction; the
-stoichiometric blocks come from the same Gibbs functions the binaries use. Element order Ca, Fe, Mg, Si, O throughout.
+The liquid and CEF blocks are spliced verbatim from the text the builders of the shipped files
+assemble (data/cao-feo-mgo-sio2 liquid, data/olivine-opx-cpx solids), so the energetics are
+identical by construction; the stoichiometric blocks come from the same Gibbs functions the
+binaries use. Element order Ca, Fe, Mg, Si, O throughout. The .dat writer then lays the file
+out as FactSage does.
 """
 import importlib.util
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "python"))
+from mqmqa.dbbuild import factsage_layout  # noqa: E402
 D = HERE.parent
 LIQ = HERE / "CaO-FeO-MgO-SiO2-liquid.dat"
 CEF = D / "olivine-opx-cpx" / "Olivine-Opx-Cpx-CEF.dat"
@@ -55,13 +60,11 @@ def _stoich_block(name, mod, ox, elems):
     return lines
 
 
-def build():
-    # regenerate the two source files from their builders so the combined file is current
-    LIQ.write_text(_load("q_liq", "cao-feo-mgo-sio2/build_dat.py").build(), encoding="ascii")
-    _load("oox_cef", "olivine-opx-cpx/build_dat.py").build(out=str(CEF))
-    liq = LIQ.read_text().splitlines()
-    cef = CEF.read_text().splitlines()
-    # both files carry a 6-line header (name, counts, elements, masses, gibbs, excess)
+def text():
+    """The combined file as assembled here, before the .dat writer lays it out."""
+    liq = _load("q_liq", "cao-feo-mgo-sio2/build_dat.py").build().splitlines()
+    cef = _load("oox_cef", "olivine-opx-cpx/build_dat.py").text().splitlines()
+    # both carry a 6-line header (name, counts, elements, masses, gibbs, excess)
     liq_block = liq[6:]
     cef_blocks = cef[6:]        # OLIVINE + ORTHOPYROXENE + CLINOPYROXENE SUBL blocks
 
@@ -76,9 +79,16 @@ def build():
     out += _mw.subl_block(["CA", "FE", "MG", "SI", "O"])
     for name, mod, ox, elems in STOICH:
         out += _stoich_block(name, mod, ox, elems)
+    return "\n".join(out) + "\n"
 
-    OUT.write_text("\n".join(out) + "\n", encoding="ascii")
-    print(f"wrote {OUT} ({len(out)} lines)")
+
+def build():
+    # regenerate the two source files from their builders so the combined file is current
+    LIQ.write_text(factsage_layout(_load("q_liq", "cao-feo-mgo-sio2/build_dat.py").build()),
+                   encoding="ascii")
+    _load("oox_cef", "olivine-opx-cpx/build_dat.py").build(out=str(CEF))
+    OUT.write_text(factsage_layout(text()), encoding="ascii")
+    print(f"wrote {OUT}")
     return OUT
 
 

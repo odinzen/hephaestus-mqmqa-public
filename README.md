@@ -129,7 +129,13 @@ Other parts consulted third-party source as follows:
   column generation (Dantzig and Wolfe, 1960), quasi-Newton steps (Nocedal and Wright, 2006),
   and linear-programming duality for a bulk on a face of the phases' compositions; no other
   equilibrium program's source was read for it. Thermochimica (BSD-3) was run as a program,
-  its source unopened, for the blind comparison in `validation/thermochimica/`.
+  its source unopened, for the blind comparison in `validation/thermochimica/` (14-16
+  November 2026).
+- `src/db_write.c`, ChemSage .dat writer: writes FactSage's line layout, taken from
+  FactSage-made files and from Thermochimica's file parser (`src/parser/`, BSD-3), which was
+  read on 27 November 2026, after that comparison, to learn how it reads a file; no code was
+  copied, and no energy or solver code was read for it (what was read is listed in
+  `validation/thermochimica/PROTOCOL.md`).
 - `src/tq.c`: function signatures follow OpenCalphad's OCASI C binding (`octqc.h`,
   `liboctqisoc.F90`), which were read; no OpenCalphad model code was translated.
 - `src/xtdb.c`: written from the published XTDB specification (Sundman's XTDB repository

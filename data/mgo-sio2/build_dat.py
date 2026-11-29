@@ -293,8 +293,11 @@ def build(excess=None, version=None, z_si=None, z_o_si=None, zeta_si=None,
 
 
 if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+    from mqmqa.dbbuild import factsage_layout   # Thermochimica reads FactSage's line layout
     out = Path(__file__).with_name("MgO-SiO2-liquid.dat")
-    out.write_text(build(), encoding="ascii")
+    out.write_text(factsage_layout(build()), encoding="ascii")
     print(f"wrote {out}")
     for name in ("MgO", "SiO2"):
         print(name, "liquid G coeffs [A,B,C,D,E,F] =",

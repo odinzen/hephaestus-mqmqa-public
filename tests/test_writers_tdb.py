@@ -43,7 +43,7 @@ def test_tdb_roundtrip(path, tmp_path):
         assert not target.exists()
         return
     back, _ = U.roundtrip(db, "write_tdb", tmp_path, ".tdb")
-    worst = U.compare(db, back)
+    worst = U.compare(db, back, keeps_dummies=False)     # a TDB holds no ChemSage dummy
     print(f"\nTDB  {os.path.basename(path)}: worst relative deviation {worst:.3g}")
 
 
@@ -51,7 +51,9 @@ def test_tdb_roundtrip(path, tmp_path):
 def test_utdb_roundtrip(path, tmp_path):
     db = Database.read(path)
     back, _ = U.roundtrip(db, "write_utdb", tmp_path, ".utdb")
-    worst = U.compare(db, back)
+    # a TDB has no mark for a ChemSage dummy (listed, never formed), so the uTDB writer
+    # leaves it out instead of writing a compound of zero Gibbs energy
+    worst = U.compare(db, back, keeps_dummies=False)
     print(f"\nuTDB {os.path.basename(path)}: worst relative deviation {worst:.3g}")
 
 
@@ -102,6 +104,8 @@ def test_written_tdb_matches_pycalphad(path):
                 assert d < U.ORACLE_TOL, (name, T, Y)
                 worst, n = max(worst, d), n + 1
     for i, name in enumerate(db.stoich):
+        if db.stoich_dummy(i):
+            continue                    # the TDB writers leave a ChemSage dummy out
         atoms = sum(db.stoich_elements(i))
         for T in (300.37, 1500.37):
             with warnings.catch_warnings():

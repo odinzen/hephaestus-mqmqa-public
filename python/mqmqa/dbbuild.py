@@ -265,6 +265,20 @@ def write_dat(spec: SystemSpec, anion_sym="O", anion_charge=2.0, z_per_charge=No
     return "\n".join(L) + "\n"
 
 
+def factsage_layout(text: str) -> str:
+    """The same database laid out line for line as FactSage writes it.
+
+    The builders assemble a file as a token stream, which Hephaestus and pycalphad read but
+    Thermochimica (record by record, names in fixed columns) does not. Every shipped .dat goes
+    through Hephaestus's .dat writer on its way to disk; the builder's own title line is kept,
+    since the writer would otherwise describe the file as a conversion.
+    """
+    from ._database import Database
+
+    laid_out = Database.read_string(text).write_dat()
+    return text.split("\n", 1)[0] + "\n" + laid_out.split("\n", 1)[1]
+
+
 # --------------------------------------------------------------- open starter oxide library
 # Well-sourced open endmembers, ready to drop into a Component. Every number traces to an open
 # compilation (see the per-oxide `source`). Users add their own the same way.

@@ -1,0 +1,46 @@
+# Darken & Gurry 1945 JACS 67 1398, Table V, PDF page 7 (journal page 1404): Experimental Results on Equilibrium of Wüstite with Several Gas Mixtures at Various Temperatures
+# Transcription conventions: digits and decimal points as printed (leading zero omitted where the journal omits it); thousands commas, typographic spaces and x10^n notation normalized; printed leaders (....) and blanks left empty; subscript last digits written inline (see note).
+Gas mixture (section),Starting material(a),"Temp., °C.","Time, hr.",(Fe++ + Fe+++)/Fe++ r top,(Fe++ + Fe+++)/Fe++ r,(Fe++ + Fe+++)/Fe++ r bottom,pair,note
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1101,17,1.112,,,,
+A. CO2/CO = 0.377,Fe electrolytic,1116,96,1.112,,1.112,,
+A. CO2/CO = 0.377,Fe2O3 from electrolytic Fe,1162,72,1.120,,1.122,,
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1200,7,1.125,,1.126,,
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1200,18,1.124,,1.127,,
+A. CO2/CO = 0.377,Fe2O3 de Haen's,1200,18,1.125,,,,
+A. CO2/CO = 0.377,Fe electrolytic,1226,16,1.128,,1.130,,
+A. CO2/CO = 0.377,Fe electrolytic,1228,38,1.130,,,,
+A. CO2/CO = 0.377,Fe2O3 de Haen's,1287,16,1.136,,1.137,,uncertain: top value read 1.136 at 1200 dpi (OCR text layer reads 1.130)
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1300,6,1.128,,1.129,,
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1300,18,1.124,,1.129,,
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1300,26,1.123,,1.133,,
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1350,7,1.137,,,,
+A. CO2/CO = 0.377,Fe2O3 B. of S.,1350,8,1.132,,1.138,,
+A. CO2/CO = 0.377,Fe electrolytic,1353,24,1.138,,1.139,,
+B. CO2/CO = 1.00,Fe2O3 de Haen's,1138,18,,1.214,,B1,
+B. CO2/CO = 1.00,Fe2O3 de Haen's reduced,,,,1.216,,B1,second member of braced pair; temp. and time printed only on first member
+B. CO2/CO = 1.00,Fe2O3 de Haen's,1220,18,,1.222,,B2,
+B. CO2/CO = 1.00,Fe2O3 de Haen's reduced,,,,1.220,,B2,second member of braced pair; temp. and time printed only on first member
+B. CO2/CO = 1.00,Fe2O3 de Haen's,1311,5,,1.222,,,
+B. CO2/CO = 1.00,Fe2O3 de Haen's,1336,5.5,,1.227,,,
+B. CO2/CO = 1.00,Fe2O3 de Haen's,1387,18,,1.229,,B3,
+B. CO2/CO = 1.00,Fe2O3 de Haen's reduced,,,,1.227,,B3,second member of braced pair; temp. and time printed only on first member
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's,1100,18,,1.284,,C1,
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's reduced,,,,1.284,,C1,second member of braced pair; temp. and time printed only on first member
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's,1200,5,,1.286,,C2,
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's reduced,,,,1.286,,C2,second member of braced pair; temp. and time printed only on first member
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's,1299,18,,1.286,,C3,
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's reduced,,,,1.286,,C3,second member of braced pair; temp. and time printed only on first member
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's,1377,18,,1.290,,C4,
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's reduced,,,,1.291,,C4,second member of braced pair; temp. and time printed only on first member
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's,1390,18,,1.292,,C5,"uncertain: temperature last digit faint, read 1390 (could be 1396)"
+C. CO2/H2 = 2.23(b),Fe2O3 de Haen's reduced,,,,1.288,,C5,second member of braced pair; temp. and time printed only on first member
+D. CO2/CO = 3.78,Fe electrolytic,1115,18,,1.370,,,section ratio read 3.78 at 1200 dpi and on Fig. 4 label (OCR text layer reads 3.73)
+D. CO2/CO = 3.78,Fe electrolytic,1208,15,,1.383,,,
+D. CO2/CO = 3.78,Fe electrolytic,1302,18,,1.390,,,
+D. CO2/CO = 3.78,Fe electrolytic,1372,18,,1.400,,,
+E. CO2/CO = 7.41,Fe electrolytic,1208,18,,1.483,,,
+E. CO2/CO = 7.41,Fe electrolytic,1302,18,,1.494,,,
+E. CO2/CO = 7.41,Fe electrolytic,1398,5.5,,1.507,,,
+E. CO2/CO = 7.41,Fe2O3 B. of S.,1398,40,1.513,,1.512,,
+E. CO2/CO = 7.41,Fe2O3 de Haen's,1404,23,1.510,,1.511,,
+E. CO2/CO = 7.41,Fe2O3 de Haen's,1409,5,1.522,,1.521,,

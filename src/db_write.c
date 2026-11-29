@@ -482,10 +482,18 @@ static int any_nonzero(const double *v, int n)
     return 0;
 }
 
+/* A ChemSage RKMP phase of neutral species with binary Redlich-Kister terms: the reader stores it
+ * as a one-sublattice CEF phase whose constituents are its registered species, which TDB writes
+ * with SPECIES statements and .dat writes back as RKMP. */
+static int rkmp_plain(const SublPhase *cf)
+{
+    return strcmp(cf->cs_type, "RKMP") == 0 && !cf->magnetic && cf->n_qk == 0 && cf->n_subl == 1;
+}
+
 static void tdb_cef_phase(W *w, const Phase *ph, char magc)
 {
     const SublPhase *cf = ph->cef;
-    if (cf->cs_type[0])
+    if (cf->cs_type[0] && !rkmp_plain(cf))
         wfail(w, "phase %s is a ChemSage %s phase, which the writers do not carry yet",
               ph->name, cf->cs_type);
     if (cf->n_hx)
@@ -781,7 +789,10 @@ static char *write_tdb(const Db *db, const char *source, int unified)
         free(qc); free(qa);
         qc = qa = NULL;
     }
-    for (int i = 0; i < db->n_stoich && !w->bad; ++i) tdb_stoich(w, &db->stoich[i]);
+    /* a ChemSage '#' dummy has no TDB mark and no data, so it is left out rather than
+     * becoming a compound of zero Gibbs energy */
+    for (int i = 0; i < db->n_stoich && !w->bad; ++i)
+        if (!db->stoich[i].dummy) tdb_stoich(w, &db->stoich[i]);
     if (w->bad) goto done;
 
     /* declarations go ahead of the phases that use them */
@@ -850,15 +861,61 @@ char *mqmqa_db_write_utdb(const mqmqa_db *db, const char *source_name)
 }
 
 /* ------------------------------------------------------------------ *
- * ChemSage .dat, in the grammar parse_db in cs_dat.c reads (and pycalphad's
- * cs_dat reader, which additionally wants every SUBL endmember listed).
+ * ChemSage .dat, in the line layout FactSage writes. parse_db in cs_dat.c and
+ * pycalphad read the file as a stream of tokens, but Thermochimica reads it record
+ * by record, a list-directed read dropping the rest of its line, and cuts SUBL and
+ * SUBQ constituent names out of fixed columns. So the counts, the line breaks and
+ * the name fields follow FactSage's files (Shishin's Fe-Sb-O-S slag, Thermochimica's
+ * FeTiVO and ZrH-Dupin), which Thermochimica reads. Thermochimica's parser
+ * (src/parser/ParseCSDataBlock*.f90) was read to find where it breaks lines; no
+ * code came from it. Numbers keep full precision, so only the layout is FactSage's.
  * ------------------------------------------------------------------ */
+
+/* A FactSage name field is 25 columns, a space and up to 24 characters. */
+#define DAT_FIELD 24
 
 static int dat_token_ok(const char *s)
 {
     if (!*s) return 0;
     for (; *s; ++s) if (*s <= ' ' || *s > '~') return 0;
     return 1;
+}
+
+static int dat_name_ok(W *w, const char *what, const char *name)
+{
+    char c[CLIP];
+    if (!dat_token_ok(name)) {
+        wfail(w, "%s \"%s\" cannot be a ChemSage token", what, clip(c, name));
+        return 0;
+    }
+    if (strlen(name) > DAT_FIELD) {
+        wfail(w, "%s %s is longer than the %d characters a ChemSage name field holds",
+              what, clip(c, name), DAT_FIELD);
+        return 0;
+    }
+    return 1;
+}
+
+/* A row of numbers broken after the first `first`, as FactSage breaks its rows. */
+static void dat_nums(W *w, const double *v, int n, int first)
+{
+    char num[40];
+    for (int i = 0; i < n; ++i) OUT("%s   %s", i && i == first ? "\n" : "", tb_num(num, v[i]));
+    OUT("\n");
+}
+
+/* The reader folds names to upper case; Thermochimica looks an element up as written, Li. */
+static void el_symbol(const char *name, char out[NAME_MAX])
+{
+    snprintf(out, NAME_MAX, "%s", name);
+    for (char *c = out + 1; *c; ++c) *c = (char)tolower((unsigned char)*c);
+}
+
+/* Names three to a line in 25-column fields, which Thermochimica reads by column. */
+static void dat_fields(W *w, const char (*name)[NAME_MAX], int n)
+{
+    for (int i = 0; i < n; ++i)
+        OUT(" %-*s%s", DAT_FIELD, name[i], i % 3 == 2 || i == n - 1 ? "\n" : "");
 }
 
 /* Element amounts of a CEF endmember from its constituents, for a TDB source whose
@@ -885,18 +942,12 @@ static void dat_endmember(W *w, const Endmember *em, const char *name, const dou
     const Db *db = w->db;
     char num[40];
     int has_add = 0;
-    if (strlen(name) >= NAME_MAX) {
-        char c[CLIP];
-        wfail(w, "species name %s is longer than the %d characters the ChemSage reader "
-                 "keeps", clip(c, name), NAME_MAX - 1);
-        return;
-    }
-    if (!dat_token_ok(name)) {
-        wfail(w, "species name \"%s\" cannot be a ChemSage token", name);
-        return;
-    }
+    if (!dat_name_ok(w, "species name", name)) return;
     for (int k = 0; k < em->n_intervals; ++k) if (em->intervals[k].n_add) has_add = 1;
-    OUT(" %s\n   %d   %d", name, has_add ? 4 : 1, em->n_intervals);
+    /* a dummy (listed, never formed) carries FactSage's '#' in column 26 */
+    if (em->dummy) OUT(" %-*s#\n", DAT_FIELD, name);
+    else OUT(" %s\n", name);
+    OUT("   %d   %d", has_add ? 4 : 1, em->n_intervals);
     for (int e = 0; e < db->n_el; ++e) OUT("   %s", tb_num(num, stoich_el[e]));
     OUT("\n");
     for (int k = 0; k < em->n_intervals; ++k) {
@@ -904,9 +955,10 @@ static void dat_endmember(W *w, const Endmember *em, const char *name, const dou
         /* a TDB source's last range is open here; its stated end becomes the ChemSage limit */
         const int open_end = k == em->n_intervals - 1 && iv->t_max >= OPEN_T
                              && !isnan(em->t_top) && em->t_top < OPEN_T;
-        OUT("   %s", tb_num(num, open_end ? em->t_top : iv->t_max));
-        for (int i = 0; i < db->n_gibbs; ++i) OUT("   %s", tb_num(num, iv->coeff[i]));
-        OUT("\n");
+        double row[MAX_COEFFS + 1];
+        row[0] = open_end ? em->t_top : iv->t_max;
+        memcpy(row + 1, iv->coeff, (size_t)db->n_gibbs * sizeof(double));
+        dat_nums(w, row, db->n_gibbs + 1, 5);
         if (has_add) {
             OUT("   %d", iv->n_add);
             for (int i = 0; i < iv->n_add; ++i) {
@@ -927,11 +979,66 @@ static void joined_name(const SublPhase *cf, const int *pick, char *out, size_t 
         fmt_cat(out, cap, "%s%s", s ? ":" : "", cf->con_name[cf->subl_off[s] + pick[s]]);
 }
 
+/* An RKMP phase back in its own form: each species with its element amounts, then the binary
+ * Redlich-Kister terms grouped by pair, orders 0..n-1 with a gap written as a zero row. */
+static int dat_rkmp_phase(W *w, const Phase *ph)
+{
+    const Db *db = w->db;
+    const SublPhase *cf = ph->cef;
+    if (cf->n_hx) {
+        wfail(w, "phase %s has ternary or quaternary mixing, which the writers do not carry yet",
+              ph->name);
+        return 0;
+    }
+    double *stoich = calloc((size_t)(db->n_el > 0 ? db->n_el : 1), sizeof(double));
+    if (!stoich) { wfail(w, "out of memory"); return 0; }
+    OUT(" %s\n RKMP\n", ph->name);
+    for (int e = 0; e < cf->n_em && !w->bad; ++e) {
+        /* a TDB source names its endmembers by constituent and carries no element row */
+        const int c = cf->em_con[e];
+        if (cf->em[e].stoich_el) memcpy(stoich, cf->em[e].stoich_el, (size_t)db->n_el * sizeof(double));
+        else if (!cef_em_stoich(w, cf, &c, stoich, ph->name)) break;
+        dat_endmember(w, &cf->em[e], cf->con_name[c], stoich);
+    }
+    free(stoich);
+    for (int k = 0; k < cf->n_ex && !w->bad; ++k) {
+        const CefExcess *x = &cf->ex[k];
+        int first = 1, max_order = 0;
+        for (int j = 0; j < k && first; ++j)
+            if (cf->ex[j].i == x->i && cf->ex[j].j == x->j) first = 0;
+        if (!first) continue;
+        for (int j = k; j < cf->n_ex; ++j)
+            if (cf->ex[j].i == x->i && cf->ex[j].j == x->j && cf->ex[j].order > max_order)
+                max_order = cf->ex[j].order;
+        OUT("   2\n   %d   %d   %d\n", x->i + 1, x->j + 1, max_order + 1);
+        for (int o = 0; o <= max_order; ++o) {
+            double row[MAX_COEFFS] = {0};
+            for (int j = k; j < cf->n_ex; ++j) {
+                const CefExcess *y = &cf->ex[j];
+                if (y->i == x->i && y->j == x->j && y->order == o)
+                    for (int i = 0; i < db->n_excess; ++i) row[i] += y->coeff[i];
+            }
+            dat_nums(w, row, db->n_excess, 5);
+        }
+    }
+    OUT("   0\n");
+    return cf->n_em;
+}
+
 /* Returns the number of endmembers written (the header's species count). */
 static int dat_cef_phase(W *w, const Phase *ph)
 {
     const Db *db = w->db;
     const SublPhase *cf = ph->cef;
+    if (rkmp_plain(cf)) return dat_rkmp_phase(w, ph);
+    /* one lattice of multi-atom species (a TDB phase of SPECIES constituents): SUBL counts each
+     * constituent as one atom, RKMP keeps the species, so it goes out as RKMP */
+    if (!cf->cs_type[0] && cf->n_subl == 1 && !cf->magnetic) {
+        int species = 0;
+        for (int i = 0; i < cf->n_con; ++i)
+            if (strcmp(cf->con_name[i], "VA") != 0 && cf->con_atoms[i] != 1.0) species = 1;
+        if (species) return dat_rkmp_phase(w, ph);
+    }
     if (cf->cs_type[0])
         wfail(w, "phase %s is a ChemSage %s phase, which the writers do not carry yet",
               ph->name, cf->cs_type);
@@ -952,10 +1059,7 @@ static int dat_cef_phase(W *w, const Phase *ph)
     }
     for (int i = 0; i < cf->n_con; ++i) {
         int va = strcmp(cf->con_name[i], "VA") == 0;
-        if (!dat_token_ok(cf->con_name[i])) {
-            wfail(w, "constituent \"%s\" of %s cannot be a ChemSage token", cf->con_name[i], ph->name);
-            return 0;
-        }
+        if (!dat_name_ok(w, "constituent", cf->con_name[i])) return 0;
         if (cf->con_atoms[i] != (va ? 0.0 : 1.0)) {
             wfail(w, "constituent %s of %s counts %g atoms; a ChemSage SUBL constituent counts "
                      "one, so only .tdb or .utdb keeps it", cf->con_name[i], ph->name,
@@ -1008,10 +1112,8 @@ static int dat_cef_phase(W *w, const Phase *ph)
     OUT("\n");
     for (int s = 0; s < cf->n_subl; ++s) OUT("   %d", cf->subl_ncon[s]);
     OUT("\n");
-    for (int s = 0; s < cf->n_subl; ++s) {
-        for (int i = 0; i < cf->subl_ncon[s]; ++i) OUT("   %s", cf->con_name[cf->subl_off[s] + i]);
-        OUT("\n");
-    }
+    for (int s = 0; s < cf->n_subl; ++s)
+        dat_fields(w, (const char (*)[NAME_MAX])cf->con_name + cf->subl_off[s], cf->subl_ncon[s]);
     for (int s = 0; s < cf->n_subl; ++s) {
         for (int k = 0; k < n_list; ++k) OUT("   %d", listed[k * cf->n_subl + s] + 1);
         OUT("\n");
@@ -1036,12 +1138,13 @@ static int dat_cef_phase(W *w, const Phase *ph)
                 if (s != x->subl && y->other[s] != x->other[s]) same = 0;
             if (same && y->order > max_order) max_order = y->order;
         }
-        OUT("   %d", cf->n_subl + 1);
+        /* the count of orders closes the index line; Thermochimica reads the term's size alone */
+        OUT("   %d\n", cf->n_subl + 1);
         for (int s = 0; s < cf->n_subl; ++s) {
             if (s == x->subl) OUT("   %d   %d", cf->subl_off[s] + x->i + 1, cf->subl_off[s] + x->j + 1);
             else OUT("   %d", cf->subl_off[s] + x->other[s] + 1);
         }
-        OUT("\n   %d\n", max_order + 1);
+        OUT("   %d\n", max_order + 1);
         for (int o = 0; o <= max_order; ++o) {
             double row[MAX_COEFFS] = {0};
             for (int j = k; j < cf->n_ex; ++j) {
@@ -1052,8 +1155,7 @@ static int dat_cef_phase(W *w, const Phase *ph)
                 if (same)
                     for (int i = 0; i < db->n_excess; ++i) row[i] += y->coeff[i];
             }
-            for (int i = 0; i < db->n_excess; ++i) OUT("   %s", tb_num(num, row[i]));
-            OUT("\n");
+            dat_nums(w, row, db->n_excess, 5);
         }
     }
     OUT("   0\n");
@@ -1111,11 +1213,11 @@ static void dat_q_phase(W *w, const Phase *ph)
     }
     free(stoich);
     if (w->bad) return;
+    for (int i = 0; i < ph->n_cat; ++i) if (!dat_name_ok(w, "cation", ph->cat_name[i])) return;
+    for (int k = 0; k < ph->n_an; ++k) if (!dat_name_ok(w, "anion", ph->an_name[k])) return;
     OUT("   %d   %d\n", ph->n_cat, ph->n_an);
-    for (int i = 0; i < ph->n_cat; ++i) OUT(" %s", ph->cat_name[i]);
-    OUT("\n");
-    for (int k = 0; k < ph->n_an; ++k) OUT(" %s", ph->an_name[k]);
-    OUT("\n");
+    dat_fields(w, (const char (*)[NAME_MAX])ph->cat_name, ph->n_cat);
+    dat_fields(w, (const char (*)[NAME_MAX])ph->an_name, ph->n_an);
     for (int i = 0; i < ph->n_cat; ++i) OUT("   %s", tb_num(num, ph->cat_charge[i]));
     OUT("\n");
     for (int i = 0; i < ph->n_cat; ++i) OUT("   %d", ph->cat_group[i]);
@@ -1136,19 +1238,43 @@ static void dat_q_phase(W *w, const Phase *ph)
     }
     for (int k = 0; k < ph->n_mqmx; ++k) {
         const Mqmx *x = &ph->mqmx[k];
-        /* a uTDB source has no mixing-type integer; ChemSage files count the distinct
-         * species of the term there (3 for a binary, 4 for a reciprocal one) */
-        int mt = x->mix_type ? x->mix_type : (x->A != x->B ? 2 : 1) + (x->X != x->Y ? 2 : 1);
-        OUT("   %d\n %c   %d   %d   %d   %d", mt, x->code, x->A + 1, x->B + 1,
-            x->X + 1 + ph->n_cat, x->Y + 1 + ph->n_cat);
-        for (int v = 0; v < 4; ++v) OUT("   %d", x->exp[v]);
+        /* FactSage counts the distinct ions of the term there, 3 for a binary (a ternary
+         * term too), 4 for a reciprocal one, and Thermochimica takes nothing else. A uTDB
+         * source has no such integer and an older Hephaestus file wrote 1. */
+        int mt = x->mix_type == 3 || x->mix_type == 4 ? x->mix_type
+                 : (x->A != x->B ? 2 : 1) + (x->X != x->Y ? 2 : 1);
+        /* A FactSage record lists the mixing pair in increasing order, and FactSage is said to
+         * skip one that decreases. The first two exponents go with the pair, so they swap
+         * with it; the third constituent's stays. A reciprocal term has no such swap to rely on. */
+        int a = x->A, b = x->B, xa = x->X, ya = x->Y, e[4];
+        memcpy(e, x->exp, sizeof e);
+        if (a > b || xa > ya) {
+            if (a != b && xa != ya) {
+                wfail(w, "a reciprocal excess term of %s lists its ions in decreasing order, which "
+                         "FactSage skips and the writer cannot reorder", ph->name);
+                return;
+            }
+            if (a > b) { int t = a; a = b; b = t; }
+            else { int t = xa; xa = ya; ya = t; }
+            int t = e[0]; e[0] = e[1]; e[1] = t;
+        }
+        OUT("   %d\n %c   %d   %d   %d   %d", mt, x->code, a + 1, b + 1,
+            xa + 1 + ph->n_cat, ya + 1 + ph->n_cat);
+        for (int v = 0; v < 4; ++v) OUT("   %d", e[v]);
         OUT("\n");
         for (int v = 0; v < 12; ++v) OUT("   %s%s", tb_num(num, x->meta[v]), v == 5 ? "\n" : "");
         OUT("\n   %d   0", x->add_cat + 1);
-        for (int i = 0; i < db->n_excess; ++i) OUT("   %s", tb_num(num, x->coeff[i]));
+        for (int i = 0; i < db->n_excess; ++i)
+            OUT("%s   %s", i == 4 ? "\n" : "", tb_num(num, x->coeff[i]));
         OUT("\n");
     }
     OUT("   0\n");
+}
+
+/* The header's species count of a quadruplet phase: every quadruplet, not just the pairs. */
+static int dat_q_count(const Phase *ph)
+{
+    return ph->n_cat * (ph->n_cat + 1) / 2 * (ph->n_an * (ph->n_an + 1) / 2);
 }
 
 static char *write_dat(const Db *db, const char *source_name, int unused)
@@ -1167,12 +1293,40 @@ static char *write_dat(const Db *db, const char *source_name, int unused)
         if (!dat_token_ok(db->el_name[e])) wfail(w, "element \"%s\" cannot be a ChemSage token", db->el_name[e]);
     for (int p = 0; p < db->n_phases && !w->bad; ++p) {
         const Phase *ph = &db->phases[p];
-        if (!dat_token_ok(ph->name)) { wfail(w, "phase \"%s\" cannot be a ChemSage token", ph->name); break; }
+        if (!dat_name_ok(w, "phase", ph->name)) break;
         if (ph->kind == 1) count[p] = dat_cef_phase(w, ph);
-        else { dat_q_phase(w, ph); count[p] = ph->n_pairs; }
+        else { dat_q_phase(w, ph); count[p] = dat_q_count(ph); }
     }
     for (int i = 0; i < db->n_stoich && !w->bad; ++i)
         dat_endmember(w, &db->stoich[i], db->stoich[i].name, db->stoich[i].stoich_el);
+    /* Thermochimica wants a species of each element alone; FactSage lists a dummy for one
+     * the data lack, with zero data, which no reader forms */
+    int n_dummy = 0;
+    for (int e = 0; e < db->n_el && !w->bad; ++e) {
+        int pure = 0;
+        for (int i = 0; i < db->n_stoich && !pure; ++i) {
+            const double *s = db->stoich[i].stoich_el;
+            pure = s[e] > 0.0;
+            for (int f = 0; f < db->n_el && pure; ++f) if (f != e && s[f] != 0.0) pure = 0;
+        }
+        if (pure) continue;
+        Endmember d;
+        Interval iv;
+        double *s = calloc((size_t)db->n_el, sizeof(double));
+        if (!s) { wfail(w, "out of memory"); break; }
+        memset(&d, 0, sizeof d);
+        memset(&iv, 0, sizeof iv);
+        iv.t_max = 6000.0;
+        d.n_intervals = 1;
+        d.intervals = &iv;
+        d.dummy = 1;
+        s[e] = 1.0;
+        /* named as the reader stores it, like every other name, so a file read back and
+         * written again comes out the same */
+        dat_endmember(w, &d, db->el_name[e], s);
+        free(s);
+        ++n_dummy;
+    }
     if (w->bad) { free(count); return finish(w); }
 
     /* the title line is the one place a ChemSage file has for provenance */
@@ -1185,14 +1339,20 @@ static char *write_dat(const Db *db, const char *source_name, int unused)
         tb_putf(&w->head, " Source header: ");
         source_header(&w->head, db->title, "", " / ");
     }
-    tb_putf(&w->head, "\n   %d   %d", db->n_el, db->n_phases);
-    for (int p = 0; p < db->n_phases; ++p) tb_putf(&w->head, "   %d", count[p]);
+    /* ChemSage's first solution phase is the gas; the writers carry none (IDMX is refused),
+     * so its slot counts zero species, as in a FactSage file without a gas */
+    tb_putf(&w->head, "\n %4d %4d %4d", db->n_el, db->n_phases + 1, 0);
+    for (int p = 0; p < db->n_phases; ++p) tb_putf(&w->head, " %4d", count[p]);
     free(count);
-    tb_putf(&w->head, "   %d\n", db->n_stoich);
-    for (int e = 0; e < db->n_el; ++e) tb_putf(&w->head, " %s", db->el_name[e]);
-    tb_putf(&w->head, "\n");
-    for (int e = 0; e < db->n_el; ++e) tb_putf(&w->head, "   %s", tb_num(num, db->el_mass[e]));
-    tb_putf(&w->head, "\n   %d", db->n_gibbs);
+    tb_putf(&w->head, " %4d\n", db->n_stoich + n_dummy);
+    for (int e = 0; e < db->n_el; ++e) {
+        char sym[NAME_MAX];
+        el_symbol(db->el_name[e], sym);
+        tb_putf(&w->head, " %-*s%s", DAT_FIELD, sym, e % 3 == 2 || e == db->n_el - 1 ? "\n" : "");
+    }
+    for (int e = 0; e < db->n_el; ++e)
+        tb_putf(&w->head, "   %s%s", tb_num(num, db->el_mass[e]), e % 3 == 2 || e == db->n_el - 1 ? "\n" : "");
+    tb_putf(&w->head, "   %d", db->n_gibbs);
     for (int i = 0; i < db->n_gibbs; ++i) tb_putf(&w->head, "   %d", db->gibbs_idx[i]);
     tb_putf(&w->head, "\n   %d", db->n_excess);
     for (int i = 0; i < db->n_excess; ++i) tb_putf(&w->head, "   %d", db->excess_idx[i]);
@@ -1454,6 +1614,7 @@ static char *write_xtdb(const Db *db, const char *source_name, int unused)
         xtdb_cef_phase(&x, ph);
     }
     for (int i = 0; i < db->n_stoich && !w->bad; ++i) {
+        if (db->stoich[i].dummy) continue;         /* as in the TDB writer */
         if (strlen(db->stoich[i].name) > XTDB_NAME || strpbrk(db->stoich[i].name, ",;()\"<>&")) {
             wfail(w, "phase name %s cannot be an XTDB phase Id", db->stoich[i].name);
             break;

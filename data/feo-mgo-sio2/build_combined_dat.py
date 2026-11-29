@@ -5,18 +5,22 @@ pycalphad can run a full multi-phase `equilibrium` on the same model our 2-D min
 This closes the one remaining validation gap: an end-to-end check of the minimizer's stable
 assemblages against an independent global solver.
 
-The liquid and CEF blocks are spliced verbatim from the shipped single-/two-phase .dat files
-(so the energetics are identical by construction); the stoichiometric blocks are generated from
+The liquid and CEF blocks are spliced verbatim from the text the builders of the shipped single-
+and two-phase .dat files assemble (so the energetics are identical by construction), and the .dat
+writer then lays the file out as FactSage does; the stoichiometric blocks are generated from
 the same solid-oxide Gibbs coefficients the minimizer uses (`solid_gibbs_coeffs`). The opx block
 carries the assessed enstatite high-T entropy correction as a second Gibbs interval (see
 data/olivine-opx/build_dat.py), so the file and the minimizer share identical full energetics.
 """
 import importlib.util
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LIQ = HERE / "FeO-MgO-SiO2-liquid.dat"
-OPX = HERE.parents[0] / "olivine-opx" / "Olivine-Opx-CEF.dat"
+sys.path.insert(0, str(HERE.parents[1] / "python"))
+from mqmqa.dbbuild import factsage_layout  # noqa: E402
+
+LIQ = None    # a liquid .dat in the builder's own layout to splice instead (the assessments set it)
 OUT = HERE / "FeO-MgO-SiO2-combined.dat"
 
 
@@ -47,10 +51,11 @@ def _stoich_block(name, ox, elems):
     return lines
 
 
-def build():
-    liq = LIQ.read_text().splitlines()
-    opx = OPX.read_text().splitlines()
-    # both source files carry a 6-line header (name, counts, elements, masses, gibbs, excess)
+def text():
+    """The combined file as assembled here, before the .dat writer lays it out."""
+    liq = (LIQ.read_text() if LIQ else _load("fms_liq_comb", "feo-mgo-sio2/build_dat.py").build()).splitlines()
+    opx = _load("oo_comb", "olivine-opx/build_dat.py").build().splitlines()
+    # both carry a 6-line header (name, counts, elements, masses, gibbs, excess)
     liq_block = liq[6:]
     cef_blocks = opx[6:]  # OLIVINE + ORTHOPYROXENE SUBL blocks
 
@@ -68,9 +73,12 @@ def build():
     out += _mw.subl_block(["FE", "MG", "SI", "O"])
     for name, ox, elems in STOICH:
         out += _stoich_block(name, ox, elems)
+    return "\n".join(out) + "\n"
 
-    OUT.write_text("\n".join(out) + "\n")
-    print(f"wrote {OUT} ({len(out)} lines)")
+
+def build():
+    OUT.write_text(factsage_layout(text()), encoding="ascii")
+    print(f"wrote {OUT}")
     return OUT
 
 

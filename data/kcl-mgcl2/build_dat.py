@@ -79,7 +79,7 @@ def build(dhf_ox_kmc=KMC_DHF_OX, liq_terms=(), out=None):
     lines += _stoich_block("KMgCl3", KCL.dHf + MGCL2.dHf + dhf_ox_kmc, KMC_S298,
                            *KMC_CP, 1, 1)
     path = out or (HERE / "KCl-MgCl2.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(dbbuild.factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

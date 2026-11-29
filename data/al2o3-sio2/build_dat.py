@@ -94,7 +94,7 @@ def build(terms=None, out=None):
     for name, (n_si, n_al, cf) in SOLIDS.items():
         lines += _stoich_block(name, cf, n_si, n_al)
     path = out or (HERE / "Al2O3-SiO2.dat")
-    Path(path).write_text("\n".join(lines) + "\n", encoding="ascii")
+    Path(path).write_text(dbbuild.factsage_layout("\n".join(lines) + "\n"), encoding="ascii")
     return path
 
 

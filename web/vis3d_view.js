@@ -12,6 +12,8 @@ function init() {
   const $ = id => document.getElementById(id);
   const wrap = $('v3-wrap'), status = $('v3-status'), read = $('v3-read'), legend = $('v3-legend');
   const sysSel = $('v3-sys'), tIn = $('v3-t'), tOut = $('v3-tval'), startBtn = $('v3-go');
+  const pickSeg = $('v3-pick');
+  const pickPlane = () => !pickSeg || (pickSeg.querySelector('.on') || {}).dataset?.pick !== 'surface';
   const clipBox = $('v3-clip');
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const tLab = T => (typeof window.tLabel === 'function') ? window.tLabel(T) : T.toFixed(0) + ' K';
@@ -158,6 +160,17 @@ function init() {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0.5, 0.32, 0.4);
   controls.update();
+  // The page scrolls over the view as it does everywhere else; zoom takes Ctrl (or Cmd) with the
+  // wheel, which is also what a trackpad pinch sends. A plain wheel never reaches the controls.
+  // Touch keeps its two-finger pinch.
+  let hintTimer = 0;
+  wrap.addEventListener('wheel', ev => {
+    if (ev.ctrlKey || ev.metaKey) return;
+    ev.stopPropagation();
+    zoomHint.classList.add('on');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => zoomHint.classList.remove('on'), 1400);
+  }, { capture: true });
   scene.add(new THREE.HemisphereLight(0xffffff, 0x404040, 1.6));
   const sun = new THREE.DirectionalLight(0xffffff, 1.4);
   sun.position.set(1.5, -1, 3);
@@ -167,6 +180,8 @@ function init() {
 
   const overlay = cls => { const d = document.createElement('div'); d.className = cls; wrap.appendChild(d); return d; };
   const cornerDivs = [0, 1, 2].map(() => overlay('v3-corner'));
+  const zoomHint = overlay('v3-hint');
+  zoomHint.textContent = 'Hold Ctrl and scroll to zoom (pinch on a trackpad)';
   const CORNERS = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0.5, Math.sqrt(3) / 2, 0)];
 
   // ---- temperature axis: round values in the page's unit, labelled on whichever vertical
@@ -371,7 +386,10 @@ function init() {
   // ellipsis, and the full text is on hover.
   function renderStatus() {
     const bits = [lane.surface, lane.quick].map(l => l.now + (l.next ? ', ' + l.next : '')).filter(Boolean);
-    status.textContent = status.title = bits.join('  ·  ');
+    status.textContent = bits.join('  ·  ');
+    // the full text shows on hover only when a narrow window has cut the line short
+    if (status.scrollWidth > status.clientWidth) status.dataset.tip = status.textContent;
+    else delete status.dataset.tip;
   }
   function say(which, text) { lane[which].now = text; renderStatus(); }
 
@@ -478,7 +496,9 @@ function init() {
         if (gen !== generation) return;
         lines.push('liquidus ' + tLab(lp.T) + ', first to crystallize: ' + pretty(lp.primary));
       }
-      const T = isNaN(sectionT) ? +tIn.value : sectionT;   /* the temperature drawn in the plane */
+      // a click on the plane is read at the plane's temperature when it was clicked; a click on
+      // the surface at the temperature of the section drawn in the plane
+      const T = q.onPlane ? q.T : isNaN(sectionT) ? +tIn.value : sectionT;
       const a = await ask('assemblage', { T, x2: q.x2, x3: q.x3 });
       if (gen !== generation) return;
       lines.push('at ' + tLab(T) + ': ' + a.phases.map(p => pretty(p.phase) + ' ' + (100 * p.amount).toFixed(1) + '%').join(' + '));
@@ -572,7 +592,8 @@ function init() {
     ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
     ray.params.Line.threshold = 0;
-    const targets = [section, liquidus].filter(Boolean).map(o => o.userData.mesh);
+    if (pickPlane()) return hitPlane();
+    const targets = [liquidus].filter(Boolean).map(o => o.userData.mesh);
     const hits = ray.intersectObjects(targets, false).filter(h => {
       const m = Array.isArray(h.object.material) ? h.object.material[h.face.materialIndex] : h.object.material;
       if (!m.visible) return false;
@@ -585,12 +606,26 @@ function init() {
     const onSection = section && h.object === section.userData.mesh;
     return { x2, x3, x1: 1 - x2 - x3, T: onSection ? sectionT : T, onSection, pos: p };
   }
+  // the plane is picked exactly: where the ray meets it, if that is inside the triangle, whether
+  // or not its section has been drawn yet
+  function hitPlane() {
+    const T = +tIn.value, at = new THREE.Vector3();
+    if (!ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -(T - sys.tLo) * zpk), at)) return null;
+    const p = world.worldToLocal(at);
+    const x3 = p.y / (Math.sqrt(3) / 2), x2 = p.x - x3 / 2, x1 = 1 - x2 - x3;
+    if (x1 < -1e-9 || x2 < -1e-9 || x3 < -1e-9) return null;
+    return { x2: Math.max(0, x2), x3: Math.max(0, x3), x1: Math.max(0, x1), T, onSection: true, onPlane: true, pos: p };
+  }
+  if (pickSeg) pickSeg.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => {
+    pickSeg.querySelectorAll('.seg-btn').forEach(o => o.classList.toggle('on', o === b));
+  }));
   let dragged = false;
   renderer.domElement.addEventListener('pointerdown', () => { dragged = false; });
   renderer.domElement.addEventListener('pointermove', ev => {
     if (ev.buttons) { dragged = true; return; }
     const q = hit(ev);
-    if (q) read.textContent = comp(q) + (q.onSection ? '' : '  |  surface ' + tLab(q.T) + ' (from the mesh; click for the engine)');
+    if (q) read.textContent = comp(q) + (q.onPlane ? '  |  plane at ' + tLab(q.T) + ' (click for the phases there)'
+      : '  |  surface ' + tLab(q.T) + ' (from the mesh; click for the engine)');
   });
   renderer.domElement.addEventListener('click', ev => {
     if (dragged || !started()) return;

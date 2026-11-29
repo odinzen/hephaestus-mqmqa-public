@@ -322,7 +322,19 @@ function init() {
       scene.add(plane);
     }
     plane.position.z = z;
+    markStale();
     render();
+  }
+
+  // A section belongs to one temperature. While the plane sits anywhere else (dragging, or
+  // waiting for the engine after a release) the old section fades, so it is not read as the
+  // answer at the new temperature.
+  function markStale() {
+    if (!section) return;
+    const stale = Math.abs(+tIn.value - sectionT) > 0.5;
+    section.children.forEach(obj => [].concat(obj.material).forEach(m => {
+      m.transparent = true; m.opacity = stale ? 0.15 : (obj === section.userData.mesh ? 0.97 : 1);
+    }));
   }
 
   // ---- saved points: every click is numbered on the plot and listed under the card, the
@@ -364,8 +376,10 @@ function init() {
   function say(which, text) { lane[which].now = text; renderStatus(); }
 
   // The engine reports nothing mid-call, so the countdown is how long the same job took last
-  // time in this browser; the first run uses typical times.
-  const EST_DEFAULT = { section: 15, point: 15, coarse: 180, refined: 600 };
+  // time in this browser; the first run uses typical times. A click on the section needs only
+  // the phases there (about a second), a click on the surface also searches for its liquidus,
+  // so the two keep separate times.
+  const EST_DEFAULT = { section: 15, point: 15, pointOnSection: 2, coarse: 180, refined: 600 };
   const estKey = job => 'v3-est:' + sysKey + ':' + job;
   function estimate(job) {
     try { const v = +localStorage.getItem(estKey(job)); if (v > 0) return v; } catch (e) { /* storage off */ }
@@ -379,9 +393,11 @@ function init() {
   function sayTimed(which, text, job) {
     clearInterval(timers[which]);
     const est = estimate(job), t0 = Date.now();
+    // jobs of a few seconds show the time run so far; a countdown would sit at '1 s'
     const tick = () => {
       const run = (Date.now() - t0) / 1000, left = est - run;
-      say(which, text + ': ' + (left > 1 ? 'about ' + fmt(left) + ' left' : fmt(run) + ', longer than usual'));
+      say(which, text + ': ' + (est >= 5 && left > 1 ? 'about ' + fmt(left) + ' left'
+        : fmt(run) + (run > est + 2 ? ', longer than usual' : '')));
     };
     tick();
     timers[which] = setInterval(tick, 1000);
@@ -390,15 +406,16 @@ function init() {
   function stopTimers() { Object.values(timers).forEach(clearInterval); }
 
   // -- the sections-and-points engine: one job at a time. Every click is recorded, so clicks
-  // queue in order; slider moves keep only the newest position. Clicks go ahead of a section.
+  // queue in order; slider moves keep only the newest position. The section goes first: it is
+  // what the view shows, and the clicks waiting behind it are then read at its temperature.
   const want = { section: null };
   const clicks = [];
   let quickLoop = 0;
   const comp = q => sys.corners.map((c, k) => c + ' ' + [q.x1, q.x2, q.x3][k].toFixed(3)).join(', ');
   function showWaiting() {
     const w = [];
-    if (clicks.length) w.push(clicks.length + (clicks.length > 1 ? ' clicks' : ' click'));
     if (want.section !== null) w.push('section at ' + tLab(want.section));
+    if (clicks.length) w.push(clicks.length + (clicks.length > 1 ? ' clicks' : ' click'));
     lane.quick.next = w.length ? 'queued: ' + w.join(', then ') : '';
     renderStatus();
   }
@@ -412,7 +429,7 @@ function init() {
     const gen = quickLoop = generation;
     try {
       while (gen === generation) {
-        const kind = clicks.length ? 'point' : want.section !== null ? 'section' : null;
+        const kind = want.section !== null ? 'section' : clicks.length ? 'point' : null;
         if (!kind) break;
         const payload = kind === 'point' ? clicks.shift() : want.section;
         if (kind === 'section') want.section = null;
@@ -445,14 +462,15 @@ function init() {
     section = meshFrom(r.mesh, 0.97, false);
     sectionT = T;
     world.add(section);
+    markStale();
     setLegend(); render();
     lastSectionNote = 'Section at ' + tLab(T) + ' ready (' + (from || fmt(r.seconds)) + ')';
     sayDone('quick', lastSectionNote);
   }
 
   async function computePoint(pin, gen) {
-    const q = pin.q;
-    sayTimed('quick', 'Reading point ' + pin.n, 'point');
+    const q = pin.q, job = q.onSection ? 'pointOnSection' : 'point';
+    sayTimed('quick', 'Reading point ' + pin.n, job);
     const t0 = Date.now(), lines = [comp(q)];
     try {
       if (!q.onSection) {
@@ -471,7 +489,7 @@ function init() {
     pin.txt = lines.join('  |  ');
     read.textContent = 'Point ' + pin.n + ': ' + pin.txt;
     renderPins();
-    remember('point', (Date.now() - t0) / 1000);
+    remember(job, (Date.now() - t0) / 1000);
     sayDone('quick', lastSectionNote || 'Point read');
   }
 

@@ -64,8 +64,17 @@ def _excess_args(inp, X):
             _ints(ex["addcat"]), _ints(inp["cat_group"]), _ints(inp["an_group"])]
 
 
+@pytest.mark.parametrize("chi", mqmqa.CHI_CONVENTIONS)
 @pytest.mark.parametrize("path,p", _liquids())
-def test_gradients_match_central_differences(path, p):
+def test_gradients_match_central_differences(path, p, chi):
+    mqmqa.set_chi_convention(chi)
+    try:
+        _check_gradients(path, p)
+    finally:
+        mqmqa.set_chi_convention("published")
+
+
+def _check_gradients(path, p):
     db = mqmqa.Database.read(path)
     T = 1500.0
     inp = eqm.build_inputs(db, p, T)

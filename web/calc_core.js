@@ -48,6 +48,8 @@ function makeApi(M){
     equil:  M.cwrap('mqmqa_equilibrate','number',Array(41).fill('number')),
     // gas constant: the engine-wide mode, each database's own value, the value in use
     setRMode: M.cwrap('mqmqa_set_gas_constant','number',['number']),
+    setChi: M.cwrap('mqmqa_set_chi_convention','number',['number']),
+    chiMode: M.cwrap('mqmqa_chi_convention','number',[]),
     RMode:  M.cwrap('mqmqa_gas_constant_mode','number',[]),
     RChoice: M.cwrap('mqmqa_gas_constant_choice','number',['number']),
     REff:   M.cwrap('mqmqa_gas_constant','number',['number']),

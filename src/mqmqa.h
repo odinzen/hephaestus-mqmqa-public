@@ -46,6 +46,21 @@ MQMQA_API double mqmqa_gas_constant_choice(int choice);
  * as-assessed mode, the forced value otherwise. */
 MQMQA_API double mqmqa_gas_constant(double own);
 
+/* How the G-code Chi variables of a reciprocal SUBQ phase weight the quadruplets that
+ * pair the fixed ion with another ion of its sublattice. PUBLISHED, the default, is 0.5
+ * (Lambotte and Chartrand, J. Chem. Thermodyn. 43 (2011) 1678, Eq A.9; Poschmann et
+ * al., Calphad 75 (2021) 102341, Eq 22). PYCALPHAD is 1.0, as pycalphad's
+ * ModelMQMQA._Chi_mix evaluates them, for comparing with pycalphad. Engine-wide, read
+ * at every evaluation; no other phase type or term depends on it. */
+enum {
+    MQMQA_CHI_PUBLISHED = 0,
+    MQMQA_CHI_PYCALPHAD = 1
+};
+
+/* Select the convention; returns 0, or -1 (and changes nothing) for an unknown one. */
+MQMQA_API int mqmqa_set_chi_convention(int convention);
+MQMQA_API int mqmqa_chi_convention(void);
+
 /* Where a loaded database's R comes from. Each database (mqmqa_db_R_*, xtdb_R_*,
  * mqmqa_gas_R_*) reports its value and source:
  *   FILE        the file states R (a TDB FUNCTION R, an XTDB TPfun R, the gas-constant

@@ -123,6 +123,7 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
     header.hero { flex-wrap:wrap; justify-content:flex-start; gap:.5rem; }
     header.hero .hero-left { flex:1 0 100%; }
   }
+  #chiw-toggle { font-family:var(--font-mono); }
   .gasr-opt.on { border-color:var(--brand); font-weight:600; }
   .tip { position:absolute; z-index:50; width:19rem; padding:.5rem .65rem; border-radius:8px;
          background:var(--card); color:var(--ink); border:1px solid var(--brand);
@@ -394,6 +395,11 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
       <button class="theme-toggle" id="gasr-toggle" type="button" aria-haspopup="true"
               aria-expanded="false" aria-label="Gas constant R">R</button>
       <div class="gasr-menu" id="gasr-menu" role="menu"></div>
+    </div>
+    <div class="gasr" id="chiw">
+      <button class="theme-toggle" id="chiw-toggle" type="button" aria-haspopup="true"
+              aria-expanded="false" aria-label="Mixed-liquid weight">&chi;</button>
+      <div class="gasr-menu" id="chiw-menu" role="menu"></div>
     </div>
     <div class="gasr" id="dbmenu">
       <button class="theme-toggle" id="dbmenu-toggle" type="button" aria-haspopup="true"
@@ -700,9 +706,10 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
       height. Each colored field is where one solid crystallizes first, and the dark lines between
       fields are the eutectic valleys. The green plane marks one temperature, and the exact isothermal
       section at that temperature is drawn in it once the engine has solved it, which takes 5-30 s
-      for a new temperature. A click on the plane gives the phases present at that composition and
-      the plane's temperature. With <b>Clicks read: Surface</b>, a click on the surface gives the
-      liquidus there and the first solid to crystallize. Hovering only reads the drawn mesh. A new
+      for a new temperature. A click reads what is in front: on the plane, the phases at that
+      composition and the plane's temperature; on the surface, the liquidus there and the first solid
+      to crystallize. Tick <b>Cut the surface at the plane</b> to reach the plane under the surface.
+      Hovering only reads the drawn mesh. A new
       section is calculated before any clicks still waiting, and <b>clear</b> on the list of points
       cancels those clicks. A legend entry hides or shows its field. Everything is calculated in the background in your
       browser, so the page stays responsive.</p>
@@ -725,11 +732,6 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
         <b id="v3-tval">1873 K</b>
       </label>
       <label><input type="checkbox" id="v3-clip"> Cut the surface at the plane</label>
-      <span class="row" style="gap:.4rem; align-items:center"><span class="muted">Clicks read</span>
-        <span class="seg" id="v3-pick">
-          <button type="button" class="seg-btn on" data-pick="plane">Plane</button>
-          <button type="button" class="seg-btn" data-pick="surface">Surface</button>
-        </span></span>
       <button id="v3-go" class="seg-btn on" type="button" style="border-radius:8px">Start the 3D view</button>
     </div>
     <div class="tern-read" id="v3-status">Press Start. What is running, its time left and the queue show here.</div>
@@ -953,7 +955,7 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
 <script src="./tips.js"></script>
 <script src="./references.js"></script>
 <script src="./refs.js"></script>
-<script src="./hephaestus.js?v=12471b9cba53"></script>
+<script src="./hephaestus.js?v=c91e0ba6a0fd"></script>
 <script src="./calc_core.js"></script>
 <script src="./calc_pool.js"></script>
 <script src="./svg_export.js"></script>
@@ -976,6 +978,23 @@ const R_CHOICES = [
   {mode: 3, label: '8.314462618 (exact SI)', tip: 'The exact SI value (CODATA 2018 ' + Refs.cite('tiesinga2021') + '), used by '
     + 'NASA and Cantera gas data. Forces this value everywhere.'},
 ];
+// The two weights of the reciprocal quadruplets in the G-code Chi variables (the engine's
+// mqmqa_set_chi_convention, in the order of its enum), with their hover explanations.
+const CHI_HEAD = 'Only matters for a liquid where cations and anions both mix (a reciprocal '
+  + 'liquid). Sets how much the mixed groups of neighboring ions count in interaction terms '
+  + 'that change with composition. Hover a choice for details.';
+const CHI_CHOICES = [
+  {mode: 0, label: 'Published (0.5)', short: '½', tip: 'Counts each mixed group at half '
+    + 'weight, as the model\'s authors published it (Lambotte and Chartrand 2011 ' + Refs.cite('lambotte2011') + ', the form '
+    + 'FactSage uses). Recommended. It changes results only for a liquid where both cations '
+    + 'and anions mix and an interaction term depends on composition. Every database shipped '
+    + 'here gives the same numbers either way.'},
+  {mode: 1, label: 'pycalphad (1.0)', short: '1', tip: 'Counts each mixed group at full '
+    + 'weight, as pycalphad does, and as this calculator did up to release v0.8.1. Choose it to '
+    + 'compare results with pycalphad line by line. It changes the same liquids as the '
+    + 'published choice, and nothing else.'},
+];
+window.chiConvention = () => api ? api.chiMode() : 0;
 // Declaring a database's own R uses the same labels; the tooltips say what a declaration does,
 // since it sets one database's value rather than forcing one everywhere.
 const R_DECLARE_TIPS = [
@@ -2665,6 +2684,35 @@ window.onTUnit(()=>{ if(pdResult) drawDiagram(); });
   sync();
 })();
 
+// Mixed-liquid weight: the same hover menu as R. A change recomputes the cards through the
+// event they already listen to for a new gas constant.
+(function(){ const box=document.getElementById('chiw'), btn=document.getElementById('chiw-toggle'),
+      menu=document.getElementById('chiw-menu'); if(!box) return;
+  const head = document.createElement('div');
+  head.className = 'gasr-head'; head.textContent = CHI_HEAD;
+  menu.appendChild(head);
+  const opts = CHI_CHOICES.map(c => {
+    const b = rOption('gasr-opt', c.label, c.tip);
+    b.setAttribute('role', 'menuitemradio');
+    b.addEventListener('click', () => {
+      if (!api || api.setChi(c.mode) !== 0) return;
+      sync(); box.classList.remove('open');
+      window.dispatchEvent(new Event('hmqmqa-gasr'));
+    });
+    menu.appendChild(b);
+    return b;
+  });
+  function sync(){
+    const m = api ? api.chiMode() : 0;
+    opts.forEach((b, i) => { b.classList.toggle('on', i === m); b.setAttribute('aria-checked', i === m); });
+    btn.classList.toggle('forced', m !== 0);
+    btn.textContent = 'χ' + CHI_CHOICES[m].short;
+    btn.title = 'Mixed-liquid weight: ' + CHI_CHOICES[m].label;
+  }
+  const open = headerMenu(box, btn, menu);
+  sync();
+})();
+
 // First-time guide. While the ? toggle is on (the default until a visitor turns it off), each
 // section opens with numbered steps and the main controls explain themselves on hover. The
 // choice is remembered in this browser.
@@ -2704,7 +2752,7 @@ const GUIDE_STEPS = {
     'Pick a system and press Start the 3D view. The status line shows what is running and the time left.',
     'Drag to turn the view. Hold Ctrl and scroll, or pinch on a trackpad, to zoom; a plain scroll moves the page.',
     'Move the temperature slider and release it. The old section fades, and the new one appears in the green plane when the status line says it is ready.',
-    'Click on the plane for the phases at that composition and temperature, or switch Clicks read to Surface for the liquidus there. Clicks are numbered and listed.']],
+    'Click the plane for the phases at that composition and temperature, or the surface for the liquidus there. Clicks are numbered and listed.']],
   buildercard: ['Build a simple eutectic diagram from your own numbers.', [
     'Choose the number of components and a preset to start from.',
     'Change each component\'s melting point and heat of fusion, and the interaction W, with the sliders.',
@@ -2751,7 +2799,6 @@ const GUIDE_TIPS = {
   'v3-sys': 'The three-component system to show.',
   'v3-t': 'The temperature of the green plane. Release the slider to calculate the section there.',
   'v3-clip': 'Hide the part of the surface above the plane, so the section shows from above.',
-  'v3-pick': 'What a click reads: the phases at the plane\'s temperature, or the liquidus on the surface.',
   'v3-go': 'Start the background calculation of the 3D surface.',
   'bld-nseg': 'How many components the diagram has (2, 3 or 4).',
   'bld-preset': 'Start from a ready-made set of values.',

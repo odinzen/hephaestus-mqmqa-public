@@ -1,0 +1,16 @@
+{
+  "name": "Hephaestus",
+  "short_name": "Hephaestus",
+  "description": "A free calculator for slags, salts and alloys. Runs on the device, works offline, uploads nothing.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a170f",
+  "theme_color": "#1a170f",
+  "categories": ["education", "science", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

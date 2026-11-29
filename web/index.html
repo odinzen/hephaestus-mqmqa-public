@@ -220,7 +220,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
          padding:.05rem .3rem; border-radius:4px; }
 
   /* ternary phase-diagram showcase */
-  .v3-wrap { position:relative; max-width:52rem; margin:.4rem auto 0; }
+  .v3-wrap { position:relative; max-width:52rem; margin:.4rem auto 0; border:1px solid var(--muted); }
+  .v3-hint { position:absolute; left:50%; bottom:.8rem; transform:translateX(-50%); pointer-events:none;
+             padding:.35rem .7rem; background:var(--card); border:1px solid var(--brand); color:var(--ink);
+             font-size:var(--fs-xs); opacity:0; transition:opacity .2s; white-space:nowrap; }
+  .v3-hint.on { opacity:1; }
   .v3-wrap canvas { display:block; width:100%; cursor:crosshair; touch-action:none; }
   .v3-corner { position:absolute; transform:translate(-50%, -140%); pointer-events:none;
     font-weight:600; color:var(--ink); font-size:var(--fs-sm); white-space:nowrap; }
@@ -683,11 +687,19 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       height. Each colored field is where one solid crystallizes first, and the dark lines between
       fields are the eutectic valleys. The green plane marks one temperature, and the exact isothermal
       section at that temperature is drawn in it once the engine has solved it, which takes 5-30 s
-      for a new temperature. A click gives the engine's own answer at that point (its liquidus and the
-      phases present at the plane's temperature), while hovering only reads the drawn surface. A new
+      for a new temperature. A click on the plane gives the phases present at that composition and
+      the plane's temperature. With <b>Clicks read: Surface</b>, a click on the surface gives the
+      liquidus there and the first solid to crystallize. Hovering only reads the drawn mesh. A new
       section is calculated before any clicks still waiting, and <b>clear</b> on the list of points
       cancels those clicks. A legend entry hides or shows its field. Everything is calculated in the background in your
       browser, so the page stays responsive.</p>
+    <p class="tern-note"><b>How this relates to the 2D diagrams.</b> Seen from straight above, the surface
+      is the liquidus projection: each field is the primary phase field of one solid, and its height is
+      the liquidus temperature. The plane at one temperature is the isothermal section at that
+      temperature, the diagram the live ternary draws. Where the plane cuts the surface is the liquidus
+      isotherm, which is both the edge of the liquid field in the section and one of the isotherm lines
+      of the projection. A click on the plane gives the same answer as <b>What is in my melt?</b> at
+      that composition and temperature.</p>
     <div class="tern-ctl">
       <label>System
         <select id="v3-sys">
@@ -700,6 +712,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <b id="v3-tval">1873 K</b>
       </label>
       <label><input type="checkbox" id="v3-clip"> Cut the surface at the plane</label>
+      <span class="row" style="gap:.4rem; align-items:center"><span class="muted">Clicks read</span>
+        <span class="seg" id="v3-pick">
+          <button type="button" class="seg-btn on" data-pick="plane">Plane</button>
+          <button type="button" class="seg-btn" data-pick="surface">Surface</button>
+        </span></span>
       <button id="v3-go" class="seg-btn on" type="button" style="border-radius:8px">Start the 3D view</button>
     </div>
     <div class="tern-read" id="v3-status">Press Start. What is running, its time left and the queue show here.</div>
@@ -2672,9 +2689,9 @@ const GUIDE_STEPS = {
     'Move over the diagram to read the stable phases, and tap to pin a point to the list.']],
   vis3dcard: ['The liquidus as a 3D surface, temperature as height.', [
     'Pick a system and press Start the 3D view. The status line shows what is running and the time left.',
-    'Drag to turn the view and scroll to zoom.',
+    'Drag to turn the view. Hold Ctrl and scroll, or pinch on a trackpad, to zoom; a plain scroll moves the page.',
     'Move the temperature slider and release it. The old section fades, and the new one appears in the green plane when the status line says it is ready.',
-    'Click a point for the engine\'s own answer there. Clicks are numbered and listed.']],
+    'Click on the plane for the phases at that composition and temperature, or switch Clicks read to Surface for the liquidus there. Clicks are numbered and listed.']],
   buildercard: ['Build a simple eutectic diagram from your own numbers.', [
     'Choose the number of components and a preset to start from.',
     'Change each component\'s melting point and heat of fusion, and the interaction W, with the sliders.',
@@ -2720,7 +2737,8 @@ const GUIDE_TIPS = {
   'live-go': 'Solve the whole diagram at this temperature. It takes a few seconds.',
   'v3-sys': 'The three-component system to show.',
   'v3-t': 'The temperature of the green plane. Release the slider to calculate the section there.',
-  'v3-clip': 'Hide the part of the surface below the plane, to see the section clearly.',
+  'v3-clip': 'Hide the part of the surface above the plane, so the section shows from above.',
+  'v3-pick': 'What a click reads: the phases at the plane\'s temperature, or the liquidus on the surface.',
   'v3-go': 'Start the background calculation of the 3D surface.',
   'bld-nseg': 'How many components the diagram has (2, 3 or 4).',
   'bld-preset': 'Start from a ready-made set of values.',

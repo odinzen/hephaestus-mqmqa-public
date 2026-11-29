@@ -4315,7 +4315,9 @@ const GUIDE_TIPS = {
     window.setT(info, '<b>' + esc(fname) + '</b> &middot; elements ' + esc(elems.join(', '))
       + ' &middot; ' + phases.length + ' phases: ' + esc(phases.join(', '))
       + '<br>Diagram: mole fraction x(' + esc(elemB) + ') vs temperature, '
-      + window.tTok(win[0]) + ' to ' + window.tTok(win[1]) + ', calculated live from the third-generation Gibbs energies.', true);
+      + window.tTok(win[0]) + ' to ' + window.tTok(win[1]) + ', calculated live from the third-generation Gibbs energies. '
+      + 'Shaded areas are one phase and blank areas two. Vertical lines are compounds of fixed composition, '
+      + 'and horizontal lines are invariant reactions such as a eutectic.', true);
     if (pin) pinUpload(fname, text);
     draw();
   }
@@ -4339,7 +4341,11 @@ const GUIDE_TIPS = {
       return { g, fixed: M.getValue(fx,'double'), ok: !!M.getValue(ok,'i32') };
     };
     const NS = 96;                       // composition samples per solution phase
-    const grid = new Int16Array(W*H);    // phase index, or -1 for a two-phase region
+    const NP = phases.length;
+    // phase index for a single-phase field; -(1 + a*NP + b) for the two-phase field of a and b,
+    // so the line where one two-phase field meets another (an invariant) is drawn too
+    const grid = new Int16Array(W*H);
+    const stoich = new Array(NP).fill(false), seen = new Set(), lines = new Map();
     for (let r=0; r<H; r++){
       const T = win[0] + (win[1]-win[0]) * (H-1-r) / (H-1);   // row 0 = top = hottest
       // collect points (x, G, phase)
@@ -4347,6 +4353,7 @@ const GUIDE_TIPS = {
       for (let p=0; p<phases.length; p++){
         const probe = pg(p, 1e-6, T);
         if (probe.fixed >= 0){                       // stoichiometric: single point
+          stoich[p] = true;
           const s = pg(p, probe.fixed, T);
           if (s.ok && isFinite(s.g)){ px.push(probe.fixed); pgv.push(s.g); pp.push(p); }
           continue;
@@ -4377,17 +4384,32 @@ const GUIDE_TIPS = {
         }
         hv.push(i);
       }
-      // for each column x, find the hull segment and whether its ends are the same phase
+      // neighbouring samples of one phase are a single-phase field; a wider step of the same
+      // phase is a miscibility gap, which is two-phase like any other tie line
+      const single = k => cp[hv[k]]===cp[hv[k+1]] && cx[hv[k+1]]-cx[hv[k]] <= 2.5/NS;
       for (let c=0;c<W;c++){
         const x = c/(W-1);
         let k=0; while (k<hv.length-1 && cx[hv[k+1]] < x) k++;
         if (k>=hv.length-1){ grid[r*W+c] = cp[hv[hv.length-1]]; continue; }
         const pa=cp[hv[k]], pb=cp[hv[k+1]];
-        grid[r*W+c] = (pa===pb) ? pa : -1;      // -1: two-phase (tie-line) region
+        grid[r*W+c] = single(k) ? pa : -(1 + pa*NP + pb);
+        if (single(k)) seen.add(pa);
+      }
+      // a compound of fixed composition, or a field narrower than one column (a pure end member,
+      // a sliver of solubility), would vanish between columns: mark it in its own column
+      for (let k=0;k<hv.length;k++){
+        const p = cp[hv[k]];
+        if (!stoich[p] && ((k>0 && single(k-1)) || (k<hv.length-1 && single(k)))) continue;
+        const c = Math.round(cx[hv[k]]*(W-1));
+        grid[r*W+c] = p; seen.add(p);
+        if (stoich[p]){
+          const L = lines.get(p) || { c, top: r, bottom: r };
+          L.top = Math.min(L.top, r); L.bottom = Math.max(L.bottom, r); lines.set(p, L);
+        }
       }
     }
     M._free(fx); M._free(ok);
-    return grid;
+    return { grid, seen, lines, stoich };
   }
 
   function draw(){
@@ -4400,13 +4422,20 @@ const GUIDE_TIPS = {
     const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0);
     g.clearRect(0,0,cssW,cssH);
 
-    const mL=54, mR=12, mT=30, mB=42;                 // plot margins
-    const PW=cssW-mL-mR, PH=cssH-mT-mB;
+    const mL=54, mR=12, mB=42;                         // plot margins; the top one holds the legend
+    const PW=cssW-mL-mR;
     const ink=css('--ink')||'#1b1f24', muted=css('--muted')||'#5b6470',
           line=css('--line')||'#e3e6ea', bg=css('--card')||'#fff';
 
-    const grid = stableMap(Math.max(160,Math.round(PW)), Math.max(140,Math.round(PH)));
-    const GW = Math.max(160,Math.round(PW)), GH = Math.max(140,Math.round(PH));
+    // the map's resolution is fixed here; it is scaled into the frame once the legend is laid out
+    const GW = Math.max(160,Math.round(PW)), GH = Math.max(140,Math.round(cssH*0.75));
+    const { grid, seen, lines, stoich } = stableMap(GW, GH);
+    const shown = phases.map((nm,p)=>p).filter(p => seen.has(p));
+    g.font='11px system-ui,sans-serif';
+    let rows = 1, rowW = 0;
+    shown.forEach(p => { const w = 26 + g.measureText(phases[p]).width + 12;
+      if (rowW && rowW + w > PW) { rows++; rowW = 0; } rowW += w; });
+    const mT = 26 + rows*15 + 6, PH = cssH - mT - mB;
     // phase -> color
     const color = {}; let ci=0;
     phases.forEach((nm,p)=>{ color[p] = (nm.toUpperCase().startsWith('LIQ')) ? (css('--accent')||'#2a9d4f') : PALETTE[ci++ % PALETTE.length]; });
@@ -4455,17 +4484,29 @@ const GUIDE_TIPS = {
     g.save(); g.translate(14, mT+PH/2); g.rotate(-Math.PI/2);
     g.fillText('Temperature / '+window.tSym(), 0, 0); g.restore();
     g.textAlign='left'; g.font='600 13px system-ui,sans-serif';
-    g.fillText(elems.join('–')+'  (XTDB, third generation)', mL, mT-10);
+    g.fillText(elems.join('–')+'  (XTDB, third generation)', mL, 16);
 
-    // legend of single-phase colors
-    let lx=mL, ly=mT+6;
-    g.font='11px system-ui,sans-serif'; g.textBaseline='middle';
-    phases.forEach((nm,p)=>{
-      g.fillStyle=color[p]; g.globalAlpha=0.55; g.fillRect(lx,ly-5,10,10); g.globalAlpha=1;
-      g.strokeStyle=line; g.strokeRect(lx,ly-5,10,10);
+    // compounds of fixed composition are lines; name each at the top of its line
+    g.font='11px system-ui,sans-serif'; g.textBaseline='bottom';
+    lines.forEach((L, p) => {
+      const x = mL + PW*L.c/(GW-1), y = mT + PH*L.top/(GH-1);
+      const right = x > mL + PW - 70;
+      g.fillStyle=ink; g.textAlign = right ? 'right' : 'left';
+      g.fillText(phases[p], x + (right ? -4 : 4), Math.max(mT + 12, y - 2));
+    });
+
+    // legend above the frame: the phases stable somewhere in the window, a swatch for an area
+    // and a short line for a compound of fixed composition
+    let lx=mL, ly=26 + 7;
+    g.textBaseline='middle';
+    shown.forEach(p=>{
+      const nm = phases[p], w = 26 + g.measureText(nm).width + 12;
+      if (lx > mL && lx + w > mL + PW){ lx=mL; ly+=15; }
+      if (stoich[p]){ g.strokeStyle=ink; g.lineWidth=2; g.beginPath(); g.moveTo(lx+5,ly-6); g.lineTo(lx+5,ly+6); g.stroke(); g.lineWidth=1; }
+      else { g.fillStyle=color[p]; g.globalAlpha=0.55; g.fillRect(lx,ly-5,10,10); g.globalAlpha=1;
+             g.strokeStyle=line; g.strokeRect(lx,ly-5,10,10); }
       g.fillStyle=ink; g.textAlign='left'; g.fillText(nm, lx+14, ly);
-      lx += 16 + g.measureText(nm).width + 12;
-      if (lx > mL+PW-60){ lx=mL; ly+=15; }
+      lx += w;
     });
   }
 

@@ -1,12 +1,16 @@
 """G-code (Chi) excess terms in reciprocal salts vs pycalphad.
 
 Where both sublattices mix, the Chi variables of a SUBQ phase also count the
-quadruplets that pair the fixed ion with another ion of its sublattice, each with
-weight 1.0 as pycalphad evaluates them (the published equation writes 0.5); a SUBG
-phase leaves them out. Synthetic Na-K-Mg / Cl-F-Br salts written as uTDB and converted
-to .dat (and to SUBG) cover cation- and anion-side terms, several exponent pairs, and
-chemical groups on either sublattice. The group interpolation of a Q term, or of a
-term with an additional cation, stays refused there.
+quadruplets that pair the fixed ion with another ion of its sublattice; a SUBG phase
+leaves them out. The engine weights them 0.5 by default, as published (Lambotte and
+Chartrand 2011, Eq A.9); pycalphad weights them 1.0. The comparisons with pycalphad run
+under the engine's "pycalphad" Chi convention, so everything else in the term
+(exponents, sides, chemical groups, the SUBQ/SUBG split, the minimizer) is checked
+against it; the published weight is checked on its own at the end. Synthetic
+Na-K-Mg / Cl-F-Br salts written as uTDB and converted to .dat (and to SUBG) cover
+cation- and anion-side terms, several exponent pairs, and chemical groups on either
+sublattice. The group interpolation of a Q term, or of a term with an additional
+cation, stays refused there.
 """
 import math
 import os
@@ -20,6 +24,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(__file__))
 import roundtrip_util as U  # noqa: E402
 import test_chemical_groups as G  # noqa: E402
+import mqmqa  # noqa: E402
 from mqmqa import Database  # noqa: E402
 from mqmqa import equilibrium as eq  # noqa: E402
 from mqmqa._abi import c_equilibrate  # noqa: E402
@@ -27,6 +32,20 @@ from mqmqa._abi import c_equilibrate  # noqa: E402
 pytest.importorskip("pycalphad")
 
 EXPONENTS = [(1, 0), (0, 1), (1, 1), (2, 1), (1, 3)]
+
+
+@pytest.fixture(autouse=True)
+def pycalphad_chi():
+    """pycalphad's weight for the comparisons, the default restored afterwards."""
+    assert mqmqa.chi_convention() == "published"
+    mqmqa.set_chi_convention("pycalphad")
+    yield
+    mqmqa.set_chi_convention("published")
+
+
+@pytest.fixture
+def published_chi(pycalphad_chi):
+    mqmqa.set_chi_convention("published")
 
 
 def _subg(path):
@@ -229,6 +248,50 @@ def test_reciprocal_equilibrium_matches_pycalphad(tmp_path):
                        v.X("F"): 0.15})
     gm_py = float(out.GM.values.squeeze())
     assert abs(res["GM"] - gm_py) <= 1e-4 * max(1.0, abs(gm_py)), (res["GM"], gm_py)
+
+
+# ---- the published weight, the default ----
+
+@pytest.mark.parametrize("pq", EXPONENTS, ids=lambda pq: f"p{pq[0]}q{pq[1]}")
+@pytest.mark.parametrize("side", ["cation", "anion"])
+def test_published_weight_follows_eq_A9(tmp_path, side, pq, published_chi):
+    """Lambotte and Chartrand's Eq A.9: X(ij/k2) + 0.5 sum_l X(ij/kl). A single term's
+    excess is proportional to chi_i^p chi_j^q, so pycalphad's value (weight 1.0) times
+    the ratio of the Chi products at 0.5 and 1.0 is the published energy, with every
+    other part of the term still pycalphad's."""
+    p, q = pq
+    term = ("G", "NA", "K", "CL", "CL") if side == "cation" else ("G", "NA", "NA", "CL", "F")
+    path = _salt(tmp_path, "SUBQ", ["NA", "K"], ["CL", "F"], [1, 1], [1, 1],
+                 [term + pq + (0, None, -9000)])
+    db = Database.read(str(path))
+    ph = db.phase_index("L")
+    ijfm = (0, 1, 0, 1)        # NA, K / CL, F, the order the asserts in the test above pin
+    theirs = _oracle(path, db, ph)
+    rng = np.random.default_rng(11)
+    for T in (1273.37, 1873.37):
+        Xkey = _random_X(rng, G._quads(db, ph))
+        ci, cj = _chi(Xkey, *ijfm, side == "cation", 0.5)
+        ci1, cj1 = _chi(Xkey, *ijfm, side == "cation", 1.0)
+        published = theirs(T, Xkey) * (ci ** p * cj ** q) / (ci1 ** p * cj1 ** q)
+        ours = G._excess(db, ph, T, Xkey)
+        assert U.rel(ours, published) < U.ORACLE_TOL, (T, ours, published)
+        assert U.rel(ours, theirs(T, Xkey)) > 1e6 * U.ORACLE_TOL
+
+
+def test_subg_does_not_depend_on_the_convention(tmp_path):
+    path = _salt(tmp_path, "SUBG", ["NA", "K"], ["CL", "F"], [1, 1], [1, 1], FOUR)
+    db = Database.read(str(path))
+    ph = db.phase_index("L")
+    Xkey = _random_X(np.random.default_rng(13), G._quads(db, ph))
+    pyc = G._excess(db, ph, 1500.0, Xkey)
+    mqmqa.set_chi_convention("published")
+    assert G._excess(db, ph, 1500.0, Xkey) == pyc
+
+
+def test_unknown_convention_refused():
+    with pytest.raises(ValueError, match="Chi convention"):
+        mqmqa.set_chi_convention("thermochimica")
+    assert mqmqa.chi_convention() == "pycalphad"
 
 
 # ---- still refused, loudly ----

@@ -158,9 +158,12 @@ The equations themselves are published in:
 
 One known difference between the papers and pycalphad: in a SUBQ phase where both
 sublattices mix, the G-code Chi variables also count the reciprocal quadruplets. The
-published equation (Paz Soldan Palma et al., Eq 9) weights them 0.5; pycalphad's
-`ModelMQMQA._Chi_mix` weights them 1.0, and the engine follows pycalphad (`chi_quads` in
-`src/mqmqa.c`). pycalphad is distributed under the MIT License, whose notice is kept here
+published equations weight them 0.5 (Lambotte and Chartrand, J. Chem. Thermodyn. 43
+(2011) 1678, doi:10.1016/j.jct.2011.05.038, Eq A.9; Poschmann et al., Eq 22), and so does
+the engine by default (`chi_quads` in `src/mqmqa.c`). pycalphad's `ModelMQMQA._Chi_mix`
+weights them 1.0; `mqmqa.set_chi_convention("pycalphad")` selects that weight, and the
+pycalphad comparisons in the test suite run under it. Releases up to v0.8.1 used 1.0
+throughout. pycalphad is distributed under the MIT License, whose notice is kept here
 and in `NOTICE`:
 
     pycalphad, a Python library for the CALculation of PHAse Diagrams

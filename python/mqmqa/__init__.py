@@ -18,6 +18,9 @@ from ._abi import (
     gas_constant_mode,
     gas_constant_choice,
     gas_constant,
+    CHI_CONVENTIONS,
+    set_chi_convention,
+    chi_convention,
 )
 from ._database import ConversionError, Database, UnsupportedModelError, enumerate_quadruplets
 from ._xtdb import XTDB
@@ -36,6 +39,9 @@ __all__ = [
     "gas_constant_mode",
     "gas_constant_choice",
     "gas_constant",
+    "CHI_CONVENTIONS",
+    "set_chi_convention",
+    "chi_convention",
     "ConversionError",
     "Database",
     "UnsupportedModelError",

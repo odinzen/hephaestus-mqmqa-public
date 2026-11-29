@@ -14,6 +14,8 @@ _ffi.cdef(
     """
     int mqmqa_set_gas_constant(int mode);
     int mqmqa_gas_constant_mode(void);
+    int mqmqa_set_chi_convention(int convention);
+    int mqmqa_chi_convention(void);
     double mqmqa_gas_constant_choice(int choice);
     double mqmqa_gas_constant(double own);
     double mqmqa_R(void);
@@ -340,6 +342,24 @@ def set_gas_constant(mode):
 
 def gas_constant_mode():
     return GAS_CONSTANT_MODES[_lib.mqmqa_gas_constant_mode()]
+
+
+# Weight of the reciprocal quadruplets in a SUBQ phase's G-code Chi variables, in the
+# order of the C enum (MQMQA_CHI_PUBLISHED ...).
+CHI_CONVENTIONS = ("published", "pycalphad")
+
+
+def set_chi_convention(convention):
+    """Engine-wide weight of the reciprocal quadruplets in the G-code Chi variables of a
+    SUBQ phase: "published" (0.5, Lambotte and Chartrand 2011 Eq A.9, the default) or
+    "pycalphad" (1.0, as pycalphad evaluates them)."""
+    if convention not in CHI_CONVENTIONS:
+        raise ValueError(f"Chi convention must be one of {CHI_CONVENTIONS}, not {convention!r}")
+    _lib.mqmqa_set_chi_convention(CHI_CONVENTIONS.index(convention))
+
+
+def chi_convention():
+    return CHI_CONVENTIONS[_lib.mqmqa_chi_convention()]
 
 
 def gas_constant_choice(choice):

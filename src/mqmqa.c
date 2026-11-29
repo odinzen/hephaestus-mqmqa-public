@@ -450,15 +450,34 @@ static int needs_groups(const int *grp, int n, int i, int j)
     return 0;
 }
 
+static int g_chi_convention = MQMQA_CHI_PUBLISHED;
+
+int mqmqa_set_chi_convention(int convention)
+{
+    if (convention != MQMQA_CHI_PUBLISHED && convention != MQMQA_CHI_PYCALPHAD) return -1;
+    g_chi_convention = convention;
+    return 0;
+}
+
+int mqmqa_chi_convention(void) { return g_chi_convention; }
+
+static double chi_reciprocal_weight(void)
+{
+    return g_chi_convention == MQMQA_CHI_PYCALPHAD ? 1.0 : 0.5;
+}
+
 /* What the quadruplets of mixing-sublattice species a,b over the fixed ion f add to
  * the G-code Chi variables: X(ab/ff), and in a SUBQ phase also every reciprocal
  * quadruplet X(ab/fm) with another ion m of f's sublattice (in cation mixing; the
- * roles swap in anion mixing). A missing quadruplet counts as zero.
+ * roles swap in anion mixing), times chi_reciprocal_weight. A missing quadruplet counts
+ * as zero.
  *
- * The reciprocal terms carry weight 1.0, as in pycalphad's ModelMQMQA._Chi_mix, whose
- * sum over both slots of the fixed sublattice counts each X(ab/fm) twice at 1/2. The
- * equation as published (Paz Soldan Palma et al., arXiv:2204.09111, Eq 9, after
- * Poschmann et al. 2021) weights them 0.5; this engine uses 1.0 to match pycalphad. */
+ * The published weight is 0.5: Lambotte and Chartrand's Eq A.9 replaces X(ij/k2) by
+ * X(ij/k2) + 0.5 sum_l X(ij/kl), "also when i = j". pycalphad's _Chi_mix sums over both
+ * slots of the fixed sublattice and so counts each X(ab/fm) twice at 1/2, a weight of
+ * 1.0; MQMQA_CHI_PYCALPHAD selects that. Thermochimica cannot referee the choice: with
+ * such a term composition-dependent, its element potentials fail Gibbs-Duhem by about
+ * 2 kJ/mol (Shishin Fe-Sb-O-S slag, 2026-11-27). */
 static double chi_quads(int n_quads, const int *ca, const int *cb,
                         const int *ax, const int *ay, const double *X,
                         int cmix, int n_fixed, int subq, int a, int b, int f)
@@ -467,11 +486,12 @@ static double chi_quads(int n_quads, const int *ca, const int *cb,
                  : find_quad(n_quads, ca, cb, ax, ay, f, f, a, b);
     double s = q >= 0 ? X[q] : 0.0;
     if (!subq) return s;
+    const double w = chi_reciprocal_weight();
     for (int m = 0; m < n_fixed; ++m) {
         if (m == f) continue;
         q = cmix ? find_quad(n_quads, ca, cb, ax, ay, a, b, f, m)
                  : find_quad(n_quads, ca, cb, ax, ay, f, m, a, b);
-        if (q >= 0) s += X[q];
+        if (q >= 0) s += w * X[q];
     }
     return s;
 }
@@ -710,11 +730,12 @@ static double chi_quads_grad(int n_quads, const int *ca, const int *cb,
     double s = 0.0;
     if (q >= 0) { s = X[q]; d[q] += coef; }
     if (!subq) return s;
+    const double w = chi_reciprocal_weight();
     for (int m = 0; m < n_fixed; ++m) {
         if (m == f) continue;
         q = cmix ? find_quad(n_quads, ca, cb, ax, ay, a, b, f, m)
                  : find_quad(n_quads, ca, cb, ax, ay, f, m, a, b);
-        if (q >= 0) { s += X[q]; d[q] += coef; }
+        if (q >= 0) { s += w * X[q]; d[q] += w * coef; }
     }
     return s;
 }

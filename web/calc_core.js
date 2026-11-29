@@ -27,6 +27,8 @@ function makeApi(M){
     pairG:  M.cwrap('mqmqa_ph_pair_gibbs',null,['number','number','number','number']),
     nStoich:M.cwrap('mqmqa_db_num_stoich','number',['number']),
     stName: M.cwrap('mqmqa_db_stoich_name','string',['number','number']),
+    // a '#' placeholder a ChemSage file carries for an element no compound holds alone; never formed
+    stDummy:M.cwrap('mqmqa_db_stoich_dummy','number',['number','number']),
     stG:    M.cwrap('mqmqa_db_stoich_gibbs','number',['number','number','number']),
     stElems:M.cwrap('mqmqa_db_stoich_elems',null,['number','number','number']),
     isSubq: M.cwrap('mqmqa_db_phase_is_subq','number',['number','number']),
@@ -336,6 +338,7 @@ function pdDiscretes(endA, endB){
   const joinEls=new Set([varyA,varyB,common]); const out=[];
   const near=x=>Math.abs(x-Math.round(x))<1e-6;
   for(let i=0;i<api.nStoich(db);i++){
+    if(api.stDummy(db,i)) continue;
     const name=api.stName(db,i); const c=pdStoichComp(i);
     const els=Object.keys(c); if(!els.length || els.some(e=>!joinEls.has(e))) continue;
     const aA=c[varyA]||0, aB=c[varyB]||0, dA=endA.els[varyA], dB=endB.els[varyB];
@@ -634,6 +637,7 @@ function pdAlloyStoich(iA, iB){
   for(let e=0;e<nel;e++){ const nm=api.el(db,e); if(nm===elA) ia=e; if(nm===elB) ib=e; }
   const buf=M._malloc(nel*8);
   for(let i2=0;i2<api.nStoich(db);i2++){
+    if(api.stDummy(db,i2)) continue;
     api.stElems(db,i2,buf); const v=readD(buf,nel);
     let others=0; for(let e=0;e<nel;e++) if(e!==ia&&e!==ib) others+=Math.abs(v[e]);
     const nA=ia>=0?v[ia]:0, nB=ib>=0?v[ib]:0, tot=nA+nB;

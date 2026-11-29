@@ -134,29 +134,54 @@ file = "nasa_gas.dat"
 source = "data/gas/nasa_gas.dat"
 format = "dat"
 
-# The FeO-Al2O3 binary under iron saturation; the five-oxide slag will read it.
+# The FeO-Al2O3 binary under iron saturation; the five-oxide slag will read it. Loadable as a
+# preview while the slag refits are pending.
 [[database]]
 file = "FeO-Al2O3.dat"
 source = "data/feo-al2o3/FeO-Al2O3.dat"
 format = "dat"
+card = "load"
+button = "example-feo-al2o3"
+label = "FeO-Al2O3, iron-saturated (preview)"
+title = "FeO-Al2O3 under iron saturation"
+kind = "slag"
+blurb = "Liquid, wustite, corundum and hercynite spinel at iron saturation; a preview, to be refitted with the slag refits."
 
 # The MgO-Al2O3 binary (liquid, periclase and spinel solid solutions, corundum), for the
-# five-oxide slag build. Shipped without a load button until its browser card exists.
+# five-oxide slag build. Loadable as a preview while the slag refits are pending.
 [[database]]
 file = "MgO-Al2O3.dat"
 source = "data/mgo-al2o3/MgO-Al2O3.dat"
 format = "dat"
+card = "load"
+button = "example-mgo-al2o3"
+label = "MgO-Al2O3 (preview)"
+title = "MgO-Al2O3"
+kind = "oxide"
+blurb = "Liquid, periclase and spinel solid solutions, and corundum; a preview, to be refitted with the slag refits."
 
 # CaO-FeO under iron saturation: liquid, lime-wustite, iron. A building block of the
-# CaO-FeO-MgO-Al2O3-SiO2 slag; no card yet.
+# CaO-FeO-MgO-Al2O3-SiO2 slag; loadable as a preview while the slag refits are pending.
 [[database]]
 file = "CaO-FeO.dat"
 source = "data/cao-feo/CaO-FeO.dat"
 format = "dat"
+card = "load"
+button = "example-cao-feo"
+label = "CaO-FeO, iron-saturated (preview)"
+title = "CaO-FeO under iron saturation"
+kind = "slag"
+blurb = "Liquid, lime-wustite solid solution and iron at iron saturation; a preview, to be refitted with the slag refits."
 
 # Fe-O with ferric iron (wustite, magnetite, hematite, oxide liquid, O2, Fe), the redox piece of
-# the five-oxide slag program; no card yet, the program owner adds the browser card.
+# the five-oxide slag program; loadable as a preview while the slag refits are pending.
 [[database]]
 file = "Fe-O.dat"
 source = "data/fe-o/Fe-O.dat"
 format = "dat"
+card = "load"
+button = "example-fe-o"
+label = "Fe-O with ferric iron (preview)"
+title = "Fe-O with ferric iron"
+kind = "oxide"
+blurb = "Wustite, magnetite, hematite, the oxide liquid, oxygen and iron; a preview, to be refitted with the slag refits."

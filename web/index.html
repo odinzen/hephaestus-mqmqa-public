@@ -429,6 +429,10 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
       <button class="filebtn ghost" id="example-unified" type="button" data-shipped="AlZn-NaClKClMgCl2.utdb">Al recycling demo (alloy + salt flux, .utdb)</button>
       <button class="filebtn ghost" id="example-alzn-licl" type="button" data-shipped="AlZn-LiClKCl.utdb">Al-Zn + LiCl-KCl demo (alloy + salt, .utdb)</button>
       <button class="filebtn ghost" id="example-steel" type="button" data-shipped="FeC-FeOMgOSiO2.utdb">Steelmaking demo (steel + slag, .utdb)</button>
+      <button class="filebtn ghost" id="example-feo-al2o3" type="button" data-shipped="FeO-Al2O3.dat">FeO-Al2O3, iron-saturated (preview)</button>
+      <button class="filebtn ghost" id="example-mgo-al2o3" type="button" data-shipped="MgO-Al2O3.dat">MgO-Al2O3 (preview)</button>
+      <button class="filebtn ghost" id="example-cao-feo" type="button" data-shipped="CaO-FeO.dat">CaO-FeO, iron-saturated (preview)</button>
+      <button class="filebtn ghost" id="example-fe-o" type="button" data-shipped="Fe-O.dat">Fe-O with ferric iron (preview)</button>
       <!-- /shipped-databases:load -->
       <button class="filebtn ghost more" id="more-dbs" type="button"
               title="Open the database library: what ships, what is being assessed, and what is on the list">More&hellip;</button>
@@ -961,6 +965,11 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
 <script src="./svg_export.js"></script>
 <script>
 let api = null, db = 0, phase = 0, nPairs = 0, catNames = [], anNames = [];
+// A '#' placeholder compound (ChemSage files carry one for an element no compound holds alone)
+// is never formed and never listed. calc_core.js carries no version stamp, so a browser can pair
+// this page with an older cached copy that lacks stDummy for a few minutes after an update; the
+// check then passes everything, as before, instead of failing the load.
+function isPlaceholder(d, i) { return !!(api && api.stDummy && api.stDummy(d, i)); }
 // Values of the labeled gas-constant choices, for the page's own text; calculations take
 // the value from the engine (mqmqa_gas_constant), which holds the same table.
 const GAS_R = {1: 8.3145, 2: 8.31451, 3: 8.314462618};
@@ -1356,7 +1365,7 @@ function loadDatabase(text, name) {
   document.getElementById('slaggascard').classList.toggle('hidden', !(hasFeO || hasCl));
   if (window._liveSyncLoaded) window._liveSyncLoaded();     // point the live engine at this system
   window._pdPreset = null; pdSetXWindow(0, 100);   // fresh file, neutral full join (demos preset below)
-  const solids=[]; for(let i=0;i<api.nStoich(db);i++) solids.push(api.stName(db,i));
+  const solids=[]; for(let i=0;i<api.nStoich(db);i++) if(!isPlaceholder(db,i)) solids.push(api.stName(db,i));
   document.getElementById('solids').textContent = solids.length ? solids.join(', ') : '—';
 
   nPairs = api.nPairs(db,phase);
@@ -1480,7 +1489,7 @@ function componentThermo(){
   const liqGpc=(li,T)=>{ api.pairG(db,phase,T,gbuf); return M.getValue(gbuf+li.i*8,'double')/li.nc; };
   const nel=api.nEl(db), elems=[]; for(let e=0;e<nel;e++) elems.push(api.el(db,e));
   const sbuf=M._malloc(nel*8);
-  function solidIdx(catEl,anEl){ for(let s=0;s<api.nStoich(db);s++){ api.stElems(db,s,sbuf); const v=readD(sbuf,nel);
+  function solidIdx(catEl,anEl){ for(let s=0;s<api.nStoich(db);s++){ if(isPlaceholder(db,s)) continue; api.stElems(db,s,sbuf); const v=readD(sbuf,nel);
     let ok=true, cc=0; for(let e=0;e<nel;e++){ if(v[e]<1e-9) continue;
       if(elems[e]===catEl) cc=v[e]; else if(elems[e]!==anEl){ ok=false; break; } }
     if(ok && cc>0) return {s, nc:cc}; } return null; }
@@ -3341,7 +3350,7 @@ const GUIDE_TIPS = {
     const nel=api.nEl(db), elems=[]; for(let e=0;e<nel;e++) elems.push(api.el(db,e));
     const iA=elems.indexOf(cats[0]), iB=elems.indexOf(cats[1]), iC=elems.indexOf(cats[2]);
     const buf=api.M._malloc(nel*8), stoich=[];
-    for(let s=0;s<api.nStoich(db);s++){ api.stElems(db,s,buf); const v=readD(buf,nel);
+    for(let s=0;s<api.nStoich(db);s++){ if(isPlaceholder(db,s)) continue; api.stElems(db,s,buf); const v=readD(buf,nel);
       const nA=iA>=0?v[iA]:0,nB=iB>=0?v[iB]:0,nC=iC>=0?v[iC]:0,ncat=nA+nB+nC;
       if(ncat<=0) continue; stoich.push({idx:s,name:api.stName(db,s),b:nB/ncat,c:nC/ncat,ncat}); }
     api.M._free(buf);
@@ -3368,6 +3377,7 @@ const GUIDE_TIPS = {
       const iA=els.indexOf(sys.cats[0]), iB=els.indexOf(sys.cats[1]), iC=els.indexOf(sys.cats[2]);
       const buf=api.M._malloc(nel*8); sys.stoich=[];
       for(let s=0;s<api.nStoich(sys.TDB);s++){
+        if(isPlaceholder(sys.TDB,s)) continue;
         api.stElems(sys.TDB,s,buf); const v=readD(buf,nel);
         const nA=iA>=0?v[iA]:0, nB=iB>=0?v[iB]:0, nC=iC>=0?v[iC]:0, ncat=nA+nB+nC;
         if(ncat<=0) continue;

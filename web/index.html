@@ -353,7 +353,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       </div>
       <p class="tag">A free calculator for slags, salts and alloys. Load a database, then ask what is
          present at your composition and temperature, or click a phase diagram and read the phases
-         and how much of each. No code to write and nothing to install; everything runs in your
+         and how much of each. No code to write and nothing to install. Everything runs in your
          browser and nothing is uploaded. Reads ChemSage .dat, Thermo-Calc .tdb, .utdb and .xtdb files.</p>
     </div>
     <button class="theme-toggle" id="guide-toggle" type="button" aria-pressed="true"
@@ -411,27 +411,27 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         Converting a database does not change its license; convert only data you have the rights to use.</span>
     </div>
     <div class="muted" style="margin-top:.55rem; font-size:var(--fs-xs)">
-      Two dialects, one engine: <b>ChemSage .dat</b> (the FactSage / ChemApp / Thermochimica
-      family; the only format that carries the MQMQA melt model, so slags and salts live here)
-      and <b>Thermo-Calc .tdb</b> (the Thermo-Calc / OpenCalphad / pycalphad family; alloy
-      solid-solution systems). The <b>.utdb</b> unified dialect, a documented open extension of
+      Two dialects, one engine. <b>ChemSage .dat</b> (the FactSage, ChemApp and Thermochimica
+      family) is the only format that carries the MQMQA melt model, so slags and salts live there.
+      <b>Thermo-Calc .tdb</b> (the Thermo-Calc, OpenCalphad and pycalphad family) covers alloy
+      solid solution systems. The <b>.utdb</b> unified dialect, a documented open extension of
       TDB (<a href="https://github.com/odinzen/hephaestus-mqmqa-public/blob/main/docs/UNIFIED_TDB_SPEC.md">open specification</a>),
-      holds both at once: one file can carry an alloy, a slag, and a salt together (see the
+      holds both, so one file can carry an alloy, a slag and a salt together (see the
       recycling and steelmaking demos). The open XML <b>.xtdb</b> format (Sundman et al.,
       Calphad 90 (2025) 102849) loads here too and opens in the third-generation card below.
-      Every shipped system's sources, modeling judgments,
-      and known limits are in its PROVENANCE file in the
-      <a href="https://github.com/odinzen/hephaestus-mqmqa-public/tree/main/data">open data directory</a>;
-      code and databases live in the
-      <a href="https://github.com/odinzen/hephaestus-mqmqa-public">GitHub repository</a>. Every file you upload stays as a reload button, coloured by dialect:
-      .dat purple, .tdb teal, .utdb blue.
+      The sources, modeling judgments and known limits of every shipped system are in its
+      PROVENANCE file in the
+      <a href="https://github.com/odinzen/hephaestus-mqmqa-public/tree/main/data">open data directory</a>,
+      and the code and databases are in the
+      <a href="https://github.com/odinzen/hephaestus-mqmqa-public">GitHub repository</a>. Every file
+      you upload stays as a reload button, colored by dialect (.dat purple, .tdb teal, .utdb blue).
     </div>
     <div id="temp-note" class="muted" hidden style="margin-top:.6rem; font-size:var(--fs-xs)">
-      Uploaded databases are temporary &mdash; they live only in this tab and vanish when you refresh.
-      Up to three at once.
+      Uploaded databases are temporary. Up to three at once live in this tab, and they vanish
+      when you refresh.
     </div>
     <div id="open-share-note" class="muted" hidden style="font-size:var(--fs-xs); margin-top:.3rem">
-      To keep one: contribute it to the open collection (free, shared) &mdash; email
+      To keep one, contribute it to the open collection (free, shared) by emailing
       <a href="mailto:info@odinzen.io">info@odinzen.io</a>. Private saved databases are coming with a
       free account.
     </div>
@@ -460,16 +460,14 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <tbody id="pairs"></tbody>
       </table>
       <p class="muted" style="margin:.8rem 0 0">
-        These are the pair (endmember) Gibbs energies the engine evaluates from the
-        loaded database.</p>
+        The pair (end member) Gibbs energies of the loaded database, as the engine evaluates them.</p>
     </div>
 
     <div class="card" id="meltcard">
       <h2>What is in my melt?</h2>
       <p class="muted" style="margin:0 0 .8rem">
-        Pick the components (the oxide or salt end members), set their mole fractions and a
-        temperature, and press Solve. The answer is what is present at equilibrium: which phases,
-        how much of each, and whether the melt is fully liquid.</p>
+        The components are the oxide or salt end members of the database. The answer is what is
+        present at equilibrium: which phases, how much of each, and whether the melt is fully liquid.</p>
       <div id="complist" class="row" style="margin-bottom:.6rem"></div>
       <div class="row" style="margin-bottom:.6rem">
         <span class="muted">Enter amounts as</span>
@@ -491,7 +489,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <p id="eqphases" style="font-size:1.05rem;margin:0 0 .4rem"></p>
         <p id="eqphases-note" class="muted" style="margin:0 0 1rem"></p>
         <h3 style="font-size:.95rem;margin:.6rem 0 .4rem">The liquid itself</h3>
-        <p class="muted" style="margin:0 0 .6rem">The Gibbs energy and short-range order of a liquid
+        <p class="muted" style="margin:0 0 .6rem">The Gibbs energy and short range order of a liquid
           of this overall composition, from the MQMQA model. Where solids are present above, this
           describes the liquid alone, not the equilibrium mixture.</p>
         <dl class="kv">
@@ -508,10 +506,10 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <div class="card" id="pdcard">
       <h2>Phase diagram</h2>
       <p class="muted" style="margin:0 0 .9rem">
-        Pick a binary join between two end members of the loaded database. The engine
-        computes the liquid Gibbs energy across the join and takes the lower convex hull
-        against the database's stoichiometric compounds, so the liquidus and the melting
-        invariants are solved in your browser, point by point.</p>
+        A binary join between two end members of the loaded database. The engine calculates
+        the liquid Gibbs energy across the join and takes the lower convex hull with the
+        database's stoichiometric compounds, which solves the liquidus and the melting
+        invariants point by point in your browser.</p>
       <div class="row" id="pdmode-row" hidden style="margin-bottom:.6rem">
         <span class="muted">This file holds two chemistries. View:</span>
         <div class="seg" id="pdmode">
@@ -554,10 +552,10 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <div class="tern-read" id="pdread">Tap the diagram to read a composition and pin it.</div>
         <div id="pdhist" class="calc-hist"></div>
         <div class="tern-live" id="scheilbox">
-          <b>Scheil solidification</b> &mdash; rudimentary solidification kinetics on this join:
-          the melt cools from the liquidus, each solid increment keeps its composition (no
-          back-diffusion in the solid, complete mixing in the liquid), and the residual liquid
-          freezes at the invariant. The equilibrium (lever-rule) path is drawn alongside.
+          <b>Scheil solidification.</b> Rudimentary solidification kinetics on this join. The melt
+          cools from the liquidus, each solid increment keeps its composition (no back diffusion in
+          the solid, complete mixing in the liquid), and the residual liquid freezes at the
+          invariant. The equilibrium (lever rule) path is drawn alongside.
           <div class="row" style="margin:.6rem 0 .4rem">
             <label>Composition (mol% of the right end member)
               <input type="number" id="scheil-x" min="1" max="99" step="1" value="30" style="width:5rem">
@@ -576,13 +574,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
 
   <div class="card" id="terncard">
     <h2>Ternary phase diagram &middot; FeO&ndash;MgO&ndash;SiO<sub>2</sub><span class="tern-badge">assessed</span></h2>
-    <p class="tern-note">Liquidus projection of the open iron&ndash;magnesium&ndash;silicate slag
-      database: primary crystallizing phase across the join, with liquidus isotherms. Computed on
-      the refined equilibrium hull of the 3D view and checked against pycalphad; reproduces the topology of Bowen &amp;
-      Schairer 1935. Move over the diagram to read a composition. This is a precomputed showcase of
-      the built-in FeO&ndash;MgO&ndash;SiO<sub>2</sub> database only &mdash; it is not generated for
-      other or uploaded systems. For those, use the live ternary section below, which solves
-      whatever database is loaded.</p>
+    <p class="tern-note">Liquidus projection of the open FeO&ndash;MgO&ndash;SiO<sub>2</sub> slag
+      database, with the primary crystallizing phase of each field and the liquidus isotherms. It is
+      calculated on the refined equilibrium hull of the 3D view, checked with pycalphad, and
+      reproduces the topology of Bowen and Schairer (1935). The map is calculated in advance for this
+      built-in database only. Other and uploaded systems are solved by the live ternary diagram below.</p>
     <div class="tern-ctl">
       <div class="seg" role="tablist">
         <button id="mode-proj" class="seg-btn on" type="button">Liquidus projection</button>
@@ -599,10 +595,10 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <div class="tern-read" id="ternread">&nbsp;</div>
     <div class="legend" id="ternlegend"></div>
     <div class="tern-live" id="ternlive">
-      <b>Live melt calculator.</b> Click anywhere in the triangle to solve the equilibrium there in
-      your browser, at the section temperature: which phases are present and how much of each,
-      then the liquid's Gibbs energy and its dominant melt species. Every click is added to the
-      list below, numbered to its marker, so you can compare points.
+      <b>Live melt calculator.</b> A click solves the equilibrium in your browser at that composition
+      and the section temperature. It gives the phases present and the amount of each, then the
+      liquid's Gibbs energy and its dominant melt species. Each click is numbered on the diagram and
+      listed below, so points can be compared.
       <span id="ternliveout" class="tern-liveout"></span>
       <div id="ternhist" class="calc-hist"></div>
     </div>
@@ -611,13 +607,14 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   <div class="card" id="crystcard">
     <h2>Steel-slag crystallization &middot; CaO&ndash;MgO&ndash;SiO<sub>2</sub> at FeO 5 mol%<span class="tern-badge">assessed</span></h2>
     <p class="tern-note">Which silicate crystallizes first from the calibrated CaO&ndash;FeO&ndash;MgO&ndash;SiO<sub>2</sub>
-      slag melt, and at what temperature. The liquid, the olivine / orthopyroxene / clinopyroxene solid
-      solutions and the oxide solids sit on one calibrated scale (diopside melts at <span data-k="1673">1673&nbsp;K</span>,
-      forsterite at <span data-k="2080">2080&nbsp;K</span>, <span data-dk="83">83&nbsp;K</span> below the measured value); the map is precomputed with the engine's general equilibrium solver, and each edge
-      of the triangle (one oxide absent) shows the neighbouring interior composition. Mafic melts crystallize olivine, calcium-rich melts crystallize clinopyroxene. Move
-      over the diagram to read a composition, its primary phase and the liquidus. Like the section
-      above, this is a precomputed showcase of the built-in slag database only, not generated for
-      other or uploaded systems &mdash; the live ternary below covers those.</p>
+      slag melt, and at what temperature. The liquid, the olivine, orthopyroxene and clinopyroxene solid
+      solutions and the oxide solids share one calibrated scale. In the model, diopside melts at
+      <span data-k="1673">1673&nbsp;K</span> and forsterite at <span data-k="2080">2080&nbsp;K</span>,
+      <span data-dk="83">83&nbsp;K</span> below the measured value. Mafic melts crystallize olivine,
+      and calcium rich melts crystallize clinopyroxene. The map is calculated in advance with the
+      engine's general equilibrium solver, and each edge of the triangle (one oxide absent) shows the
+      neighboring interior composition. Like the projection above, it covers the built-in slag
+      database only.</p>
     <div class="tern-wrap"><canvas id="crystcanvas" width="620" height="560"></canvas></div>
     <div class="tern-read" id="crystread">&nbsp;</div>
     <div class="legend" id="crystlegend"></div>
@@ -627,15 +624,13 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   <div class="card" id="livecard">
     <h2>Live ternary phase diagram<span class="tern-badge">live engine</span></h2>
     <p class="tern-note">The full phase assemblage, solved live in your browser at the temperature you
-      choose &mdash; not a precomputed picture. The engine computes the equilibrium liquid across the
-      whole composition field (the WASM MQMQA solver), pools it with the system's solid solutions and
-      stoichiometric compounds, and takes the lower convex hull to find which phases coexist. When you
-      load a database above, its three-cation system appears here automatically and replaces the
-      built-in demos; otherwise pick a demo. Press <b>Compute</b>, then hover to read a composition and
-      its stable phases. The built-in iron&ndash;magnesium slag reproduces the assessed section above
-      (validated against pycalphad), and the lime&ndash;alumina&ndash;silica demo is anchored to 45
-      published silica activities (Knudsen effusion and gas equilibrium). A live section is a touch coarser at the field boundaries because it is
-      sampled on the fly.</p>
+      choose rather than looked up. The engine calculates the equilibrium liquid across the whole
+      composition field with the MQMQA solver, pools it with the system's solid solutions and
+      stoichiometric compounds, and takes the lower convex hull to find which phases coexist. A
+      three-cation database loaded above appears here and replaces the built-in demos. The built-in
+      FeO&ndash;MgO&ndash;SiO<sub>2</sub> slag reproduces the assessed section above (checked with
+      pycalphad), and the CaO&ndash;Al<sub>2</sub>O<sub>3</sub>&ndash;SiO<sub>2</sub> demo is anchored to
+      45 published silica activities (Knudsen effusion and gas equilibrium).</p>
     <div class="tern-ctl">
       <label>System
         <select id="live-sys">
@@ -647,36 +642,34 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
         <input type="range" id="live-t" min="1573" max="2073" step="20" value="1873">
         <b id="live-tval">1873 K</b>
       </label>
-      <button id="live-go" class="seg-btn on" type="button" style="border-radius:8px">Compute at this temperature</button>
+      <button id="live-go" class="seg-btn on" type="button" style="border-radius:8px">Calculate at this temperature</button>
     </div>
     <div class="tern-wrap">
       <canvas id="livecanvas" width="620" height="560"></canvas>
     </div>
-    <div class="tern-read" id="liveread">Press Compute to solve the diagram at the chosen temperature.</div>
+    <div class="tern-read" id="liveread">Press Calculate to solve the diagram at the chosen temperature.</div>
     <div class="legend" id="livelegend"></div>
     <div id="livehist" class="calc-hist"></div>
     <div class="tern-note" style="margin-top:.8rem">
-      <b>Reading this diagram.</b> Every phase boundary here is solved live by the open engine, not
-      looked up &mdash; the liquid by the MQMQA solver, the solids by their compound-energy models,
-      combined on a lower convex hull. It reproduces the assessed FeO&ndash;MgO&ndash;SiO<sub>2</sub>
-      section (checked against pycalphad); exact boundary positions depend on the sampling grid, so a
-      live section is slightly coarser than the precomputed one above. This system is assessed from
-      published data. For other systems, or if a result looks off, email
+      <b>Reading this diagram.</b> The liquid comes from the MQMQA solver and the solids from their
+      compound energy models. Boundary positions depend on the composition step of the sampling, so a
+      live section is slightly coarser at the field boundaries than the one calculated in advance
+      above. For other systems, or if a result looks off, email
       <a href="mailto:info@odinzen.io">info@odinzen.io</a>.
     </div>
   </div>
 
   <div class="card" id="vis3dcard">
     <h2>3D phase space<span class="tern-badge">live engine</span></h2>
-    <p class="tern-note">The liquidus surface over the composition triangle, with height as
-      temperature: each coloured field is where one solid crystallizes first, and the dark lines
-      between fields are the eutectic valleys. Drag to turn it; scroll to zoom. The green plane is a
-      temperature: drag the slider to move it, release, and the exact isothermal section at that
-      temperature is drawn in it. Click any point for the engine's own answer there (its liquidus and
-      the phases present at the plane's temperature); each click is numbered on the plot and saved in
-      the list below. Hovering only reads the drawn surface. Click a
-      legend entry to hide or show a field. Everything is computed in your browser by the open engine,
-      in the background, so the page stays responsive.</p>
+    <p class="tern-note">The liquidus surface over the composition triangle, with temperature as
+      height. Each colored field is where one solid crystallizes first, and the dark lines between
+      fields are the eutectic valleys. The green plane marks one temperature, and the exact isothermal
+      section at that temperature is drawn in it once the engine has solved it, which takes 5-30 s
+      for a new temperature. A click gives the engine's own answer at that point (its liquidus and the
+      phases present at the plane's temperature), while hovering only reads the drawn surface. A new
+      section is calculated before any clicks still waiting, and <b>clear</b> on the list of points
+      cancels those clicks. A legend entry hides or shows its field. Everything is calculated in the background in your
+      browser, so the page stays responsive.</p>
     <div class="tern-ctl">
       <label>System
         <select id="v3-sys">
@@ -691,7 +684,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <label><input type="checkbox" id="v3-clip"> Cut the surface at the plane</label>
       <button id="v3-go" class="seg-btn on" type="button" style="border-radius:8px">Start the 3D view</button>
     </div>
-    <div class="tern-read" id="v3-status">Press Start; what is running, its time left, and the queue show here.</div>
+    <div class="tern-read" id="v3-status">Press Start. What is running, its time left and the queue show here.</div>
     <div class="v3-wrap" id="v3-wrap"></div>
     <div class="tern-read" id="v3-read"></div>
     <div class="legend" id="v3-legend"></div>
@@ -700,12 +693,11 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
 
   <div class="card" id="buildercard">
     <h2>Phase diagram builder &middot; build &amp; tune your own<span class="tern-badge">your data</span></h2>
-    <p class="tern-note">Enter each component's own data &mdash; melting point and heat of fusion,
-      plus a single liquid interaction energy W &mdash; and the engine computes the eutectic live
-      from multicomponent regular-solution thermodynamics, for up to <b>four components</b>, solved
-      in your browser. Change any value (the sliders are quickest)
-      and watch the diagram and the eutectic move. Load a preset to start, or enter a brand-new
-      system.</p>
+    <p class="tern-note">From each component's melting point and heat of fusion, plus one liquid
+      interaction energy W, the engine calculates the eutectic live from multicomponent regular
+      solution thermodynamics, for up to <b>four components</b>. Start from a preset or enter a new
+      system. The sliders are the quickest way to see how each value moves the diagram and the
+      eutectic.</p>
     <div class="bld-ctl-row">
       <label>Components
         <span class="seg" id="bld-nseg">
@@ -735,10 +727,10 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <label style="margin-top:.55rem">W temperature term (J/mol·K)
         <input type="range" id="bW-b" min="-20" max="20" step="0.5" value="0">
         <b id="bW-b-val" class="bld-num"></b></label>
-      <div class="bld-hint">One symmetric W applies to every pair (a first approximation). W &lt; 0
-        (components attract): a deeper eutectic &mdash; the deep-eutectic-solvent regime; strongly
-        negative &rarr; compound formation. W &gt; 0 (components repel): a shallower eutectic that
-        rises toward liquid immiscibility as W grows.</div>
+      <div class="bld-hint">One symmetric W applies to every pair, a first approximation. With
+        W &lt; 0 the components attract and the eutectic deepens (the deep eutectic solvent regime),
+        and a strongly negative W leads to compound formation. With W &gt; 0 they repel, and the
+        eutectic becomes shallower and rises toward liquid immiscibility as W grows.</div>
     </div>
     <div class="bld-wrap">
       <canvas id="bldcanvas" width="620" height="540"></canvas>
@@ -749,29 +741,28 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <div id="bldhist" class="calc-hist"></div>
     <div class="legend" id="bld-legend"></div>
     <div class="bld-caution">
-      <b>If you build with your own data, read this.</b> This is a regular-solution model with a
-      single symmetric interaction: it turns your melting points, heats of fusion, and W into a
-      diagram, but it is an approximation and the result is only as good as the numbers you enter.
-      Treat a diagram you built as a starting hypothesis to check against your own data and judgment
-      &mdash; it does not replace a proper thermodynamic assessment. For three or more components the
-      eutectic is a numerical estimate over the composition simplex, and one symmetric W will not
-      reproduce a strongly-ordered real system exactly (per-pair interactions and compounds are the
-      assessed-engine path). An unexpected diagram is usually the input data (or a typo), not the
-      engine. Stuck, or think something is off? Email us at
-      <a href="mailto:info@odinzen.io">info@odinzen.io</a> and we will help you sort it out.
+      <b>If you build with your own data, read this.</b> A regular solution model with one symmetric
+      interaction is an approximation, and its diagram is only as good as the melting points, heats
+      of fusion and W you enter. Treat the result as a starting hypothesis to test with your own data
+      and judgment, not as a thermodynamic assessment. For three or more components the eutectic is a
+      numerical estimate over the composition simplex, and one symmetric W cannot reproduce a strongly
+      ordered real system (that needs per-pair interactions and compounds, as in the assessed
+      databases). An unexpected diagram usually comes from the input data or a typo, not the engine.
+      If you are stuck or think something is off, email
+      <a href="mailto:info@odinzen.io">info@odinzen.io</a> and we will help.
     </div>
   </div>
 
   <div class="card" id="gascard">
     <h2>Gas equilibrium &middot; NASA polynomials<span class="tern-badge">gas engine</span></h2>
-    <p class="tern-note">The ideal-gas equilibrium at a chosen temperature and pressure, solved in
-      your browser from an open NASA-polynomial database (the combustion school's format: NASA CEA,
-      GRI-Mech). Enter how many moles of each element you start with, pick temperature and pressure,
-      and the engine returns the equilibrium gas made of C, H, O, and N species. Validated against
-      Cantera to a part in a million. Tick <b>couple to condensate</b> and the same solve holds the
-      gas and a steelmaking condensate (graphite, wustite FeO, iron) at one shared oxygen potential,
-      so a reducing gas pulls FeO down to iron and an oxidising one holds it as FeO, checked against
-      Cantera's own multiphase equilibrium.</p>
+    <p class="tern-note">The ideal gas equilibrium of C, H, O and N species at a chosen temperature
+      and pressure, solved in your browser from an open NASA polynomial database (the format of the
+      combustion community, used by NASA CEA and GRI-Mech). From the moles of each element you start
+      with, the engine obtains the equilibrium gas, in agreement with Cantera to one part in a million.
+      With <b>couple to condensate</b> ticked, the same calculation holds the gas and a steelmaking
+      condensate (graphite, wustite FeO, iron) at one shared oxygen potential. A reducing gas then
+      reduces FeO to iron and an oxidizing one keeps it as FeO, in agreement with Cantera's own
+      multiphase equilibrium.</p>
     <div class="row" style="gap:1.1rem; align-items:flex-end; flex-wrap:wrap">
       <label>C <input type="number" id="gas-C" value="1" min="0" step="0.1" style="width:4.2rem"></label>
       <label>H <input type="number" id="gas-H" value="4" min="0" step="0.1" style="width:4.2rem"></label>
@@ -780,7 +771,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <label>Fe <input type="number" id="gas-Fe" value="0" min="0" step="0.1" style="width:4.2rem"></label>
       <label>T <span id="gasT-unit">(K)</span> <input type="number" id="gas-T" value="1800" min="300" max="6000" step="50" style="width:5.5rem"></label>
       <label>P (atm) <input type="number" id="gas-P" value="1" min="0.01" step="0.1" style="width:5rem"></label>
-      <button id="gas-go" type="button" class="seg-btn on" style="border-radius:8px">Compute</button>
+      <button id="gas-go" type="button" class="seg-btn on" style="border-radius:8px">Calculate</button>
       <label style="font-size:var(--fs-sm)"><input type="checkbox" id="gas-real"> real gas (Peng-Robinson)</label>
       <label style="font-size:var(--fs-sm)"><input type="checkbox" id="gas-couple"> couple to condensate (Fe/FeO/C)</label>
       <span id="gas-msg" class="muted"></span>
@@ -801,10 +792,9 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
     <h2 id="sg-title">Slag &harr; furnace gas &middot; iron-saturated<span class="tern-badge">coupled</span></h2>
     <p class="tern-note" id="sg-note">The furnace atmosphere and the melt settle at one oxygen potential. For the
       assessed FeO-SiO<sub>2</sub> slag held at iron saturation, the engine gives the FeO activity, and the
-      gas engine turns it into the CO&#8322;/CO ratio the melt sits under. Add silica and the FeO
-      activity falls, so a more reducing gas is needed to keep iron from oxidising, exactly as
-      slag-gas equilibration is measured. The pure-FeO limit is the iron-wustite buffer, within a
-      percent of Cantera. Drag the silica content to read it off.</p>
+      gas engine converts it into the CO&#8322;/CO ratio of the gas above the melt. Adding silica lowers
+      the FeO activity, so a more reducing gas is needed to keep iron from oxidizing, as in slag-gas
+      equilibration measurements. The pure FeO limit is the iron-wustite buffer, within 1% of Cantera.</p>
     <div class="row" style="gap:1.1rem; align-items:flex-end; flex-wrap:wrap">
       <label style="flex:1; min-width:14rem"><span id="sg-slabel">SiO&#8322; content x(SiO&#8322;)</span>
         <input type="range" id="sg-x" min="20" max="550" value="200" style="width:100%">
@@ -822,12 +812,12 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   <div class="card" id="xtdbcard">
     <h2>Third-generation diagram &middot; XTDB<span class="tern-badge">3rd-gen</span></h2>
     <p class="tern-note">A separate reader for the open XML <b>XTDB</b> format (Sundman et al.,
-      Calphad 90 (2025) 102849), the format the CALPHAD community is standardising on. It assembles
-      <b>third-generation</b> Gibbs energies down to absolute zero: an Einstein heat-capacity term in place
-      of the old polynomial, and a two-state description of the liquid, so a single function spans
-      cryogenic to superheated temperatures. This is a distinct engine from the ChemSage .dat /
-      Thermo-Calc .tdb calculator above; it reads XTDB files and computes their binary phase diagram
-      live in your browser by common-tangent construction, no server.</p>
+      Calphad 90 (2025) 102849), which the CALPHAD community is standardizing on. It assembles
+      <b>third-generation</b> Gibbs energies valid down to absolute zero, with an Einstein heat capacity
+      term in place of the old polynomial and a two-state description of the liquid, so one function
+      spans cryogenic to superheated temperatures. It is a distinct engine from the .dat and .tdb
+      calculator above, and calculates the binary phase diagram of an XTDB file live in your browser
+      by common tangent construction.</p>
     <div class="row">
       <label class="filebtn">Choose an .xtdb file
         <input type="file" id="xtdb-file" accept=".xtdb,.XTDB,text/xml,application/xml">
@@ -836,7 +826,7 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <button class="filebtn ghost" id="xtdb-alc" type="button" data-shipped-xtdb="AlC.xtdb">Al–C example (3rd-gen, .xtdb)</button>
       <button class="filebtn ghost" id="xtdb-pbsn" type="button" data-shipped-xtdb="PbSn.xtdb">Pb–Sn example (classic, .xtdb)</button>
       <!-- /shipped-databases:xtdb -->
-      <span id="xtdb-msg" class="muted">Al&ndash;C is the third-generation assessment of He et&nbsp;al. (2021); Pb&ndash;Sn is a classic assessment written in the XTDB format.</span>
+      <span id="xtdb-msg" class="muted">Al&ndash;C is the third-generation assessment of He et&nbsp;al. (2021). Pb&ndash;Sn is a classic assessment written in the XTDB format.</span>
     </div>
     <details class="rnote-box" id="xtdb-rnote-row" hidden>
       <summary class="rnote-head">Gas constant used for this file (advanced: open to check or change)</summary>
@@ -862,27 +852,25 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
   <div class="card" id="litcard">
     <h2>Request a database for your system<span class="tern-badge">concierge</span></h2>
     <p class="tern-note">Have a stack of published papers on a system the open database does not
-      cover yet, whether your own work or literature you have gathered (phase-diagram studies,
-      calorimetry, activity measurements)? That is what an assessed database is built from, the
-      way the open slag database above was made: measured values extracted with provenance, an
-      excess model fitted by this same engine, and a valid database file out the other end &mdash;
-      ChemSage .dat when the system needs the MQMQA melt (slags, salts), or Thermo-Calc .tdb for
-      alloy solid-solution systems. This page reads and calculates both.</p>
-    <p class="tern-note"><b>Published data, opened.</b> No coding is involved at any point: you send
-      papers, and what comes back is a working button on this page or a quoted proposal. If a
-      system is a bounded, natural addition
-      to the open database, we may assess it and add it here as another open database, free, and send
-      you a starter file in the dialect you work in. Sources are cited to their original authors; the contribution is
-      credited to whoever brought it. That covers low-maintenance growth of the commons, and light
-      ongoing additions are welcome. It is not a blanket free service, though: open additions are taken a few at
-      a time as capacity allows, and a large or
-      long-running assessment, or heavy ongoing upkeep, is paid work. We open the science, but
-      sustaining it needs a work product on our side once the scope grows past a small system.</p>
-    <p class="tern-note"><b>Proprietary or confidential data</b> is assessed privately and the file
-      stays yours, as a paid service. Either way, the same address: point this card at your paper
-      folder to list the papers, then email <a href="mailto:info@odinzen.io">info@odinzen.io</a>.
-      <b>Your files are listed locally in your browser and never uploaded</b>, there is no server
-      behind this page.</p>
+      cover yet, your own work or literature you have gathered (phase diagram studies, calorimetry,
+      activity measurements)? An assessed database is built from exactly that, as the open slag
+      database above was. Measured values are extracted with their sources, an excess model is fitted
+      with this same engine, and the result is a valid database file. That file is ChemSage .dat when
+      the system needs the MQMQA melt (slags, salts), or Thermo-Calc .tdb for alloy solid solution
+      systems, and this page reads and calculates both.</p>
+    <p class="tern-note"><b>Published data, opened.</b> No coding is involved at any point. You send
+      papers, and what comes back is a working button on this page or a quoted proposal. If a system
+      is a bounded, natural addition to the open database, we may assess it free, add it here as
+      another open database, and send you a starter file in the dialect you work in. Sources are cited
+      to their original authors, and the contribution is credited to whoever brought it. Open
+      additions are taken a few at a time as capacity allows, so this is not a blanket free service. A
+      large or long-running assessment, or heavy ongoing upkeep, is paid work, because sustaining open
+      science needs a work product on our side once the scope grows past a small system.</p>
+    <p class="tern-note"><b>Proprietary or confidential data</b> is assessed privately as a paid
+      service, and the file stays yours. Either way, point this card at your paper folder to list the
+      papers, then email the list to <a href="mailto:info@odinzen.io">info@odinzen.io</a>.
+      <b>Your files are listed in your browser and never uploaded.</b> There is no server behind this
+      page.</p>
     <div class="row">
       <label class="filebtn">Select your PDF folder
         <input type="file" id="lit-dir" webkitdirectory multiple>
@@ -901,8 +889,8 @@ document.documentElement.dataset.theme = (_t==='light'||_t==='dark') ? _t : 'dar
       <span class="oz-word"><span class="oz-odin">odin</span><span class="oz-zen">zen</span></span>
     </div>
     <p style="margin:0 0 .5rem">Engine AGPL-3.0, databases CC BY-SA 4.0. An open Modified Quasichemical Model for slags and
-      salts, running fully in your browser: equilibrium, binary and ternary phase diagrams,
-      and the 3D liquidus are all computed on your own computer.</p>
+      salts, running fully in your browser. Equilibria, binary and ternary phase diagrams
+      and the 3D liquidus are all calculated on your own computer.</p>
     <p style="margin:0">Questions, errors, or help with your own data? Email
       <a href="mailto:info@odinzen.io">info@odinzen.io</a>.</p>
   </footer>
@@ -1242,7 +1230,7 @@ document.getElementById('file').addEventListener('change', async e => {
   const text = await f.text();
   if (/\.xtdb$/i.test(f.name) || /^\s*<XTDB/.test(text)) {   // XTDB is a separate engine (card below)
     document.getElementById('loadmsg').innerHTML = escHtml(f.name) +
-      ' is an XTDB file - opening it in the third-generation card below.';
+      ' is an XTDB file, opened in the third-generation card below.';
     window.loadXtdb(text, f.name);
     document.getElementById('xtdbcard').scrollIntoView({behavior:'smooth', block:'nearest'});
     return;
@@ -1376,7 +1364,7 @@ function loadDatabase(text, name) {
   msg.textContent = name + ' loaded.';
   showDbRNote();
   const refused = !window.alloyMode && api.xsUnsupported(db, phase);
-  if (refused) msg.textContent += ' Not computed: ' + refused + '.';
+  if (refused) msg.textContent += ' Not calculated: ' + refused + '.';
   document.getElementById('results').classList.remove('hidden');
 
   const els = []; for (let i=0;i<api.nEl(db);i++) els.push(api.el(db,i));
@@ -1905,9 +1893,9 @@ function showMeltPhases(target, T){
   let r=null, err='';
   try{ r=meltPhases(target, T); }catch(e){ err=e.message; }
   if(!r){
-    p.textContent='Phases present: not computed for this selection.';
+    p.textContent='Phases present: not calculated for this selection.';
     note.textContent=(err?'The phase calculation failed ('+err+'). ':'')
-      +'Phase amounts are computed for two or three end members of a melt with one anion. '
+      +'Phase amounts are calculated for two or three end members of a melt with one anion. '
       +'For other selections use the phase diagram cards below.';
     return;
   }
@@ -1926,7 +1914,7 @@ document.getElementById('solve').addEventListener('click', () => {
   out.classList.add('hidden');
   if(!db){ msg.textContent='Load a database first.'; return; }
   const refused=api.xsUnsupported(db,phase);
-  if(refused){ msg.textContent='Not computed: '+refused+'.'; return; }
+  if(refused){ msg.textContent='Not calculated: '+refused+'.'; return; }
   const comps=window._components||[];
   const rows=[...document.querySelectorAll('#compfields input')]
     .map(i=>({c:comps[+i.dataset.idx], x:parseFloat(i.value)||0}));
@@ -2566,7 +2554,7 @@ async function generateAlloyDiagram(){
     const T=Tmin+(Tmax-Tmin)*j/(nT-1);
     cols.push(pdAlloyColumn(phs, sto, T, xiCells));
     if(j%yieldEvery===0){
-      msg.innerHTML='<span class="spinner"></span> Computing '+Math.round(100*(j+1)/nT)+'%';
+      msg.innerHTML='<span class="spinner"></span> Calculating '+Math.round(100*(j+1)/nT)+'%';
       await new Promise(r=>setTimeout(r));
     }
   }
@@ -2762,7 +2750,7 @@ async function generateDiagram(){
   const msg=document.getElementById('pdmsg'), out=document.getElementById('pdout');
   if(!db){ msg.textContent='Load a database first.'; return; }
   const refused=api.xsUnsupported(db,phase);
-  if(refused){ msg.textContent='Not computed: '+refused+'.'; return; }
+  if(refused){ msg.textContent='Not calculated: '+refused+'.'; return; }
   const ia=+document.getElementById('pdA').value, ib=+document.getElementById('pdB').value, ic=+document.getElementById('pdCommon').value;
   if(ia===ib){ msg.textContent='Pick two different end members.'; return; }
   const common=pdCommon[ic]||pdCommon[0];
@@ -2785,7 +2773,7 @@ async function generateDiagram(){
     const T=Tmin+(Tmax-Tmin)*j/(nT-1);
     cols.push(pdColumn(comps,endA,endB,disc,T,xiCells,cefs));
     if(j%yieldEvery===0){
-      msg.innerHTML='<span class="spinner"></span> Computing '+Math.round(100*(j+1)/nT)+'%';
+      msg.innerHTML='<span class="spinner"></span> Calculating '+Math.round(100*(j+1)/nT)+'%';
       await new Promise(r=>setTimeout(r));
     }
   }
@@ -3269,57 +3257,57 @@ window.onTUnit(()=>{ if(pdResult) drawDiagram(); });
 // section opens with numbered steps and the main controls explain themselves on hover. The
 // choice is remembered in this browser.
 const GUIDE_STEPS = {
-  loadcard: ['Start here: every calculator below works on the database you load.', [
+  loadcard: ['Start here. Every calculator below works on the database you load.', [
     'Press one of the green buttons to load an open database (slag, salt, alloy or steel), or choose a file of your own.',
-    'Wait for the line beside the buttons to say what loaded; the sections below then fill in.',
+    'Wait for the line beside the buttons to say what loaded. The sections below then fill in.',
     'Optional: save the loaded database in another format with the buttons that appear.']],
   syscard: ['What the loaded database contains.', [
-    'Nothing to set here: read the elements, the liquid (solution) phase, its cations and anions, and the solid compounds.']],
+    'Nothing to set here. Read the elements, the liquid (solution) phase, its cations and anions, and the solid compounds.']],
   pairscard: ['The building blocks of the melt model.', [
     'Drag the temperature slider.',
-    'Read the Gibbs energy of each cation-anion pair at that temperature; the melt is a mixture of these pairs.']],
+    'Read the Gibbs energy of each cation-anion pair at that temperature. The melt is a mixture of these pairs.']],
   meltcard: ['Ask what is present at one composition and temperature.', [
     'Tick the components (end members) you want in the melt.',
     'Choose mole fraction or wt%, then type the amount of each.',
     'Set the temperature.',
-    'Press Solve equilibrium: the answer lists the phases present, how much of each, and the liquid\'s own details.']],
+    'Press Solve equilibrium. The answer lists the phases present, how much of each, and the liquid\'s own details.']],
   pdcard: ['Draw a two-component phase diagram.', [
     'Pick end member A and end member B (and the shared ion, when asked).',
     'Set the temperature range and the composition window.',
     'Press Generate diagram.',
-    'Move over the diagram to read it; tap to pin a point. Optional: overlay measured points, or run a Scheil solidification at one composition.']],
-  terncard: ['A precomputed map of the built-in iron-magnesium silicate slag.', [
+    'Move over the diagram to read it, and tap to pin a point. Optional: overlay measured points, or run a Scheil solidification at one composition.']],
+  terncard: ['A map of the built-in FeO-MgO-SiO2 slag, calculated in advance.', [
     'Choose Liquidus projection or Isothermal section (the slider sets the section temperature).',
     'Move over the triangle to read a composition and its phase.',
-    'Click a point to solve the equilibrium there; each click is numbered and listed below.']],
-  crystcard: ['Which silicate crystallizes first from a steel slag, precomputed.', [
+    'Click a point to solve the equilibrium there. Each click is numbered and listed below.']],
+  crystcard: ['Which silicate crystallizes first from a steel slag, calculated in advance.', [
     'Move over the triangle to read a composition, its first crystallizing phase and its liquidus.',
     'Tap to keep a point in the numbered list below.']],
   livecard: ['A three-component phase diagram solved live for the loaded database.', [
     'Pick a system, or load a three-cation database above and it appears here.',
     'Set the temperature with the slider.',
-    'Press Compute at this temperature.',
-    'Move over the diagram to read the stable phases; tap to pin a point to the list.']],
+    'Press Calculate at this temperature.',
+    'Move over the diagram to read the stable phases, and tap to pin a point to the list.']],
   vis3dcard: ['The liquidus as a 3D surface, temperature as height.', [
-    'Pick a system and press Start the 3D view; the status line shows what is running and the time left.',
+    'Pick a system and press Start the 3D view. The status line shows what is running and the time left.',
     'Drag to turn the view and scroll to zoom.',
-    'Move the temperature slider and release: the section at that temperature is drawn in the green plane.',
-    'Click a point for the engine\'s own answer there; clicks are numbered and listed.']],
+    'Move the temperature slider and release it. The old section fades, and the new one appears in the green plane when the status line says it is ready.',
+    'Click a point for the engine\'s own answer there. Clicks are numbered and listed.']],
   buildercard: ['Build a simple eutectic diagram from your own numbers.', [
     'Choose the number of components and a preset to start from.',
     'Change each component\'s melting point and heat of fusion, and the interaction W, with the sliders.',
-    'Watch the diagram and the eutectic move; press Save this eutectic to keep a result.']],
+    'Watch the diagram and the eutectic move, and press Save this eutectic to keep a result.']],
   gascard: ['Equilibrium of a hot gas of C, H, O and N species.', [
     'Type the moles of each element, or press a preset.',
     'Set the temperature and the pressure.',
-    'Press Compute. Optional: tick real gas, or couple the gas to iron, wustite and graphite.']],
+    'Press Calculate. Optional: tick real gas, or couple the gas to iron, wustite and graphite.']],
   slaggascard: ['The gas a molten FeO-SiO2 slag sits under at iron saturation.', [
     'Drag the silica slider.',
     'Pick a temperature.',
     'Read the FeO activity and the CO2/CO ratio of the gas in balance with it.']],
   xtdbcard: ['Binary diagrams from third-generation XTDB files.', [
     'Press an example, or choose an .xtdb file.',
-    'The diagram draws by itself; read the notes above it.',
+    'The diagram draws by itself. Read the notes above it.',
     'Optional: save the file in another format.']],
   litcard: ['Ask for a database built for your system.', [
     'Select a folder of PDFs (or individual PDFs). They are listed in your browser only and never uploaded.',
@@ -3340,16 +3328,16 @@ const GUIDE_TIPS = {
   'pdTmax': 'Highest temperature of the diagram.',
   'pdXmin': 'Draw only part of the composition axis, from this percentage of B.',
   'pdXmax': '... to this percentage of B.',
-  'pdgen': 'Compute and draw the diagram in your browser. Wider ranges take longer.',
+  'pdgen': 'Calculate and draw the diagram in your browser. Wider ranges take longer.',
   'scheil-x': 'The starting composition for the solidification path.',
   'scheil-go': 'Follow the melt as it cools, with no diffusion in the solid (Scheil), next to the equilibrium path.',
   'mode-proj': 'The first solid to crystallize at each composition, with liquidus temperatures.',
-  'mode-iso': 'Which phases are stable at one temperature; the slider picks the temperature.',
+  'mode-iso': 'Which phases are stable at one temperature, chosen with the slider.',
   'live-sys': 'The three-component system to solve.',
   'live-t': 'The temperature of the section.',
   'live-go': 'Solve the whole diagram at this temperature. It takes a few seconds.',
   'v3-sys': 'The three-component system to show.',
-  'v3-t': 'The temperature of the green plane; release the slider to compute the section there.',
+  'v3-t': 'The temperature of the green plane. Release the slider to calculate the section there.',
   'v3-clip': 'Hide the part of the surface below the plane, to see the section clearly.',
   'v3-go': 'Start the background calculation of the 3D surface.',
   'bld-nseg': 'How many components the diagram has (2, 3 or 4).',
@@ -3360,12 +3348,12 @@ const GUIDE_TIPS = {
   'gas-T': 'Gas temperature.',
   'gas-P': 'Total pressure, in atmospheres.',
   'gas-go': 'Solve the gas equilibrium.',
-  'gas-real': 'Correct for non-ideal gas behaviour at high pressure (Peng-Robinson).',
+  'gas-real': 'Correct for non-ideal gas behavior at high pressure (Peng-Robinson).',
   'gas-couple': 'Let the gas react with iron, wustite (FeO) and graphite at one shared oxygen potential.',
   'sg-x': 'The silica content of the slag.',
   'sg-temp': 'The temperature of the slag and the gas.',
-  'xtdb-file': 'Choose an XTDB file from your computer; it is read in this browser only.',
-  'lit-dir': 'Pick a folder of papers; the files are listed here and never uploaded.',
+  'xtdb-file': 'Choose an XTDB file from your computer. It is read in this browser only.',
+  'lit-dir': 'Pick a folder of papers. The files are listed here and never uploaded.',
 };
 (function(){
   const btn = document.getElementById('guide-toggle'); if (!btn) return;
@@ -3381,9 +3369,10 @@ const GUIDE_TIPS = {
     steps.forEach(s => { const li = document.createElement(steps.length > 1 ? 'li' : 'div');
                          li.textContent = s; ol.appendChild(li); });
     const off = document.createElement('div'); off.className = 'guide-off';
-    off.textContent = 'These notes come from the ? switch at the top of the page; turn it off to hide them. '
-      + 'Hover over a control to see what it does, or on a phone press and hold it.';
-    box.append(t, ol, off);
+    off.textContent = 'These notes come from the ? switch at the top of the page, which hides them '
+      + 'when turned off. Hover over a control to see what it does, or on a phone press and hold it.';
+    box.append(t, ol);
+    if (id === 'loadcard') box.append(off);     // said once, on the first card
     h.after(box);
   }
   for (const [id, tip] of Object.entries(GUIDE_TIPS)) {
@@ -3727,7 +3716,7 @@ const GUIDE_TIPS = {
     const r=cv.getBoundingClientRect();
     const c=pxToComp((ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height);
     if(!c){ out.textContent=''; return; }
-    out.textContent='computing (the first click at a temperature takes a few seconds)…';
+    out.textContent='calculating (the first click at a temperature takes a few seconds)…';
     if(!ready){ try{ await init(); }catch(e){ out.textContent='engine load failed: '+e.message; return; } }
     setTimeout(async ()=>{
       const [xfe,xsi]=c, xmg=1-xfe-xsi, t=currentT();
@@ -3740,7 +3729,7 @@ const GUIDE_TIPS = {
         if(r){ const ph=r.phases.filter(p=>p.f>5e-4).sort((a,b)=>b.f-a.f);
           phases = ph.length===1 ? phaseNice(ph[0].name)+' only'
             : ph.map(p=>phaseNice(p.name)+' '+(100*p.f<0.5?'<1':(100*p.f).toFixed(0))+' '+r.unit).join(' + '); } }
-      catch(e){ phases='phases not computed ('+e.message+')'; }
+      catch(e){ phases='phases not calculated ('+e.message+')'; }
       if(!L && !phases){ out.textContent='the engine did not converge at this composition.'; return; }
       const line='FeO '+w(mFe)+'  MgO '+w(mMg)+'  SiO₂ '+w(mSi)+' wt%  @ '+window.tTok(t)
         +(phases?'   ·   '+phases:'')
@@ -4073,7 +4062,7 @@ const GUIDE_TIPS = {
     SYS=SYSTEMS[sysSel.value]; model=null;
     tsl.min=SYS.tmin; tsl.max=SYS.tmax; tsl.value=SYS.tdef; tval.textContent=window.tLabel(+tsl.value);
     document.getElementById('livelegend').innerHTML='';
-    read.textContent='Press Compute to solve the diagram at the chosen temperature.';
+    read.textContent='Press Calculate to solve the diagram at the chosen temperature.';
     pins.length=0; renderLiveHist();
     render();
   });
@@ -4086,7 +4075,7 @@ const GUIDE_TIPS = {
     const reset = s => { SYS=s; model=null; pins.length=0; renderLiveHist();
       tsl.min=SYS.tmin; tsl.max=SYS.tmax; tsl.value=SYS.tdef; tval.textContent=window.tLabel(+tsl.value);
       document.getElementById('livelegend').innerHTML='';
-      read.textContent='Press Compute to solve '+(s.loaded?'the loaded database':'the diagram')+' at the chosen temperature.';
+      read.textContent='Press Calculate to solve '+(s.loaded?'the loaded database':'the diagram')+' at the chosen temperature.';
       render(); };
     // the built-in showcases are the default state; once a user loads their own
     // 3-cation file, show only that system so the card is unambiguously theirs
@@ -4131,7 +4120,7 @@ const GUIDE_TIPS = {
     window.setT(read, SYS.corners[0]+' '+w(mA)+'  '+SYS.corners[1]+' '+w(mB)+'  '+SYS.corners[2]+' '+w(mC)
       +(SYS.molOnly?' mol%  @ ':' wt%  @ ')+window.tTok(model.T)
       +(a?'   ·   '+asmLabel(a):'   ·   outside the sampled field')); }
-  function pin(ev){ if(!model){ read.textContent='Press Compute first, then tap to pin points.'; return; }
+  function pin(ev){ if(!model){ read.textContent='Press Calculate first, then tap to pin points.'; return; }
     const r=cv.getBoundingClientRect();
     const c=pxToComp((ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height); if(!c){ return; }
     const [xb,xc,xa]=c, am=assemblageAmountsAt(model.pts,model.facets,model.boxes,model.phName,[xb,xc]);
@@ -4291,7 +4280,7 @@ const GUIDE_TIPS = {
     window.setT($('bldread'), eut
       ? 'Eutectic:  '+nB+' mole fraction '+xeu.toFixed(3)+',  '+window.tTok(eut.T)
         +'   ·   melting points '+nA+' '+window.tTok(TAc)+', '+nB+' '+window.tTok(TBc)
-      : 'No eutectic in range — the two liquidus branches do not meet (try a larger W or check the inputs).');
+      : 'No eutectic in range. The two liquidus branches do not meet (try a larger W or check the inputs).');
     setLegend([]);
   }
 
@@ -4333,8 +4322,8 @@ const GUIDE_TIPS = {
     window.setT($('bldread'), eut
       ? 'Ternary eutectic:  '+window.tTok(eut.T)+'  at  '
         +C.map((c,k)=>c.name+' '+eut.x[k].toFixed(3)).join(',  ')
-        +'   ·   fields coloured by the first solid to crystallize'
-      : 'No eutectic found — check the input data.');
+        +'   ·   fields colored by the first solid to crystallize'
+      : 'No eutectic found. Check the input data.');
     setLegend(C);
   }
 
@@ -4752,7 +4741,7 @@ const GUIDE_TIPS = {
     ctx.moveTo(PADL,PADT); ctx.lineTo(PADL,H-PADB); ctx.lineTo(W-PADR,H-PADB); ctx.stroke();
     ctx.fillStyle=css('--muted')||'#666'; ctx.font='12px '+(css('--font-ui')||'system-ui');
     ctx.textAlign='center'; ctx.fillText('Temperature ('+window.tSym()+')',(PADL+W-PADR)/2,H-8);
-    ctx.save(); ctx.translate(16,(PADT+H-PADB)/2); ctx.rotate(-Math.PI/2); ctx.fillText('vapour pressure (bar)',0,0); ctx.restore();
+    ctx.save(); ctx.translate(16,(PADT+H-PADB)/2); ctx.rotate(-Math.PI/2); ctx.fillText('vapor pressure (bar)',0,0); ctx.restore();
     ctx.textAlign='right';
     for(let e=Math.ceil(ymin);e<=Math.floor(ymax);e++){ const yv=Math.pow(10,e); ctx.fillText('1e'+e,PADL-6,Y(yv)+4); }
     // total (dark, solid) then NaCl, KCl, MgCl2 in decreasing greyscale weight; MgCl2 dashed
@@ -4793,8 +4782,7 @@ const GUIDE_TIPS = {
       +'slag &asymp; '+pct+' mol% FeO, '+(100*x).toFixed(0)+' mol% SiO₂ &middot; '+window.tLabel(+T)+'<br>'
       +'a(FeO) = <b>'+a.toFixed(3)+'</b><br>'
       +'equilibrium furnace gas: CO₂/CO = <b>'+ratio.toFixed(4)+'</b><br>'
-      +'oxygen pressure: log₁₀ p(O₂) = <b>'+lpo2.toFixed(2)+'</b> (bar)</div>'
-      +'<div class="muted" style="font-size:var(--fs-xs);margin-top:.3rem">More silica lowers a(FeO), so the melt stays iron-saturated only under a more reducing (lower CO₂/CO) gas.</div>';
+      +'oxygen pressure: log₁₀ p(O₂) = <b>'+lpo2.toFixed(2)+'</b> (bar)</div>';
     drawOxide(x);
   }
   function refreshChloride(){
@@ -4809,7 +4797,7 @@ const GUIDE_TIPS = {
       +'total fume: <b>'+mbar(ptot)+' mbar</b> ('+ptot.toExponential(2)+' bar)<br>'
       +'p(NaCl) = <b>'+mbar(pNa)+'</b> ('+pct(pNa)+'%), p(KCl) = <b>'+mbar(pK)+'</b> ('+pct(pK)+'%)<br>'
       +'p(MgCl₂) = <b>'+mbar(pMg)+'</b> mbar &middot; only <b>'+pct(pMg)+'%</b> of the fume</div>'
-      +'<div class="muted" style="font-size:var(--fs-xs);margin-top:.3rem">Engine activities (a(NaCl) &asymp; 0.39, a(KCl) &asymp; 0.25, a(MgCl₂) &asymp; 0.01) times measured pure-salt vapour pressures. MgCl₂ is 20 mol% of the flux but a few percent of the fume: chlorocomplexing holds its activity far below its mole fraction, so the fume is alkali-chloride rich. It climbs steeply with temperature, the practical fuming and metal-loss limit for salt fluxing.</div>';
+      +'<div class="muted" style="font-size:var(--fs-xs);margin-top:.3rem">Engine activities (a(NaCl) &asymp; 0.39, a(KCl) &asymp; 0.25, a(MgCl₂) &asymp; 0.01) times measured pure salt vapor pressures, so the fume is rich in alkali chlorides.</div>';
     drawChloride(Tk);
   }
   function refresh(){ mode==='oxide' ? refreshOxide() : refreshChloride(); }
@@ -4825,21 +4813,21 @@ const GUIDE_TIPS = {
     if(mode==='oxide'){
       title.innerHTML='Slag &harr; furnace gas &middot; iron-saturated<span class="tern-badge">coupled</span>';
       note.innerHTML='The furnace atmosphere and the melt settle at one oxygen potential. For the assessed '
-        +'FeO-SiO₂ slag held at iron saturation, the engine gives the FeO activity, and the gas engine turns '
-        +'it into the CO₂/CO ratio the melt sits under. Add silica and the FeO activity falls, so a more '
-        +'reducing gas is needed to keep iron from oxidising, exactly as slag-gas equilibration is measured. '
-        +'The pure-FeO limit is the iron-wustite buffer, within a percent of Cantera. Drag the silica content to read it off.';
+        +'FeO-SiO₂ slag held at iron saturation, the engine gives the FeO activity, and the gas engine converts '
+        +'it into the CO₂/CO ratio of the gas above the melt. Adding silica lowers the FeO activity, so a more '
+        +'reducing gas is needed to keep iron from oxidizing, as in slag-gas equilibration measurements. '
+        +'The pure FeO limit is the iron-wustite buffer, within 1% of Cantera.';
       lab.innerHTML='SiO₂ content x(SiO₂)';
       sl.min=20; sl.max=550; sl.step=1; sl.value=200;
       seg.style.display='inline-flex';
     } else {
-      title.innerHTML='Flux &harr; furnace vapour &middot; chloride fume<span class="tern-badge">coupled</span>';
-      note.innerHTML='A molten-salt cover fumes because its own components evaporate, each at its activity times '
-        +'its pure vapour pressure. The engine gives the NaCl-KCl-MgCl₂ flux activities, and measured pure-component '
-        +'vapour pressures (NaCl and KCl from NIST Antoine fits, MgCl₂ from NIST-JANAF, each reproducing its boiling '
-        +'point) turn them into the fume. The result: MgCl₂ is a fifth of the flux but only a few percent of the fume, '
-        +'because chlorocomplexing holds its activity far below its mole fraction. The total climbs steeply with '
-        +'temperature, the practical fuming and metal-loss limit for salt fluxing. Drag temperature to read it off.';
+      title.innerHTML='Flux &harr; furnace vapor &middot; chloride fume<span class="tern-badge">coupled</span>';
+      note.innerHTML='A molten salt cover fumes because its own components evaporate, each at its activity times '
+        +'its pure vapor pressure. The engine gives the NaCl-KCl-MgCl₂ flux activities, and measured pure component '
+        +'vapor pressures (NaCl and KCl from NIST Antoine fits, MgCl₂ from NIST-JANAF, each reproducing its boiling '
+        +'point) convert them into the fume. MgCl₂ is a fifth of the flux but only a few % of the fume, '
+        +'because chlorocomplexing holds its activity far below its mole fraction. The total increases steeply with '
+        +'temperature, which sets the practical fuming and metal loss limit for salt fluxing.';
       lab.innerHTML='Temperature';
       sl.min=1000; sl.max=1400; sl.step=10; sl.value=1200;
       seg.style.display='none';
@@ -4884,9 +4872,9 @@ const GUIDE_TIPS = {
       + '<a href="' + href + '">info@odinzen.io</a> (the link starts the email; attach the PDFs). '
       + 'If it is published and a bounded addition to the open database, it may join the open set '
       + 'here free, as capacity allows, with a starter file for the calculator above. Sources are '
-      + 'cited to their authors; the contribution is credited to you. Larger or long-running work, '
+      + 'cited to their authors, and the contribution is credited to you. Larger or long-running work, '
       + 'or a private assessment where the file stays yours, is paid (simple single-system '
-      + 'requests start around $3,500, quoted to scope). Prefer to build it yourself? The dbbuild '
+      + 'requests start at approximately $3,500, quoted to scope). Prefer to build it yourself? The dbbuild '
       + 'module in the repository is open and builds systems of any number of components.';
     next.hidden = false;
   }
@@ -4942,7 +4930,7 @@ const GUIDE_TIPS = {
     window.setT(info, '<b>' + esc(fname) + '</b> &middot; elements ' + esc(elems.join(', '))
       + ' &middot; ' + phases.length + ' phases: ' + esc(phases.join(', '))
       + '<br>Diagram: mole fraction x(' + esc(elemB) + ') vs temperature, '
-      + window.tTok(win[0]) + ' to ' + window.tTok(win[1]) + ', computed live from the third-generation Gibbs energies.', true);
+      + window.tTok(win[0]) + ' to ' + window.tTok(win[1]) + ', calculated live from the third-generation Gibbs energies.', true);
     if (pin) pinUpload(fname, text);
     draw();
   }

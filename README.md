@@ -384,7 +384,7 @@ The desktop app (`desktop/`) is the same `web/` folder in a Tauri window (Rust, 
 WebView2 that Windows 10 and 11 already have). Build the installer with
 `python scripts/build_desktop.py`; it needs a conda env with conda-forge `rust` and `nodejs`
 (`conda create -n desktop -c conda-forge rust nodejs`) and writes
-`desktop/dist/Hephaestus-Windows-x64-setup.exe`, with the Rust libraries' license texts
+`desktop/dist/hephaestus-mqmqa-Windows-x64-setup.exe`, with the Rust libraries' license texts
 inside. Publish it, under that name, as its own release of the public repository (tag
 `desktop-v<engine version>`, not marked latest, so the engine release a paper cites stays
 the latest), and point `DESKTOP_URL` in `web/app_install.js` at that tag. The installer is

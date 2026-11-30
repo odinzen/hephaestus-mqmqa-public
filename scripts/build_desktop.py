@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DESK = ROOT / "desktop"
 ENV = Path(os.environ.get("HEPH_DESKTOP_ENV", Path.home() / "miniforge3" / "envs" / "desktop"))
-NAME = "Hephaestus-Windows-x64-setup.exe"
+NAME = "hephaestus-mqmqa-Windows-x64-setup.exe"
 
 
 def third_party_licenses(env):

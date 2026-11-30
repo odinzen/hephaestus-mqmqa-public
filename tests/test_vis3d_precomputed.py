@@ -64,8 +64,10 @@ def test_slag_surface_matches_the_native_engine():
     tri = _array(m["tri"], np.uint32).reshape(-1, 3)
     assert m["labels"] == list(ours.labels)
     assert pos.shape == ours.pos.shape and np.array_equal(tri, ours.tri)
-    assert np.abs(pos - ours.pos).max() < 1e-5
     # liquidus temperatures are located to 1 K (the default tTol); the browser and native builds
-    # differ in the last digits, which moves one vertex of this surface by 0.005 K
+    # differ in the last digits, which moves one vertex of this surface by 0.04 K (2026-11-30
+    # file). The height is temperature times zPerKelvin, so it gets the same 0.1 K bound.
+    assert np.abs(pos[:, :2] - ours.pos[:, :2]).max() < 1e-5
+    assert np.abs(pos[:, 2] - ours.pos[:, 2]).max() < 0.1 * a["zPerKelvin"]
     temp = _array(m["temp"], np.float64)
     assert np.abs(temp - ours.temp).max() < 0.1

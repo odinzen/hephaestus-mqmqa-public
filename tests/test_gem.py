@@ -117,7 +117,9 @@ def test_feo_mgo_sio2_matches_pycalphad(T, cat):
     pdb = Database(str(FMS))
     conds = {v.T: T, v.P: 101325, v.N: 1}
     conds.update({v.X(el): n / tot for el, n in amt.items() if el != "FE"})
-    eq = equilibrium(pdb, sorted(amt), list(pdb.phases), conds)
+    # pycalphad's default sampling does not converge at the liquid + olivine point on the
+    # 2026-11-28 file (it returns no phases); 2000 points per phase does
+    eq = equilibrium(pdb, sorted(amt), list(pdb.phases), conds, calc_opts={"pdens": 2000})
     assert r.phases() == sorted(set(p for p in eq.Phase.values.ravel() if p))
     assert r.G == pytest.approx(float(eq.GM.squeeze()), abs=0.01)
     assert r.residual > -0.05
@@ -148,10 +150,12 @@ def test_congruent_melt_with_a_trace_is_all_liquid(T, node):
 
 
 def test_default_grid_retries_when_it_does_not_finish():
-    # silica-rich liquid of FeO-MgO-SiO2 next to its gap: grid 6 alone stops 1.9 J/mol high
+    # silica-rich liquid of FeO-MgO-SiO2 next to its gap: grid 6 alone stops 1.9 J/mol high.
+    # The case was found on the 2026-10-07 file, frozen in tests/fixtures; the 2026-11-26
+    # FeO-SiO2 refit moved the gap and no point near it on the new file stops short at grid 6.
     amt = _figure_node(0, 147)
     amt["O"] = amt["FE"] + amt["MG"] + 2 * amt["SI"]
-    db = mqmqa.Database.read(FMS)
+    db = mqmqa.Database.read(str(ROOT / "tests" / "fixtures" / "FeO-MgO-SiO2-combined_2026-10-07.dat"))
     solids = ["OLIVINE", "ORTHOPYROXENE", "MAGNESIOWUSTITE"]
     six = gem.equilibrium(db, 1974.0, amt, suspend=solids, grid=6)
     r = gem.equilibrium(db, 1974.0, amt, suspend=solids)
@@ -290,7 +294,10 @@ def test_liquid_drives_out_the_assemblage_pycalphad_reports():
     full = gem.equilibrium(db, 1573, amt)
     held = gem.equilibrium(db, 1573, amt, suspend=[liq, "CLINOPYROXENE"])
     assert held.phases() == ["OLIVINE", "WOLLASTONITE"]
-    assert held.G - full.G == pytest.approx(56.37, abs=0.01)
+    # 56.37 J/mol until 2026-11-26, when the CaO-FeO and CaO-MgO edges became their own
+    # assessments (data/cao-feo-mgo-sio2/PROVENANCE.md); 64.67 until the 2026-11-28 refits on
+    # the uncorrected FeO(l) (data/slag5/ENDMEMBER_RULE.md)
+    assert held.G - full.G == pytest.approx(53.03, abs=0.01)
     assert gem.driving_force(db, liq, 1573, held.mu)[0].df < -500.0
     assert gem.driving_force(db, liq, 1573, full.mu)[0].df > -0.01
 

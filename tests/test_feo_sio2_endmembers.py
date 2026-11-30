@@ -118,7 +118,8 @@ def test_v04_reproduces_the_assessed_data():
                     reason="shipped v0.3 .dat not present")
 def test_v03_feo_below_tm_correction_is_orthogonal_to_activities():
     """The FeO(l) below-1650 K correction moves the melting point but leaves the modelled
-    a(FeO)/a(SiO2) unchanged, and vanishes at/above 1650 K."""
+    a(FeO)/a(SiO2) unchanged, and vanishes at/above 1650 K. Since 2026-11-28 the shipped
+    correction is 0 (data/slag5/ENDMEMBER_RULE.md); the builder still supports one."""
     from mqmqa import equilibrium as eq
     bd_feo = _load("feo_sio2_build_dat2", "build_dat.py")
     act = _load("feo_sio2_activity3", "_activity.py")
@@ -130,10 +131,11 @@ def test_v03_feo_below_tm_correction_is_orthogonal_to_activities():
         g = db.pairs(p, T)["G"][bd_feo.ORDER.index("FeO")]
         assert abs(g - _liquid(bd_feo.OXIDES["FeO"], T)) < 1e-4, \
             f"FeO(l) at {T} K should be uncorrected (correction is 0 above 1650 K)"
-    # and below 1650 K it is destabilized (correction > 0)
+    # and below 1650 K too, now that the shipped correction is 0
+    assert bd_feo.FEO_LIQ_BETA == 0.0
     g1500 = db.pairs(p, 1500.0)["G"][bd_feo.ORDER.index("FeO")]
-    assert g1500 > _liquid(bd_feo.OXIDES["FeO"], 1500.0) + 100.0, \
-        "FeO(l) below 1650 K should carry the phase-diagram destabilization"
+    assert abs(g1500 - _liquid(bd_feo.OXIDES["FeO"], 1500.0)) < 1e-4, \
+        "FeO(l) below 1650 K should be the uncorrected liquid"
 
     # activities are invariant to the correction (orthogonality): two beta give equal a(FeO)
     excess = [dict(code="Q", li=[1, 2, 3, 3], exp=[0, 0, 0, 0], coeffs=[-42839.0, 17.83, 0, 0, 0, 0]),

@@ -8,8 +8,9 @@ FeO-MgO-SiO2 file, so each ternary face is its shipped ternary exactly:
   - FeO-SiO2  : the assessed v0.4 set, plus the FeO(l) below-1650 K interval (data/feo-sio2)
   - MgO-SiO2  : the assessed silica-weighted set (data/mgo-sio2)
   - FeO-MgO and the Fe-Mg-Si ternary terms: data/feo-mgo-sio2 (assessed there)
-  - CaO-MgO and the Ca-Mg-Si ternary terms: CMS_TERNARY below, assessed against Bowen (1914)
-  - CaO-FeO : IDEAL, a near-ideal mixture of two divalent oxides (complete miscibility)
+  - CaO-MgO : data/cao-mgo (assessed on Doman et al. 1963)
+  - CaO-FeO : data/cao-feo (assessed under iron saturation)
+  - the Ca-Mg-Si ternary terms: CMS_TERNARY below, assessed against Bowen (1914)
 
 Everything is reused verbatim from the shipped binary builders (single source of truth);
 in each binary limit this quaternary reduces to the corresponding shipped binary liquid.
@@ -32,6 +33,8 @@ def _load(name, rel):
 
 _fms = _load("bd_fms", "feo-mgo-sio2/build_dat.py")   # FeO, MgO endmembers + excesses + betas
 _cao = _load("bd_cao", "cao-sio2/build_dat.py")       # CaO endmember (+ shared SiO2)
+_cf = _load("bd_cao_feo", "cao-feo/build_dat.py")     # CaO-FeO liquid excess
+_cm = _load("bd_cao_mgo", "cao-mgo/build_dat.py")     # CaO-MgO liquid excess
 
 Z_PER_CHARGE = _cao.Z_PER_CHARGE
 assert Z_PER_CHARGE == _fms.Z_PER_CHARGE
@@ -56,7 +59,7 @@ OXIDES = {
     "CaO": dict(src=_cao, ox=_cao.OXIDES["CaO"], charge=2.0, quad=(1.0, 1.0),
                 beta=(CAO_TM, CAO_LIQ_BETA) if CAO_LIQ_BETA else None),
     "FeO": dict(src=_fms._feo, ox=_fms._feo.OXIDES["FeO"], charge=2.0, quad=(1.0, 1.0),
-                beta=(_fms._feo.FEO_TM, _fms.FEO_LIQ_BETA)),
+                beta=(_fms._feo.FEO_TM, _fms.FEO_LIQ_BETA) if _fms.FEO_LIQ_BETA else None),
     "MgO": dict(src=_fms._mgo, ox=_fms._mgo.OXIDES["MgO"], charge=2.0, quad=(1.0, 1.0),
                 beta=None),                      # its liquid Cp is in the fusion coefficients
     "SiO2": dict(src=_cao, ox=_cao.OXIDES["SiO2"], charge=4.0, quad=(1.0, 2.0), beta=None),
@@ -77,28 +80,32 @@ def _remap(term, m):
 _M = {1: 2, 2: 3, 3: 4, 4: 5}
 EX_CAO_SIO2 = _cao.assessed_excess(li=(1, 4, 5, 5))
 
+# The CaO-FeO and CaO-MgO edges, from their binary assessments (p on CaO, q on the other oxide).
+EX_CAO_FEO = _cf.assessed_excess(li=(1, 2, 5, 5))
+EX_CAO_MGO = [dict(code="Q", li=[1, 3, 5, 5], exp=[p, q, 0, 0], coeffs=[a, b, 0, 0, 0, 0])
+              for p, q, a, b in _cm.ASSESSED_EXCESS if a or b]
+
 # CaO-MgO-SiO2 ternary-level terms, assessed in assessment/assess.py against Bowen (1914): the
-# Ca-Si interaction with Mg as the additional cation, the Mg-Si interaction with Ca (Poschmann
-# Eq. 25-26, r = 1), and the CaO-MgO interaction, each a + bT in J. Zero terms are not written.
-# assessed 2026-10-05 together with the MgO-SiO2 liquid (three-way fit N1, data/mgo-sio2/assessment/
-# joint3.py; 40 Bowen 1914 points, cost 22.35, 36 of 40 primary phases; forsterite field 8 K, pyroxene
-# 16 K and silica 17 K mean absolute; diopside liquidus 1665 K at the fo-px point against 1664 K measured)
-CMS_TERNARY = ((3249.8472471254113, 0.0), (-3864.883793416318, 0.0), (11522.639412785236, 0.0))
+# Ca-Si interaction with Mg as the additional cation and the Mg-Si interaction with Ca (Poschmann
+# Eq. 25-26, r = 1), each a + bT in J. Zero terms are not written. Refitted 2026-11-26 on the
+# assessed CaO-MgO and CaO-FeO edges (Michael: "Yes, one set"); until then a third, CaO-MgO term
+# (+11522.6 J) was assessed here with them, 2026-10-05, in the three-way fit N1 (joint3.py).
+CMS_TERNARY = ((3249.8472471254113, 0.0), (-3864.883793416318, 0.0))
 
 
 def cms_excess(vals=None):
-    casi_mg, mgsi_ca, camg = CMS_TERNARY if vals is None else vals
-    q = lambda li, add, ab: dict(code="Q", li=li, exp=[0, 0, 1 if add else 0, 0],
+    casi_mg, mgsi_ca = CMS_TERNARY if vals is None else vals
+    q = lambda li, add, ab: dict(code="Q", li=li, exp=[0, 0, 1, 0],
                                  coeffs=[ab[0], ab[1], 0, 0, 0, 0], add=add)
-    return [t for t in (q([1, 4, 5, 5], 3, casi_mg), q([3, 4, 5, 5], 1, mgsi_ca),
-                        q([1, 3, 5, 5], 0, camg)) if any(t["coeffs"])]
+    return [t for t in (q([1, 4, 5, 5], 3, casi_mg), q([3, 4, 5, 5], 1, mgsi_ca)) if any(t["coeffs"])]
 
 
 EXCESS = (EX_CAO_SIO2
           + [_remap(t, _M) for t in _fms.EX_FEO_SIO2]
           + [_remap(t, _M) for t in _fms.EX_MGO_SIO2]
           + [_remap(t, _M) for t in _fms.ternary_excess()]
-          + cms_excess())                                     # CaO-FeO ideal
+          + EX_CAO_FEO + EX_CAO_MGO
+          + cms_excess())
 
 
 def _fmt(x):

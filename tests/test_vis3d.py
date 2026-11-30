@@ -428,7 +428,10 @@ def test_liquidus_agrees_with_the_full_equilibrium(fms, x2, x3):
     assert prim in below
 
 
-@pytest.mark.parametrize("i, j, T_ref", [(3, 91, 1954.40), (0, 147, 1954.64)])
+# T_ref recomputed 2026-11-28 on the FeO-SiO2 edge refitted without the FeO(l) correction, by the
+# same driving-force crossing; the 2026-11-26 file gave 1954.82 and 1954.68, the 2026-10-07 file
+# 1954.41 and 1954.64
+@pytest.mark.parametrize("i, j, T_ref", [(3, 91, 1954.68), (0, 147, 1954.66)])
 def test_liquidus_where_the_liquid_has_split(fms, i, j, T_ref):
     """Nodes of Figure 4a's grid inside the silica-rich two-liquid gap, near its edge. The
     reader once read them 9.6 K high (a three-level fit across the temperature at which the

@@ -1,5 +1,9 @@
 """Sync the shipped databases in web/ from their sources, driven by data/databases.toml.
 
+The Library page's shelf of shipped databases (the "available" list of web/library.json) is
+regenerated here too, so a database added to or changed in the registry reaches the Library in
+the same step as its file and its load button.
+
     python scripts/sync_databases.py          # copy drifted sources, regenerate the load buttons
     python scripts/sync_databases.py --check  # change nothing; exit 1 if anything is out of sync
 
@@ -11,6 +15,7 @@ would be hidden by .gitignore, or the button markers in web/index.html are gone.
 from __future__ import annotations
 
 import argparse
+import json
 import filecmp
 import html
 import shutil
@@ -167,7 +172,23 @@ def sync(root: Path = ROOT, check: bool = False, committed_only: bool = False,
         if not check:
             with open(index, "w", encoding="utf-8", newline="") as f:
                 f.write(wanted)
+    library = root / "web" / "library.json"
+    if library.exists():
+        lib = json.loads(library.read_text("utf-8"))
+        shelf = library_shelf(entries)
+        if lib.get("available") != shelf:
+            changes.append("web/library.json shipped shelf out of date with the registry")
+            if not check:
+                lib["available"] = shelf
+                library.write_text(json.dumps(lib, indent=1, ensure_ascii=False) + "\n", "utf-8")
     return changes
+
+
+def library_shelf(entries: list[Entry]) -> list[dict]:
+    """The Library's shelf of shipped databases: every registry entry with a load card, in
+    registry order. The announced systems beside it come from scripts/build_library.py."""
+    return [{"button": e.button, "file": e.file, "title": e.title, "kind": e.kind, "blurb": e.blurb}
+            for e in entries if e.card]
 
 
 def main() -> int:

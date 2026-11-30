@@ -38,9 +38,12 @@ _B32 = [
     ("liquidus_1187C", 1460.15, 2.0, 62.65, 1.39, 35.96, "fayalite"),
     ("liquidus_1260C", 1533.15, 2.0, 60.22, 1.32, 38.46, "silica"),     # tridymite
     ("liquidus_1365C", 1638.15, 2.0, 58.98, 1.31, 39.71, "silica"),     # tridymite
-    ("liquidus_1455C", 1728.15, 5.0, 56.56, 1.15, 42.29, "silica"),     # cristobalite
-    ("liquidus_1505C", 1778.15, 5.0, 55.21, 1.14, 43.49, "silica"),     # cristobalite
+    ("liquidus_1475C", 1748.15, 5.0, 56.56, 1.15, 42.29, "silica"),     # cristobalite
+    ("liquidus_1515C", 1788.15, 5.0, 55.37, 1.14, 43.49, "silica"),     # cristobalite
 ]
+# The last two rows were entered before 2026-11-26 as 1455 C and 1505 C (55.21 wt% FeO); the
+# page prints 1475 +-5 C and 1515 +-5 C (55.37), checked on the scan twice (2026-11-23,
+# 2026-11-26). Corrected on Michael's go and the liquid refitted.
 LIQUIDUS = [dict(id="pheq:bowen_schairer1932:" + i, T=T, sigT=s, x=x_sio2(a, b, c), solid=sol)
             for i, T, s, a, b, c, sol in _B32]
 
@@ -50,4 +53,4 @@ MONOTECTIC = dict(id="pheq:bowen_schairer1932:fig4_monotectic_1690C", T=1963.15,
 
 # The fitted offset in ln a(FeO) of the sub-1644 K points: their reference is the supercooled
 # iron-saturated melt, whose level no measurement fixes (assess.py fits it).
-DLNA_LOW = 0.2427
+DLNA_LOW = -0.0597   # refitted 2026-11-28 with FeO(l) uncorrected (ENDMEMBER_RULE.md)

@@ -31,7 +31,7 @@ R = 8.3145
 NAME = "LIME_WUSTITE"
 # (a, b) of L0 and L1, J per mole of (Ca,Fe)O; assessed 2026-11-18 in assessment/assess.py
 # together with the liquid. A temperature term on L0 was tried and stayed at zero.
-L = [(24651.06, 0.0), (4622.0048, 0.0)]
+L = [(24904.8493, 0.4094), (6710.8306, 0.0)]   # refitted 2026-11-28 (was 24660.6847, 4688.5946)
 
 
 def coeffs(name):

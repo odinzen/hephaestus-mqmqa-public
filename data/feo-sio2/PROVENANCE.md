@@ -41,7 +41,9 @@ fitted in one weighted least squares to:
 
 - **Liquidus**: Bowen & Schairer 1932 (Am. J. Sci. 24, 177-213) Table 1, twelve
   iron-saturated points, total Fe as FeO (sigma 2 K near fayalite, 5 K elsewhere), each also
-  checked for another solid crystallizing first.
+  checked for another solid crystallizing first. Two rows were mistyped until 2026-11-26
+  (1455 and 1505 degC, 55.21 wt% FeO); the page prints 1475 +-5 and 1515 +-5 degC (56.56 and
+  55.37 wt% FeO), checked on the scan. The liquid was refitted on the corrected rows.
 - **Two liquids**: their Fig. 4 (p. 200) draws cristobalite + two liquids at 1690 degC
   (1963 K) with liquids at 42.8 and 3.0 wt% FeO (x_SiO2 0.615 and 0.975). They could not
   measure above 1515 degC in iron; the point is Greig's (1927, Am. J. Sci. 14, 479) by a
@@ -49,24 +51,28 @@ fitted in one weighted least squares to:
   own three-phase temperature (cristobalite on the two-liquid tangent), not a liquidus read
   at the measured composition, which inside the model's gap would be metastable.
 - **a(FeO)**: the 23 Bjorkman 1985 points (below). Those below 1644 K are referred to the
-  supercooled iron-saturated melt, so they are fitted up to one offset in ln a (0.24).
+  supercooled iron-saturated melt, so they are fitted up to one offset in ln a (0.23).
 
-Excess (Q terms on (Fe,Si,O,O), chi_Fe^p chi_Si^q): [0,0] -58713.8 + 40.268 T, [1,0]
--28132.9, [0,3] -24367.9, [0,5] +102533.0 J/mol; FeO(l) below 1650 K: -28.34 (T - 1650)
-J/mol. No [0,1]: in a binary it equals [0,0] minus [1,0] exactly. The [0,5] term is what
+Excess (Q terms on (Fe,Si,O,O), chi_Fe^p chi_Si^q): [0,0] -57105.0 + 39.965 T, [1,0]
+-28367.3, [0,3] -32629.7, [0,5] +115777.5 J/mol; FeO(l) below 1650 K: -27.26 (T - 1650)
+J/mol (refitted 2026-11-26 on the corrected rows; the 2026-09-29 set on the mistyped rows was
+[0,0] -58713.8 + 40.268 T, [1,0] -28132.9, [0,3] -24367.9, [0,5] +102533.0, slope -28.34). No [0,1]: in a binary it equals [0,0] minus [1,0] exactly. The [0,5] term is what
 lets the two-liquid field reach its measured temperature (the four-term form put it at
 1883 K); adding a [0,7] improved the cost from 35.7 to 31.2 only with alternating
 coefficients up to 178 kJ, so it was not kept.
 
 | Target | Model | Measured |
 |---|---|---|
-| wustite-fayalite eutectic | 1456 K, x 0.255 | 1450 K |
-| fayalite congruent | 1475 K | 1478 K |
-| fayalite-silica eutectic | 1460 K, x 0.417 | 1451 K |
-| monotectic (silica + two liquids) | 1937 K, liquids 0.536 / 0.958 | 1963 K, 0.615 / 0.975 |
-| a(FeO) | RMS 0.57 sigma (0.03 in ln a) | |
+| wustite-fayalite eutectic | 1456.7 K, x 0.257 | 1450 K |
+| fayalite congruent | 1475.3 K | 1478 K |
+| fayalite-silica eutectic | 1458.9 K, x 0.415 | 1451 K |
+| monotectic (silica + two liquids) | 1945.2 K, liquids 0.528 / 0.964 | 1963 K, 0.615 / 0.975 |
+| a(FeO) | RMS 0.54 sigma (0.027 in ln a) | |
 
-Weighted RMS residual 1.14 over 50 residuals.
+Invariants recomputed 2026-11-26 from the written FeO-MgO-SiO2-combined.dat at zero MgO with every
+phase (general solver); the same method on the file before the refit gives the old values
+(1456.2, 1475.4, 1460.1, 1936.7 K). Weighted RMS residual 1.05 over 50 residuals (cost 27.44;
+1.14 and 32.58 on the mistyped rows). Everything here is fitted; FeO-SiO2 has no held-out set.
 
 ### Limits
 
@@ -156,3 +162,13 @@ No FactSage/FToxid or optimized-TDB parameters. Björkman 1985 supplies **measur
 calibration from the liquidus) - both published and open; its fitted model parameters/curves are
 never used. The Shishin/Jak FeO-Fe2O3-SiO2 assessments remain validation targets only. The FeO
 endmember above 1650 K is a JANAF single-substance evaluated value (allowed as an input).
+
+## Refit of 2026-11-28 on the uncorrected FeO(l)
+
+The FeO(l) below-melting slope (`FEO_LIQ_BETA`, -27.26 J/K) is now 0: it sat in the shared FeO
+liquid and held the CaO-FeO calciowustite liquidus up to 190 K too high (data/cao-feo). Its work
+here moved into this excess as T coefficients on [0,5] (-129.89 J/K) and [1,0] (-74.67 J/K), each
+kept only where it paid (cost 48.9 with none, 38.9, then 23.7; a third on [0,3] bought nothing).
+Total cost 23.74 against 27.44; every liquidus field kept (fayalite liquidus within 1 K, wustite
+within 3 K); the liquid alone splits only in the silica-rich gap, which now closes near 2150 K
+instead of above 2600 K. Rule and outcome: data/slag5/ENDMEMBER_RULE.md.

@@ -9,12 +9,14 @@ reported, never fitted.
 
 Free terms, few: the liquid Q terms [0,0] and [1,0] on (Ca,Fe/O,O); the solid L0 = a0 + b0 T
 and L1; and the reference offset of the Larson & Chipman activities (stoichiometric FeO against
-the iron-saturated melt of the model).
+the iron-saturated melt of the model). Rule 2 (RULE.md) adds Schurmann's liquidus and lets
+--select add the liquid terms [0,1], [2,0] and a T coefficient on [1,0], each only where it pays.
 
-Run:  python assess.py [--fit] [--write]
+Run:  python assess.py [--fit | --select] [--write] [--workers=N]
 """
 import math
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -32,15 +34,68 @@ import dataset as ds  # noqa: E402
 
 bd = pdg.bd
 R = pdg.R
-NAMES = ["q00", "q00T", "q10", "s0a", "s0b", "s1a", "dlna_lc"]
-SCALE = np.array([1e4, 5.0, 1e4, 1e4, 5.0, 1e4, 0.1])
+NAMES = ["q00", "q00T", "q10", "s0a", "s0b", "s1a", "dlna_lc", "q01", "q20", "q10T"]
+BASE = NAMES[:7]
+EXTRA = NAMES[7:]          # rule 2's candidate liquid terms, zero unless selected
+SCALE = np.array([1e4, 5.0, 1e4, 1e4, 5.0, 1e4, 0.1, 1e4, 1e4, 5.0])
 
 
 def split(pp):
-    q00, q00t, q10, s0a, s0b, s1a, dlna = pp
-    liquid = [(0, 0, q00, q00t), (1, 0, q10, 0.0)]
+    q00, q00t, q10, s0a, s0b, s1a, dlna = pp[:7]
+    q01, q20, q10t = (list(pp[7:]) + [0.0, 0.0, 0.0])[:3]
+    liquid = [(0, 0, q00, q00t), (1, 0, q10, q10t)]
+    liquid += [t for t in ((0, 1, q01, 0.0), (2, 0, q20, 0.0)) if t[2]]
     solid = [(s0a, s0b), (s1a, 0.0)]
     return liquid, solid, dlna
+
+
+_pool = None
+_wdb = {}
+
+
+def _workers_db(text):
+    if text not in _wdb:
+        _wdb.clear()
+        _wdb[text] = mqmqa.Database.read_string(text)
+    return _wdb[text]
+
+
+def _solid_present(db, T, x):
+    r = gem.equilibrium(db, T, {"CA": 1.0 - x, "FE": x + 0.02, "O": 1.0}, grid=50)
+    return any(s.phase == pdg.lw.NAME and s.amount > 1e-7 for s in r.sets)
+
+
+def liquidus(task):
+    """Temperature at which the rock salt first appears in liquid x_FeO, iron present, to 0.5 K,
+    searched outward from the measured T and capped 400 K either side."""
+    text, x, T0 = task
+    db = _workers_db(text)
+    lo, hi, step = T0 - 10.0, T0 + 10.0, 20.0
+    while _solid_present(db, hi, x):
+        if hi > T0 + 400.0:
+            return hi
+        lo, hi, step = hi, hi + step, 2 * step
+    while not _solid_present(db, lo, x):
+        if lo < T0 - 400.0:
+            return lo
+        hi, lo, step = lo, lo - step, 2 * step
+    while hi - lo > 0.5:
+        m = 0.5 * (lo + hi)
+        lo, hi = (m, hi) if _solid_present(db, m, x) else (lo, m)
+    return 0.5 * (lo + hi)
+
+
+def schurmann(pp):
+    """Model liquidus at each Schurmann point, in parallel."""
+    global _pool
+    text = database_text(pp)
+    tasks = [(text, ds.x_feo_wt(w, 1.0 - w), T) for w, T, _ in ds.SCHURMANN_LIQUIDUS]
+    if _pool is None:
+        _pool = Pool(WORKERS)
+    return _pool.map(liquidus, tasks, chunksize=1)
+
+
+WORKERS = 18
 
 
 def database(pp):
@@ -129,6 +184,11 @@ def residuals(pp, detail=False):
             f"{math.exp(lna):.3f}/{d['a']:.3f}")
     dg = liquid_below_solid(db, solid, ds.EUTECTIC_BELOW, gap)
     add("liquid stable on the join at 1373 K", max(dg, 0.0) / 200.0, f"{dg:+.0f} J")
+    # --no-schurmann: comparison only, the rule-1 data alone; the liquidus is then reported, not fitted
+    w_s = 0.0 if "--no-schurmann" in sys.argv else 1.0
+    for (w, T, prim), Tm in zip(ds.SCHURMANN_LIQUIDUS, schurmann(pp)):
+        add(f"Schurmann liquidus {w:.3f} CaO ({prim})", w_s * (Tm - T) / ds.SIG_LIQUIDUS_K,
+            f"{Tm:.0f}/{T:.0f} K")
     if detail:
         return np.array(res), rows
     return np.array(res)
@@ -200,12 +260,42 @@ def database_text(pp):
     return bd.build(bd.assessed_excess(terms=liquid), solid)
 
 
+def select(p0):
+    """Rule 2: the seven base parameters, then the best remaining liquid term while it lowers the
+    cost by more than 2."""
+    chosen = []
+    pp = fit(p0, BASE)
+    c = 0.5 * float(residuals(pp) @ residuals(pp))
+    print(f"base: cost {c:.3f}", flush=True)
+    while len(chosen) < len(EXTRA):
+        trials = {}
+        for t in EXTRA:
+            if t in chosen:
+                continue
+            print(f"  trying {t}", flush=True)
+            q = fit(pp, BASE + chosen + [t])
+            r = residuals(q)
+            trials[t] = (q, 0.5 * float(r @ r))
+            print(f"  {t}: cost {trials[t][1]:.3f}", flush=True)
+        best = min(trials, key=lambda t: trials[t][1])
+        if c - trials[best][1] <= 2.0:
+            print(f"  best addition {best} not kept ({c:.3f} -> {trials[best][1]:.3f})", flush=True)
+            break
+        print(f"  kept {best}: {c:.3f} -> {trials[best][1]:.3f}", flush=True)
+        chosen.append(best)
+        pp, c = trials[best]
+    print("selected:", chosen, flush=True)
+    return pp
+
+
 if __name__ == "__main__":
     # The assessed set is build_dat.ASSESSED_EXCESS and lime_wustite.L; --fit re-runs from it,
     # --free= names the parameters to fit (the rest held), --p0= starts elsewhere.
-    (_, _, q00, q00t), (_, _, q10, _) = bd.ASSESSED_EXCESS
+    WORKERS = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--workers=")), WORKERS)
+    (_, _, q00, q00t), (_, _, q10, q10t) = bd.ASSESSED_EXCESS
+    extra = {(p, q): a for p, q, a, _ in bd.ASSESSED_EXCESS}
     (s0a, s0b), (s1a, _) = pdg.lw.L
-    p0 = [q00, q00t, q10, s0a, s0b, s1a, ds.DLNA_LC]
+    p0 = [q00, q00t, q10, s0a, s0b, s1a, ds.DLNA_LC, extra.get((0, 1), 0.0), extra.get((2, 0), 0.0), q10t]
     free = None
     for arg in sys.argv:
         if arg.startswith("--feo-liq-beta="):
@@ -214,9 +304,18 @@ if __name__ == "__main__":
             bd._feo.FEO_LIQ_BETA = float(arg.split("=")[1])
             if "--write" in sys.argv:
                 sys.exit("--feo-liq-beta is a diagnosis and does not write the shipped file")
+        if arg.startswith("--cao-liq-beta="):
+            # diagnosis only, like --feo-liq-beta: the CaO(l) slope below its melting point is
+            # shared with data/cao-sio2 and is not changed here
+            bd._cao.CAO_LIQ_BETA = float(arg.split("=")[1])
+            if "--write" in sys.argv:
+                sys.exit("--cao-liq-beta is a diagnosis and does not write the shipped file")
         if arg.startswith("--p0="):
             p0 = [float(v) for v in arg[5:].split(",")]
         if arg.startswith("--free="):
             free = arg[7:].split(",")
-    pp = fit(p0, free) if "--fit" in sys.argv else np.asarray(p0)
+    if "--select" in sys.argv:
+        pp = select(p0)
+    else:
+        pp = fit(p0, free or BASE) if "--fit" in sys.argv else np.asarray(p0, float)
     report(pp, write="--write" in sys.argv)

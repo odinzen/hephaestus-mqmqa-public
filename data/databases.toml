@@ -122,11 +122,17 @@ blurb = "The Pb-Sn solder system in classic .xtdb form."
 
 # Shipped without a load button.
 
-# Read by the calculator's CaO-Al2O3-SiO2 cards and web/vis3d_view.js.
+# Also read by the calculator's CaO-Al2O3-SiO2 cards and web/vis3d_view.js.
 [[database]]
 file = "CaO-Al2O3-SiO2.dat"
 source = "data/cao-al2o3-sio2/CaO-Al2O3-SiO2.dat"
 format = "dat"
+card = "load"
+button = "example-cas"
+label = "Load CaO-Al2O3-SiO2"
+title = "CaO-Al2O3-SiO2 slag database"
+kind = "slag"
+blurb = "Dry CaO-Al2O3-SiO2 melt with its calcium silicates, aluminates and aluminosilicates, the base of blast-furnace and ladle slags."
 
 # Read by the slag-gas card.
 [[database]]
@@ -134,54 +140,115 @@ file = "nasa_gas.dat"
 source = "data/gas/nasa_gas.dat"
 format = "dat"
 
-# The FeO-Al2O3 binary under iron saturation; the five-oxide slag will read it. Loadable as a
-# preview while the slag refits are pending.
+# The FeO-Al2O3 binary under iron saturation, an edge of the five-oxide slag.
 [[database]]
 file = "FeO-Al2O3.dat"
 source = "data/feo-al2o3/FeO-Al2O3.dat"
 format = "dat"
 card = "load"
 button = "example-feo-al2o3"
-label = "FeO-Al2O3, iron-saturated (preview)"
-title = "FeO-Al2O3 under iron saturation"
+label = "Load FeO-Al2O3 (iron saturated)"
+title = "FeO-Al2O3 slag edge"
 kind = "slag"
-blurb = "Liquid, wustite, corundum and hercynite spinel at iron saturation; a preview, to be refitted with the slag refits."
+blurb = "Iron-saturated FeO-Al2O3: oxide liquid, wustite, hercynite spinel, corundum and iron."
 
-# The MgO-Al2O3 binary (liquid, periclase and spinel solid solutions, corundum), for the
-# five-oxide slag build. Loadable as a preview while the slag refits are pending.
+# The MgO-Al2O3 binary (liquid, periclase and spinel solid solutions, corundum), an edge of
+# the five-oxide slag.
 [[database]]
 file = "MgO-Al2O3.dat"
 source = "data/mgo-al2o3/MgO-Al2O3.dat"
 format = "dat"
 card = "load"
 button = "example-mgo-al2o3"
-label = "MgO-Al2O3 (preview)"
-title = "MgO-Al2O3"
-kind = "oxide"
-blurb = "Liquid, periclase and spinel solid solutions, and corundum; a preview, to be refitted with the slag refits."
+label = "Load MgO-Al2O3"
+title = "MgO-Al2O3 slag edge"
+kind = "slag"
+blurb = "MgO-Al2O3: oxide liquid, periclase and spinel solid solutions, corundum."
 
-# CaO-FeO under iron saturation: liquid, lime-wustite, iron. A building block of the
-# CaO-FeO-MgO-Al2O3-SiO2 slag; loadable as a preview while the slag refits are pending.
+# CaO-FeO under iron saturation: liquid, lime-wustite, iron. An edge of the five-oxide slag.
 [[database]]
 file = "CaO-FeO.dat"
 source = "data/cao-feo/CaO-FeO.dat"
 format = "dat"
 card = "load"
 button = "example-cao-feo"
-label = "CaO-FeO, iron-saturated (preview)"
-title = "CaO-FeO under iron saturation"
+label = "Load CaO-FeO (iron saturated)"
+title = "CaO-FeO slag edge"
 kind = "slag"
-blurb = "Liquid, lime-wustite solid solution and iron at iron saturation; a preview, to be refitted with the slag refits."
+blurb = "Iron-saturated CaO-FeO: oxide liquid, the lime-wustite solid solution and iron."
 
 # Fe-O with ferric iron (wustite, magnetite, hematite, oxide liquid, O2, Fe), the redox piece of
-# the five-oxide slag program; loadable as a preview while the slag refits are pending.
+# the five-oxide slag program.
 [[database]]
 file = "Fe-O.dat"
 source = "data/fe-o/Fe-O.dat"
 format = "dat"
 card = "load"
 button = "example-fe-o"
-label = "Fe-O with ferric iron (preview)"
+label = "Load Fe-O (with ferric iron)"
 title = "Fe-O with ferric iron"
-kind = "oxide"
-blurb = "Wustite, magnetite, hematite, the oxide liquid, oxygen and iron; a preview, to be refitted with the slag refits."
+kind = "slag"
+blurb = "Fe-O: wustite, magnetite, hematite, the Fe2+/Fe3+ oxide liquid, iron and oxygen gas."
+
+# CaO-MgO: liquid and the lime-periclase solid solution with its gap, an edge of the five-oxide
+# slag (Doman et al. 1963).
+[[database]]
+file = "CaO-MgO.dat"
+source = "data/cao-mgo/CaO-MgO.dat"
+format = "dat"
+card = "load"
+button = "example-cao-mgo"
+label = "Load CaO-MgO"
+title = "CaO-MgO slag edge"
+kind = "slag"
+blurb = "CaO-MgO: oxide liquid and the lime-periclase solid solution with its miscibility gap."
+
+# The five-oxide slag (data/slag5) is not shipped: with the 2026-11-28 CaO-MgO-Al2O3 terms its
+# liquid splits in two in basic melts at 1873 K, which no measurement supports, until those terms
+# are refitted under a rule that forbids it (Michael, 2026-11-29; data/slag5/PROVENANCE.md).
+
+# The chloride salt family beyond LiCl-KCl: the three binaries of the MgCl2-KCl-NaCl
+# heat-transfer salt and the ternary assembled from them.
+[[database]]
+file = "NaCl-KCl.dat"
+source = "data/nacl-kcl/NaCl-KCl.dat"
+format = "dat"
+card = "load"
+button = "example-nacl-kcl"
+label = "Load NaCl-KCl"
+title = "NaCl-KCl salt"
+kind = "salt"
+blurb = "NaCl-KCl: a minimum-type liquidus over the continuous (Na,K)Cl solid solution, with its low-temperature solvus."
+
+[[database]]
+file = "KCl-MgCl2.dat"
+source = "data/kcl-mgcl2/KCl-MgCl2.dat"
+format = "dat"
+card = "load"
+button = "example-kcl-mgcl2"
+label = "Load KCl-MgCl2"
+title = "KCl-MgCl2 salt"
+kind = "salt"
+blurb = "KCl-MgCl2, the concentrated-solar storage binary, with the KMgCl3 double salt."
+
+[[database]]
+file = "NaCl-MgCl2.dat"
+source = "data/nacl-mgcl2/NaCl-MgCl2.dat"
+format = "dat"
+card = "load"
+button = "example-nacl-mgcl2"
+label = "Load NaCl-MgCl2"
+title = "NaCl-MgCl2 salt"
+kind = "salt"
+blurb = "NaCl-MgCl2 molten salt with its solids, a leg of the MgCl2-KCl-NaCl heat-transfer ternary."
+
+[[database]]
+file = "NaCl-KCl-MgCl2.dat"
+source = "data/nacl-kcl-mgcl2/NaCl-KCl-MgCl2.dat"
+format = "dat"
+card = "load"
+button = "example-nacl-kcl-mgcl2"
+label = "Load NaCl-KCl-MgCl2"
+title = "NaCl-KCl-MgCl2 salt database"
+kind = "salt"
+blurb = "The MgCl2-KCl-NaCl heat-transfer salt for concentrated solar power and molten-salt reactors, assembled from its three binaries."

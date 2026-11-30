@@ -35,8 +35,12 @@ assert Z_PER_CHARGE == _feo.Z_PER_CHARGE
 OUT = HERE / "CaO-FeO.dat"
 
 # (p, q, a, b): Q term chi_Ca^p chi_Fe^q on (Ca,Fe/O,O), L = a + b T (J/mol). Assessed
-# 2026-11-18 (assessment/assess.py; cost 8.05 over 14 residuals, RMS 1.11 sigma).
-ASSESSED_EXCESS = [(0, 0, -125623.298, 51.7035), (1, 0, -36834.4074, 0.0)]
+# 2026-11-18, refitted 2026-11-26 on the refitted FeO-SiO2 liquid (assessment/assess.py; cost 7.25
+# over 14 residuals, RMS 1.06 sigma; the 2026-11-18 set was -125623.298 + 51.7035 T, -36834.4074).
+# Refitted 2026-11-28 under assessment/RULE.md with Schurmann's liquidus, on the FeO(l) without its
+# below-melting correction (data/slag5/ENDMEMBER_RULE.md): cost 38.91, a T coefficient on [1,0] kept.
+# The 2026-11-26 set was (-125326.3314, 51.7678), -36798.0251.
+ASSESSED_EXCESS = [(0, 0, -88641.9486, 22.7787), (1, 0, 12625.5432, -0.4949)]
 
 
 def assessed_excess(li=(1, 2, 3, 3), terms=None):

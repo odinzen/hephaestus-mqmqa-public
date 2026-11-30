@@ -72,7 +72,11 @@ EX_MGO_SIO2 = _mgo.assessed_excess(li=(2, 3, 4, 4))
 # assessed 2026-10-05 together with the MgO-SiO2 liquid (three-way fit N1, data/mgo-sio2/assessment/
 # joint3.py; FMS cost 150.6; B&S 1935 liquidus 21/19/11 K mean absolute in the olivine/pyroxene/silica
 # fields, 29 of 37 primary; N&M solidus 36 K (ol+px) and 42 K (ol+mw) low)
-TERNARY_EXCESS = (-6604.273460398276, 16774.796051303405, 9064.532993952309)
+# Refitted 2026-11-28 on the FeO(l) without its below-melting correction (data/slag5/ENDMEMBER_RULE.md,
+# stage A; Sol job feomgosio2, assessment/assess.py --fit): cost 231.5 -> 73.3; B&S 1935 liquidus
+# 15/21/25 K mean absolute in the olivine/pyroxene/silica fields, 29 of 37 primary; N&M solidus
+# 12 K (ol+px) and 14 K (ol+mw) mean absolute. The 2026-10-05 set was (-6604.3, 16774.8, 9064.5).
+TERNARY_EXCESS = (-39674.5, 33143.0, 34913.5)
 
 
 def ternary_excess(vals=None):

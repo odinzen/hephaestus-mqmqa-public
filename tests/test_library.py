@@ -118,6 +118,17 @@ def test_hand_staged_stage_range(web):
         build([], [hand("x", stage=7)], web)
 
 
+def test_library_shelf_is_the_registry():
+    """Every database with a load button is on the Library's shelf, as the registry lists it;
+    scripts/sync_databases.py regenerates the shelf, so this fails only when it was not run."""
+    sd = importlib.util.spec_from_file_location("sync_db_t", ROOT / "scripts" / "sync_databases.py")
+    sync_db = importlib.util.module_from_spec(sd)
+    sys.modules["sync_db_t"] = sync_db     # its dataclasses look their module up by name
+    sd.loader.exec_module(sync_db)
+    shelf = sync_db.library_shelf(sync_db.load_registry(ROOT))
+    assert json.loads((ROOT / "web" / "library.json").read_text("utf-8"))["available"] == shelf
+
+
 def test_committed_library_json_follows_the_rules():
     d = json.loads((ROOT / "web" / "library.json").read_text("utf-8"))
     html = (ROOT / "web" / "index.html").read_text("utf-8")

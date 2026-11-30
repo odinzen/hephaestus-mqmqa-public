@@ -5,6 +5,11 @@ Inputs are the human-owned shelf list (scripts/library.toml), the shipped-databa
 
     python -m workbench.engine.triage --json -o triage.json     # in the workspace
     python scripts/build_library.py triage.json                  # here
+    python scripts/build_library.py --shipped-only               # no snapshot at hand
+
+--shipped-only refreshes the list of shipped databases from the registry and keeps the announced
+systems, their stages and the "as of" date of the current library.json, which only a snapshot
+can move.
 
 Stages and counts come from the snapshot; titles, blurbs and shelves come from the shelf list.
 The build refuses, rather than guesses, whenever something could put a private system on a
@@ -149,10 +154,14 @@ def build(triage: list[dict], shelf: dict, index_html: str, web: Path, as_of: st
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("triage", type=Path, help="triage JSON exported from the assessment workspace")
+    ap.add_argument("triage", type=Path, nargs="?", help="triage JSON exported from the assessment workspace")
     ap.add_argument("-o", "--out", type=Path, default=WEB / "library.json")
+    ap.add_argument("--shipped-only", action="store_true",
+                    help="refresh the shipped list only, keeping the announced systems as they are")
     args = ap.parse_args()
-    triage = json.loads(args.triage.read_text("utf-8"))
+    if args.shipped_only == (args.triage is not None):
+        ap.error("give a triage snapshot or --shipped-only, not both")
+    triage = json.loads(args.triage.read_text("utf-8")) if args.triage else None
     shelf = tomllib.loads(SHELF_FILE.read_text("utf-8"))
     if "available" in shelf:
         print("build_library: library.toml must not list [[available]]; shipped databases live in "
@@ -163,7 +172,12 @@ def main() -> int:
     shelf["available"] = [{k: e[k] for k in ("button", "file", "title", "kind", "blurb")}
                           for e in registry if e.get("card")]
     try:
-        data = build(triage, shelf, (WEB / "index.html").read_text("utf-8"), WEB, date.today().isoformat())
+        if triage is None:
+            old = json.loads(args.out.read_text("utf-8"))
+            data = {**old, "available": [asdict(s) for s in shipped(
+                shelf["available"], (WEB / "index.html").read_text("utf-8"), WEB)]}
+        else:
+            data = build(triage, shelf, (WEB / "index.html").read_text("utf-8"), WEB, date.today().isoformat())
     except LibraryError as e:
         print(f"build_library: {e}", file=sys.stderr)
         return 1

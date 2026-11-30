@@ -69,6 +69,76 @@
    "title": "Pb-Sn (classic)",
    "kind": "alloy",
    "blurb": "The Pb-Sn solder system in classic .xtdb form."
+  },
+  {
+   "button": "example-cas",
+   "file": "CaO-Al2O3-SiO2.dat",
+   "title": "CaO-Al2O3-SiO2 slag database",
+   "kind": "slag",
+   "blurb": "Dry CaO-Al2O3-SiO2 melt with its calcium silicates, aluminates and aluminosilicates, the base of blast-furnace and ladle slags."
+  },
+  {
+   "button": "example-feo-al2o3",
+   "file": "FeO-Al2O3.dat",
+   "title": "FeO-Al2O3 slag edge",
+   "kind": "slag",
+   "blurb": "Iron-saturated FeO-Al2O3: oxide liquid, wustite, hercynite spinel, corundum and iron."
+  },
+  {
+   "button": "example-mgo-al2o3",
+   "file": "MgO-Al2O3.dat",
+   "title": "MgO-Al2O3 slag edge",
+   "kind": "slag",
+   "blurb": "MgO-Al2O3: oxide liquid, periclase and spinel solid solutions, corundum."
+  },
+  {
+   "button": "example-cao-feo",
+   "file": "CaO-FeO.dat",
+   "title": "CaO-FeO slag edge",
+   "kind": "slag",
+   "blurb": "Iron-saturated CaO-FeO: oxide liquid, the lime-wustite solid solution and iron."
+  },
+  {
+   "button": "example-fe-o",
+   "file": "Fe-O.dat",
+   "title": "Fe-O with ferric iron",
+   "kind": "slag",
+   "blurb": "Fe-O: wustite, magnetite, hematite, the Fe2+/Fe3+ oxide liquid, iron and oxygen gas."
+  },
+  {
+   "button": "example-cao-mgo",
+   "file": "CaO-MgO.dat",
+   "title": "CaO-MgO slag edge",
+   "kind": "slag",
+   "blurb": "CaO-MgO: oxide liquid and the lime-periclase solid solution with its miscibility gap."
+  },
+  {
+   "button": "example-nacl-kcl",
+   "file": "NaCl-KCl.dat",
+   "title": "NaCl-KCl salt",
+   "kind": "salt",
+   "blurb": "NaCl-KCl: a minimum-type liquidus over the continuous (Na,K)Cl solid solution, with its low-temperature solvus."
+  },
+  {
+   "button": "example-kcl-mgcl2",
+   "file": "KCl-MgCl2.dat",
+   "title": "KCl-MgCl2 salt",
+   "kind": "salt",
+   "blurb": "KCl-MgCl2, the concentrated-solar storage binary, with the KMgCl3 double salt."
+  },
+  {
+   "button": "example-nacl-mgcl2",
+   "file": "NaCl-MgCl2.dat",
+   "title": "NaCl-MgCl2 salt",
+   "kind": "salt",
+   "blurb": "NaCl-MgCl2 molten salt with its solids, a leg of the MgCl2-KCl-NaCl heat-transfer ternary."
+  },
+  {
+   "button": "example-nacl-kcl-mgcl2",
+   "file": "NaCl-KCl-MgCl2.dat",
+   "title": "NaCl-KCl-MgCl2 salt database",
+   "kind": "salt",
+   "blurb": "The MgCl2-KCl-NaCl heat-transfer salt for concentrated solar power and molten-salt reactors, assembled from its three binaries."
   }
  ],
  "systems": [

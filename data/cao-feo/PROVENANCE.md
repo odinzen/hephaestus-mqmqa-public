@@ -49,27 +49,30 @@ compiled diagram with no stated source; it may draw on Allen & Snow and was not 
 
 ## Result
 
-Fitted (14 residuals, cost 8.05, RMS 1.11 sigma), every one recomputed from the written file:
+Fitted (14 residuals, cost 7.25, RMS 1.06 sigma), every one recomputed from the written file. Refitted
+2026-11-26 on the refitted FeO-SiO2 liquid (FeO(l) slope -28.34 to -27.26 J/K after two Bowen & Schairer
+rows were corrected); the 2026-11-18 fit had cost 8.05, RMS 1.11 sigma:
 
 | Target | Model | Measured |
 |---|---|---|
-| a(FeO) liquid at x_FeO 0.881 / 0.787 / 0.710 / 0.645 / 0.555, 1823 K | 0.884 / 0.802 / 0.724 / 0.636 / 0.462 | 0.90 / 0.80 / 0.70 / 0.60 / 0.50 |
-| lime + liquid, 1823 K, liquid x_FeO | 0.516 | 0.549 |
-| lime limit with liquid, 1473 / 1573 / 1673 K | 0.090 / 0.066 / 0.056 | 0.090 / 0.072 / 0.059 |
-| solid gap, 1373 K | 0.141 / 0.681 | 0.118 / 0.674 |
+| a(FeO) liquid at x_FeO 0.881 / 0.787 / 0.710 / 0.645 / 0.555, 1823 K | 0.884 / 0.802 / 0.724 / 0.637 / 0.463 | 0.90 / 0.80 / 0.70 / 0.60 / 0.50 |
+| lime + liquid, 1823 K, liquid x_FeO | 0.517 | 0.549 |
+| lime limit with liquid, 1473 / 1573 / 1673 K | 0.090 / 0.067 / 0.057 | 0.090 / 0.072 / 0.059 |
+| solid gap, 1373 K | 0.139 / 0.681 | 0.118 / 0.674 |
 | a(FeO) calciowustite, x_FeO 0.799, 1373 K | 0.841 | 0.884 |
-| lowest liquid on the join | eutectic lime + calciowustite + liquid, 1388 K, liquid x_FeO 0.526 | liquid present at 1373 K |
+| lowest liquid on the join | eutectic lime + calciowustite + liquid, 1387 K, liquid x_FeO 0.527 | liquid present at 1373 K |
 
 Held out (predicted, never fitted):
 
 | Target | Model | Measured | Error |
 |---|---|---|---|
-| lime + liquid at 1873 K, liquid x_FeO (Gurry & Darken) | 0.510 | 0.472 | +1.9 sigma (0.02) |
-| lime limit at 1363 K (Johnson & Muan) | 0.136 | 0.098 | +2.6 sigma (0.015) |
+| lime + liquid at 1873 K, liquid x_FeO (Gurry & Darken) | 0.512 | 0.472 | +2.0 sigma (0.02) |
+| lime limit at 1363 K (Johnson & Muan) | 0.135 | 0.098 | +2.5 sigma (0.015) |
 | a(FeO) there | 0.793 | 0.79 | +0.1 sigma |
-| a(CaO) there | 0.916 | 0.94 | -1.2 sigma |
+| a(CaO) there | 0.917 | 0.94 | -1.2 sigma |
 
-Blind test, Allen & Snow 1955 (`assessment/blind_test.py`): **the model fails it on the FeO-rich
+Blind test, Allen & Snow 1955 (`assessment/blind_test.py`), scored on the 2026-11-18 parameters and not
+rerun on the 2026-11-26 refit (that paper is now a sealed source, scored only through the collector): **the model fails it on the FeO-rich
 side.** The wustite liquidus of their 12 melts from 4 to 27 wt% CaO is predicted on average
 110 K too high (RMS 120 K, worst +170 K near 24 wt% CaO). Their lowest liquid on the join is a
 calciowustite minimum at 1381 K near x_FeO 0.69, with calciowustite reaching about CaO.2FeO and
@@ -172,3 +175,25 @@ which counted by a different rule; both counts here use the one rule above.)
   slags in MgO crucibles.
 - M. Timucin, PhD thesis, University of Missouri-Rolla (about 1970): the data behind Timucin &
   Morris 1970.
+
+## Refit of 2026-11-28 on the uncorrected FeO(l)
+
+Refitted under assessment/RULE.md with Schürmann and Kraume 1976 (Fig. 2a, 27 liquidus points,
+round-2 fit data) on the FeO(l) whose below-melting correction is now 0 (data/slag5/
+ENDMEMBER_RULE.md). On the old FeO(l) the rule's fit failed (cost 435, Gurry and Darken at
+10 sigma). Now: cost 38.91 with a T coefficient on the liquid [1,0] kept; the calciowustite
+liquidus within about 15 K at every Schürmann point and his lime liquidus at 29 wt% CaO within
+15 K; the lime limit at 1363 K improves from 2.5 to 0.7 sigma. Two results are worse: the most
+CaO-rich Larson and Chipman activity (-4.7 sigma) and the held-out lime liquidus at 1873 K, Gurry
+and Darken, +6.5 sigma (was +2.0), past the rule's 3 sigma. Both are lime-saturated melts with
+21-24% of their iron as Fe3+, which this file does not model; the ferric-iron step is where the
+lime side gets fixed. Shipped on Michael's decision to move the correction (2026-11-28).
+The section "Why the FeO-rich side fails" above describes the file before this refit.
+After the refit the lowest liquid on the join is the eutectic lime + calciowustite + liquid at
+1395 K with the liquid at x_FeO 0.69 (1388 K at 0.53 before). tests/test_cao_feo.py checks the
+refit's bounds: lime + liquid at 1823 K within 3.5 sigma and the held-out 1873 K point within 7,
+both on the FeO-rich side; Larson and Chipman's activities within 3 sigma except the most CaO-rich
+point (5); the solid gap within 2.5; Schürmann's liquidus within 30 K at every point. Michael chose
+this version over the one fitted without Schürmann (2026-11-29), which kept the original targets
+within 2 sigma but left Schürmann's liquidus about 100 K high near 23 wt% CaO and 150 K low on
+the lime side.

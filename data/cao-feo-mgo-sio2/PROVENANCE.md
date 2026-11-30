@@ -16,8 +16,9 @@ Endmembers and excesses are read from the shipped builders (single source of tru
 | FeO-SiO2 | FeO-SiO2 v0.4, four terms plus the FeO(l) interval below 1650 K (data/feo-sio2) |
 | MgO-SiO2 | the three-way fit N1, with the MgO(l) heat-capacity excess and the explicit Mg-Si ordering row (data/mgo-sio2) |
 | FeO-MgO, Fe-Si with Mg, Mg-Si with Fe | data/feo-mgo-sio2 (`TERNARY_EXCESS`) |
-| CaO-MgO 11522.6 J, Ca-Si with Mg 3249.8 J, Mg-Si with Ca -3864.9 J | `build_dat.CMS_TERNARY` |
-| CaO-FeO | **ideal** (no term) |
+| CaO-MgO | the assessed binary on Doman et al. 1963 (data/cao-mgo), since 2026-11-26 |
+| Ca-Si with Mg 3249.8 J, Mg-Si with Ca -3864.9 J | `build_dat.CMS_TERNARY` |
+| CaO-FeO | the assessed binary (data/cao-feo), since 2026-11-26 |
 
 The CaO-MgO-SiO2 terms were fitted on 2026-10-05 together with the MgO-SiO2 liquid and the
 FeO-MgO-SiO2 terms (`data/mgo-sio2/assessment/joint3.py`), against 40 liquidus points of Bowen
@@ -26,6 +27,16 @@ silica 17 K mean absolute miss; diopside liquidus 1665 K at Bowen's forsterite-p
 against 1664 K measured (`assessment/assess.py` reports the face). Pure diopside melts
 congruently at 1673 K in the combined file (liquid against the clinopyroxene endmember; measured
 1664-1670 K), inside the window `tests/test_cao_feo_mgo_sio2_combined.py` checks.
+
+**2026-11-26: two edges now come from their own assessments.** Until then the CaO-MgO edge was a
+single 11522.6 J term fitted with the CaO-MgO-SiO2 terms to Bowen's liquidus, and CaO-FeO was
+ideal. Both binaries are now assessed on their own data (data/cao-mgo, data/cao-feo), so the
+five-oxide file and this one share one set of oxide pairs (Michael: "Yes, one set"). The 11522.6 J
+term put the CaO-MgO eutectic 53 K below Doman's. On the new CaO-MgO edge the two shipped
+CaO-MgO-SiO2 terms score cost 22.07 against Bowen (1914), 36 of 40 primary phases as measured,
+forsterite field 8 K, pyroxene 16 K, silica 17 K mean absolute miss. A refit gave 3396.6 and
+-4309.5 J at cost 22.00, a change inside the solver noise (the same point scores 22.01-22.06), so
+the shipped terms were kept.
 
 **Chemical groups: Ca, Fe and Mg in group 1, Si in group 2**, the layout of the FeO-MgO-SiO2
 liquid, so its Ca-free face is that shipped liquid exactly. There is no CaO(l) correction since
@@ -44,12 +55,13 @@ carry that interaction instead.
 
 ## Known limits
 
-- **CaO-FeO is ideal**, and the CaO-FeO-SiO2 face has no ternary term. With Si in its own
-  group that face carries a two-liquid region between an FeO-rich basic liquid and a lime
-  silicate liquid (about 100 nodes on a 1/40 grid at 1700 K, liquid only) that no measurement
-  supports. With all four cations in group 1 that face is clean, but the FeO-MgO-SiO2 and
-  CaO-MgO-SiO2 faces grow spurious gaps instead. The engine takes no per-ternary group
-  overrides, so a CaO-FeO-SiO2 term is the fix.
+- **The CaO-FeO-SiO2 face has no ternary term**, and with Si in its own group it carries a
+  two-liquid region in the basic, lime- and iron oxide-rich part that no measurement supports
+  (liquid alone at 1700 K). Counted on a 1/20 grid of cation fractions (231 points), outside the
+  silica-rich corner where the FeO-SiO2 liquid itself splits: 22 points split with the
+  ideal CaO-FeO edge used until 2026-11-26, 5 with the assessed edge. Putting all four cations in
+  one group cleans this face but opens spurious gaps on the FeO-MgO-SiO2 and CaO-MgO-SiO2 faces,
+  and the engine takes no per-ternary group overrides, so a CaO-FeO-SiO2 term is the fix.
 - **The interior is a prediction.** No quaternary term; the ternary terms come from the
   CaO-MgO-SiO2 and FeO-MgO-SiO2 faces only.
 - **Inherited from the binaries:** forsterite melts 83 K low and the MgO-SiO2 dome sits high

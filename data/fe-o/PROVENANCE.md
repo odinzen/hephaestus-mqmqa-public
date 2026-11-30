@@ -147,6 +147,12 @@ correction a + bT on that endmember, in this file only, brought it to 1.5: +9463
 that is -0.7 kJ at 1650 K, -1.6 kJ at 1800 K, -2.3 kJ at 1900 K (FeO liquid more stable). It is
 a finding for `data/feo-sio2`, not carried there; see the design note.
 
+**Refit 2026-11-26.** `data/feo-sio2` was refitted after two Bowen & Schairer rows were corrected,
+and its FeO liquid's slope below 1650 K (`FEO_LIQ_BETA`) went from -28.34 to -27.26 J/K. The
+liquid stage was rerun on it (`assess.py liquid --write`): cost 124.91, unchanged, and the held-out
+results below are identical. The parameters moved by under 15 J (correction now +9468 - 6.17 T J),
+because nearly all the liquid data lie above 1650 K, where that slope does not act.
+
 ## Held out (never fitted)
 
 | Held-out data | Where | n | Model minus measured |
@@ -313,3 +319,11 @@ Juno's own `mine_janaf2.py` to look at them; nothing from them is used.
   the metal side is not modelled in v0.1 (liquid Fe carries no oxygen).
 - A direct calorimetric heat of fusion of magnetite (D&G's 33 +- 2 kcal is from their equilibria).
 - Dieckmann's measured points (Figs. 2a-f) digitized; v0.1 uses his fitted K_V, K_I.
+
+## Refit of 2026-11-28 on the uncorrected FeO(l)
+
+The FeO(l) this file imports from data/feo-sio2 lost its below-melting correction
+(data/slag5/ENDMEMBER_RULE.md). The liquid stage was refitted (`assessment/assess.py liquid
+--write`, on Sol and again here with the same result): cost 126.5 on the new FeO(l) with the old
+parameters, 125.6 after. The wustite and magnetite liquidus of Darken and Gurry 1946 stay within
+1-10 K and the oxygen pressures inside their stated error.

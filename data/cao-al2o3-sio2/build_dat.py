@@ -1,8 +1,8 @@
-"""CaO-Al2O3-SiO2 v0.3: the ternary on the three shipped binaries plus three ternary terms.
+"""CaO-Al2O3-SiO2 v0.4: the ternary on the three shipped binaries plus three ternary terms.
 
 Liquid: SUBQ (Ca, Al, Si / O) carrying the shipped binary excesses verbatim (CaO-SiO2 v0.4,
-CaO-Al2O3 v0.2 dry, Al2O3-SiO2 v0.2), all three cations in one chemical group (a symmetric
-interpolation), plus the three ternary-level terms in TERNARY, fitted (assessment/assess.py) to
+CaO-Al2O3 v0.2 dry, Al2O3-SiO2 v0.2), SiO2 in its own chemical group as in the four- and
+five-oxide files (CaO and AlO1.5 together), plus the three ternary-level terms in TERNARY, fitted (assessment/assess.py) to
 the Rankin & Wright 1915 liquidus and the 45 measured silica activities in measured_asio2.csv
 (24 by gas-slag equilibrium, Kay & Taylor 1960; 21 by KEMS, Zaitsev 1997).
 
@@ -42,11 +42,13 @@ _alsi = _load("al2o3_sio2_build", HERE.parent / "al2o3-sio2" / "build_dat.py")
 
 # Ternary-level terms (Poschmann Eq. 25-26, r = 1), J: the Ca-Si interaction with Al as the
 # additional cation, the Al-Si interaction with Ca, the Ca-Al interaction with Si. Fitted together
-# (assessment/assess.py, 2026-10-08) to the Rankin & Wright 1915 liquidus and the 45 measured silica
-# activities, on the dry CaO-Al2O3 and Al2O3-SiO2 v0.2 binaries. The last two sit 2.1 and 3.6 times
-# their 50 kJ priors; see PROVENANCE.md. Zero terms are not written.
-TERNARY = {"casi_al": 43823.4, "alsi_ca": -107456.5, "caal_si": -178314.5}
-SI_GROUP = 1          # chemical group of SiO2; CaO and AlO1.5 are group 1
+# (assessment/assess.py) to the Rankin & Wright 1915 liquidus and the 45 measured silica activities.
+# Refitted 2026-11-26 on the v0.2 CaO-Al2O3 liquid with SiO2 in its own group (Michael: "Yes do it
+# consistently"), cost 458.9; v0.3 had 43823.4, -107456.5, -178314.5 on the v0.1 liquid with one
+# group. The last two sit 2.6 and 3.1 times their 50 kJ priors; see PROVENANCE.md. Zero terms are
+# not written.
+TERNARY = {"casi_al": 42980.59, "alsi_ca": -129877.25, "caal_si": -155268.01}
+SI_GROUP = 2          # chemical group of SiO2; CaO and AlO1.5 are group 1
 
 
 def _t(a, cat):
@@ -62,10 +64,10 @@ def binaries(t=None):
                      [ExcessTerm(a=a, b=b, p=0, q=q) for q, a, b in _cas_bin.ASSESSED_EXCESS]
                      + _t(t["casi_al"], "AlO1.5"),
                      source="CaO-SiO2 v0.4 (data/cao-sio2 build_dat) + CAS ternary term"),
-        BinaryExcess("CaO", "AlO1.5",
-                     [ExcessTerm(a=-156581.1, b=2.159, p=0, q=0),
-                      ExcessTerm(a=133468.2, b=0.0, p=1, q=0)] + _t(t["caal_si"], "SiO2"),
-                     source="CaO-Al2O3 v0.1"),
+        # the shipped dry v0.2 CaO-Al2O3 liquid; until 2026-11-26 this line carried the v0.1 terms
+        # (-156581.1 + 2.159 T, +133468.2 chi_Ca) although the solids were v0.2 (PROVENANCE.md)
+        BinaryExcess("CaO", "AlO1.5", _caal.assessed_terms() + _t(t["caal_si"], "SiO2"),
+                     source="CaO-Al2O3 v0.2 (data/cao-al2o3 build_dat)"),
         BinaryExcess("SiO2", "AlO1.5",
                      _alsi.assessed_terms() + _t(t["alsi_ca"], "CaO"),
                      source="Al2O3-SiO2 v0.2 (data/al2o3-sio2 build_dat, Bowen & Greig 1924)"),
@@ -142,7 +144,7 @@ def build(out=None, ternary=None, si_group=None):
     si = dataclasses.replace(SIO2, group=SI_GROUP if si_group is None else si_group)
     spec = SystemSpec(
         "CaO-AlO1.5-SiO2", [CAO, ALO15, si], binaries(ternary),
-        version="v0.3",
+        version="v0.4",
         provenance="three shipped binaries + three ternary terms fitted to the Rankin & "
                    "Wright 1915 liquidus and 45 silica activities; see PROVENANCE.md")
     lines = dbbuild.write_dat(spec).splitlines()

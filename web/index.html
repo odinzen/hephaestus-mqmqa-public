@@ -429,10 +429,16 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
       <button class="filebtn ghost" id="example-unified" type="button" data-shipped="AlZn-NaClKClMgCl2.utdb">Al recycling demo (alloy + salt flux, .utdb)</button>
       <button class="filebtn ghost" id="example-alzn-licl" type="button" data-shipped="AlZn-LiClKCl.utdb">Al-Zn + LiCl-KCl demo (alloy + salt, .utdb)</button>
       <button class="filebtn ghost" id="example-steel" type="button" data-shipped="FeC-FeOMgOSiO2.utdb">Steelmaking demo (steel + slag, .utdb)</button>
-      <button class="filebtn ghost" id="example-feo-al2o3" type="button" data-shipped="FeO-Al2O3.dat">FeO-Al2O3, iron-saturated (preview)</button>
-      <button class="filebtn ghost" id="example-mgo-al2o3" type="button" data-shipped="MgO-Al2O3.dat">MgO-Al2O3 (preview)</button>
-      <button class="filebtn ghost" id="example-cao-feo" type="button" data-shipped="CaO-FeO.dat">CaO-FeO, iron-saturated (preview)</button>
-      <button class="filebtn ghost" id="example-fe-o" type="button" data-shipped="Fe-O.dat">Fe-O with ferric iron (preview)</button>
+      <button class="filebtn ghost" id="example-cas" type="button" data-shipped="CaO-Al2O3-SiO2.dat">Load CaO-Al2O3-SiO2</button>
+      <button class="filebtn ghost" id="example-feo-al2o3" type="button" data-shipped="FeO-Al2O3.dat">Load FeO-Al2O3 (iron saturated)</button>
+      <button class="filebtn ghost" id="example-mgo-al2o3" type="button" data-shipped="MgO-Al2O3.dat">Load MgO-Al2O3</button>
+      <button class="filebtn ghost" id="example-cao-feo" type="button" data-shipped="CaO-FeO.dat">Load CaO-FeO (iron saturated)</button>
+      <button class="filebtn ghost" id="example-fe-o" type="button" data-shipped="Fe-O.dat">Load Fe-O (with ferric iron)</button>
+      <button class="filebtn ghost" id="example-cao-mgo" type="button" data-shipped="CaO-MgO.dat">Load CaO-MgO</button>
+      <button class="filebtn ghost" id="example-nacl-kcl" type="button" data-shipped="NaCl-KCl.dat">Load NaCl-KCl</button>
+      <button class="filebtn ghost" id="example-kcl-mgcl2" type="button" data-shipped="KCl-MgCl2.dat">Load KCl-MgCl2</button>
+      <button class="filebtn ghost" id="example-nacl-mgcl2" type="button" data-shipped="NaCl-MgCl2.dat">Load NaCl-MgCl2</button>
+      <button class="filebtn ghost" id="example-nacl-kcl-mgcl2" type="button" data-shipped="NaCl-KCl-MgCl2.dat">Load NaCl-KCl-MgCl2</button>
       <!-- /shipped-databases:load -->
       <button class="filebtn ghost more" id="more-dbs" type="button"
               title="Open the database library: what ships, what is being assessed, and what is on the list">More&hellip;</button>
@@ -959,7 +965,7 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
 <script src="./tips.js"></script>
 <script src="./references.js"></script>
 <script src="./refs.js"></script>
-<script src="./hephaestus.js?v=5c2d2211bef8"></script>
+<script src="./hephaestus.js?v=6e55ea0d60bd"></script>
 <script src="./calc_core.js"></script>
 <script src="./calc_pool.js"></script>
 <script src="./svg_export.js"></script>

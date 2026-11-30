@@ -12,6 +12,7 @@ Endmembers/structure only; v0.1 mixing is ideal (no excess). The FeO-SiO2 excess
 separate increment (needs open melt activities or an MLIP anchor - see PROVENANCE.md).
 """
 import math
+import tempfile
 import sys
 from pathlib import Path
 
@@ -25,7 +26,9 @@ import mqmqa
 from mqmqa import equilibrium as eq
 import build_dat as bd
 
-DAT = HERE / "FeO-SiO2-liquid.dat"
+# the ideal v0.1 build, written to a scratch file: the shipped FeO-SiO2-liquid.dat is the assessed
+# v0.4 liquid (assessment/assess.py --write), and this check must never overwrite it
+DAT = Path(tempfile.gettempdir()) / "_feo-sio2_validate_v01.dat"
 T0 = 298.15
 
 

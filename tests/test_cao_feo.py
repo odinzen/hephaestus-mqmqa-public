@@ -1,9 +1,14 @@
 """CaO-FeO under iron saturation (data/cao-feo).
 
 The shipped file is what the builder writes; its liquid and solid end members are the shipped
-binaries' (CaO from data/cao-sio2, FeO with its below-melting correction from data/feo-sio2); its
-iron is the SGTE unary; and the assessed diagram and activities come back from the written file
-with all its phases (gem), within the errors PROVENANCE.md states.
+binaries' (CaO from data/cao-sio2, FeO from data/feo-sio2, whose below-melting correction is 0 since
+2026-11-28); its iron is the SGTE unary; and the assessed diagram and activities come back from the
+written file with all its phases (gem), within the errors PROVENANCE.md states.
+
+Since the 2026-11-28 refit (assessment/RULE.md, data/slag5/ENDMEMBER_RULE.md) the file fits
+Schurmann's liquidus and trades the lime-saturated melts at 1823-1873 K, which carry 21-24% of their
+iron as Fe3+ that the file does not model: those checks carry the wider bounds PROVENANCE.md
+states, and the side the model misses on, until ferric iron is modelled.
 """
 import importlib.util
 import math
@@ -50,7 +55,8 @@ def pdg():
 
 
 def _sets(db, T, x):
-    r = gem.equilibrium(db, T, {"CA": 1.0 - x, "FE": x, "O": 1.0})
+    # lime and calciowustite are two composition sets of one phase; a fine start grid finds both
+    r = gem.equilibrium(db, T, {"CA": 1.0 - x, "FE": x, "O": 1.0}, grid=50)
     return sorted((s.phase, 2.0 * s.x.get("FE", 0.0)) for s in r.sets)
 
 
@@ -108,13 +114,17 @@ def test_iron_only_spectates(db):
 def test_lime_saturation_from_the_written_file(db):
     """Lime + liquid at 1823 K and the lime limit with liquid at 1473-1673 K (fitted), and the
     held-out 1873 K lime liquidus, all from the full equilibrium of the file."""
-    for d, k, n_sig in ([(d, 1, 2.0) for d in ds.LIME_LIQUIDUS_FIT]
-                        + [(d, 0, 2.0) for d in ds.LIME_SOLIDUS_FIT]
-                        + [(d, 1, 2.5) for d in ds.LIME_LIQUIDUS_HELD]):
+    # lime + liquid at 1823 K is 3.2 sigma and the held-out 1873 K point 6.5 sigma off, both
+    # with too much FeO in the liquid (the Fe3+-rich melts); the lime limits stay within 2.5
+    for d, k, n_sig in ([(d, 1, 3.5) for d in ds.LIME_LIQUIDUS_FIT]
+                        + [(d, 0, 2.5) for d in ds.LIME_SOLIDUS_FIT]
+                        + [(d, 1, 7.0) for d in ds.LIME_LIQUIDUS_HELD]):
         s = dict((p, x) for p, x in _sets(db, d["T"], 0.3))
         assert set(s) == {LIQ, SS}, d
         got = s[LIQ] if k == 1 else s[SS]
         assert abs(got - d["x"]) <= n_sig * d["sig"], (d["src"], d["T"], got, d["x"])
+        if k == 1:
+            assert got > d["x"], (d["src"], "the known miss is on the FeO-rich side")
 
 
 def test_solid_gap_and_eutectic_from_the_written_file(db):
@@ -122,21 +132,42 @@ def test_solid_gap_and_eutectic_from_the_written_file(db):
     s = _sets(db, g["T"], 0.4)
     assert [p for p, _ in s] == [SS, SS]
     lo, hi = sorted(x for _, x in s)
-    assert abs(lo - g["x_lo"]) <= 2 * g["sig"] and abs(hi - g["x_hi"]) <= 2 * g["sig"]
-    # the eutectic lime + calciowustite + liquid: 1388 K in the file (PROVENANCE), Tiberg & Muan
-    # see a little liquid near the join at 1373 K
-    assert all(p == SS for x in (0.45, 0.53, 0.6) for p, _ in _sets(db, 1380.0, x))
-    assert any(p == LIQ for p, _ in _sets(db, 1395.0, 0.53))
+    # 1.8 and 2.3 sigma since the 2026-11-28 refit
+    assert abs(lo - g["x_lo"]) <= 2.5 * g["sig"] and abs(hi - g["x_hi"]) <= 2.5 * g["sig"]
+    # the eutectic lime + calciowustite + liquid: 1395 K with the liquid at x_FeO 0.69 since the
+    # 2026-11-28 refit (1388 K at 0.53 before; PROVENANCE), Tiberg & Muan see a little liquid
+    # near the join at 1373 K
+    assert all(p == SS for x in (0.45, 0.53, 0.6, 0.69) for p, _ in _sets(db, 1380.0, x))
+    assert any(p == LIQ for p, _ in _sets(db, 1400.0, 0.69))
 
 
 def test_activities(db, pdg):
     liq = pdg.Liquid(db, ds.T_LC)
     for a, x in ds.LC_AFEO:
         r = (liq.ln_a(x)[1] + ds.DLNA_LC - math.log(a)) / ds.SIG_LN_A
-        assert abs(r) < 2.5, (x, r)
+        # within 3 sigma except the most CaO-rich, Fe3+-richest point at -4.7 (2026-11-28)
+        assert abs(r) < (5.0 if x < 0.6 else 3.0), (x, r)
     for d in ds.SOLID_AFEO_FIT:
         r = (pdg.ln_a_feo_solid(d["x"], d["T"]) - math.log(d["a"])) / d["sig"]
-        assert abs(r) < 2.0, (d, r)
+        assert abs(r) < 2.5, (d, r)
+
+
+def _liquidus(db, x):
+    """Highest T at which the rock salt is present in liquid x_FeO with iron, to 0.5 K."""
+    present = lambda T: any(s.phase == SS and s.amount > 1e-7 for s in gem.equilibrium(
+        db, T, {"CA": 1.0 - x, "FE": x + 0.02, "O": 1.0}, grid=50).sets)
+    lo, hi = 1300.0, 1800.0
+    while hi - lo > 0.5:
+        m = 0.5 * (lo + hi)
+        lo, hi = (m, hi) if present(m) else (lo, m)
+    return lo
+
+
+def test_schurmann_liquidus_from_the_written_file(db):
+    """Schurmann and Kraume 1976, fitted since 2026-11-28: every point within 2 sigma (30 K)."""
+    for w, T, prim in ds.SCHURMANN_LIQUIDUS:
+        Tm = _liquidus(db, ds.x_feo_wt(w, 1.0 - w))
+        assert abs(Tm - T) <= 2.0 * ds.SIG_LIQUIDUS_K, (w, prim, Tm, T)
 
 
 def test_pycalphad_reads_the_same_energies(db):

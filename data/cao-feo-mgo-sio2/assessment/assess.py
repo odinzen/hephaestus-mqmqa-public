@@ -1,7 +1,7 @@
-"""Assess the CaO-MgO-SiO2 ternary-level terms of the quaternary liquid with every solid and
-the three silicate binaries fixed: the Ca-Si interaction with Mg as the additional cation, the
-Mg-Si interaction with Ca (Poschmann Eq. 25-26, r = 1), and the CaO-MgO interaction. CaO-MgO
-melts are close to ideal, so that one carries a prior of 0 +- 15 kJ.
+"""Assess the CaO-MgO-SiO2 ternary-level terms of the quaternary liquid with every solid, the three
+silicate binaries and the CaO-MgO edge (data/cao-mgo) fixed: the Ca-Si interaction with Mg as the
+additional cation and the Mg-Si interaction with Ca (Poschmann Eq. 25-26, r = 1). Until
+2026-11-26 a CaO-MgO interaction was fitted here too, under a 0 +- 15 kJ prior.
 
 Data: the Bowen (1914) liquidus of the diopside-forsterite-silica plane (bowen1914_liquidus.csv,
 bracket midpoints), on the face file of cms.py.
@@ -29,7 +29,7 @@ PRIOR = 15000.0
 # so each carries a prior of 0 +- 30 kJ
 TERN_PRIOR = 30000.0
 T_LO, T_HI = 1300.0, 2300.0
-NAMES = ["casi_mg", "mgsi_ca", "cao_mgo"]
+NAMES = ["casi_mg", "mgsi_ca"]
 WORKERS = int(os.environ.get("CMS_WORKERS", "8"))
 
 ROWS = cms.rows()
@@ -41,7 +41,7 @@ _bq = cms._load("cms_assess_bq", HERE.parent / "build_dat.py")
 
 def excess(pp):
     base = [t for t in _bq.EXCESS if t not in _bq.cms_excess()]
-    return base + _bq.cms_excess([(pp[0], 0.0), (pp[1], 0.0), (pp[2], 0.0)])
+    return base + _bq.cms_excess([(pp[0], 0.0), (pp[1], 0.0)])
 
 
 def write_face(pp):
@@ -72,8 +72,7 @@ def liquidus(pp):
 def residuals(pp, detail=False):
     model = liquidus(pp)
     T = np.array([t for t, _ in model])
-    res = np.concatenate([(T - T_MEAS) / SIG_T, [pp[0] / TERN_PRIOR, pp[1] / TERN_PRIOR,
-                                                  pp[2] / PRIOR]])
+    res = np.concatenate([(T - T_MEAS) / SIG_T, [pp[0] / TERN_PRIOR, pp[1] / TERN_PRIOR]])
     return (res, model) if detail else res
 
 
@@ -102,7 +101,7 @@ if __name__ == "__main__":
         if arg.startswith("--p0="):
             p0 = [float(v) for v in arg[5:].split(",")]
     if "--fit" in sys.argv:
-        scale = np.array([2e4, 2e4, 1e4])
+        scale = np.array([2e4, 2e4])
         n = [0]
 
         # solve in u = 1 + p/scale: a relative diff_step taken at u = 0 would collapse to a

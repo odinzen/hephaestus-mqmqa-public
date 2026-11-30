@@ -37,7 +37,7 @@ T_LO, T_HI = 1300.0, 2700.0
 NAMES = ["casi_al", "alsi_ca", "caal_si"]
 WORKERS = int(os.environ.get("CAS_WORKERS", "8"))
 SI_GROUP = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--si-group=")),
-                bd.SI_GROUP)
+                int(os.environ.get("CAS_SI_GROUP", bd.SI_GROUP)))
 
 # Rankin & Wright's alumina field may hold hibonite, unknown in 1915 (their supposed new
 # compound there "proved to be alumina")

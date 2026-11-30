@@ -43,7 +43,10 @@ SIG_LN_A = 0.05          # read noise of the digitized activities, ln units
 # [0,0] minus [1,0] exactly. The silica-side [0,5] is what lets the two-liquid field sit
 # near its measured temperature; a [0,7] on top bought little and took alternating
 # coefficients of up to 178 kJ.
-NAMES = ["a00", "b00", "a10", "a03", "a05", "beta", "dlna_low"]
+NAMES = ["a00", "b00", "a10", "a03", "a05", "beta", "dlna_low", "b10", "b03", "b05"]
+# data/slag5/ENDMEMBER_RULE.md, stage A: beta held at 0 and T coefficients on [1,0], [0,3], [0,5]
+# offered one at a time. --free=names picks what moves; the rest stay at p0.
+FREE = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--free=")), NAMES[:7])
 T_FEO_MELT = 1644.0      # below it the activity reference is a supercooled melt
 X_SOLID = {"wustite": 0.0, "fayalite": 1.0 / 3.0, "silica": 1.0}
 
@@ -60,9 +63,10 @@ def activity_data():
 
 def excess_of(pp):
     a00, b00, a10, a03, a05 = pp[:5]
+    b10, b03, b05 = (list(pp[7:10]) + [0.0, 0.0, 0.0])[:3]
     q = lambda p, q_, c: dict(code="Q", li=[1, 2, 3, 3], exp=[p, q_, 0, 0], coeffs=c)
-    return [q(0, 0, [a00, b00, 0, 0, 0, 0]), q(1, 0, [a10, 0, 0, 0, 0, 0]),
-            q(0, 3, [a03, 0, 0, 0, 0, 0]), q(0, 5, [a05, 0, 0, 0, 0, 0])]
+    return [q(0, 0, [a00, b00, 0, 0, 0, 0]), q(1, 0, [a10, b10, 0, 0, 0, 0]),
+            q(0, 3, [a03, b03, 0, 0, 0, 0]), q(0, 5, [a05, b05, 0, 0, 0, 0])]
 
 
 def build_db(pp):
@@ -239,10 +243,17 @@ def fit(p0):
         return r
     # solve in units of each parameter's scale: scipy's finite-difference step is relative
     # to |x| (floored at 1), so a term starting at zero would otherwise get a 0.02 J step
-    scale = np.array([2e4, 10.0, 2e4, 2e4, 2e4, 20.0, 0.1])
-    sol = least_squares(lambda u: fun(u * scale), np.asarray(p0) / scale,
+    scale = np.array([2e4, 10.0, 2e4, 2e4, 2e4, 20.0, 0.1, 10.0, 10.0, 10.0])
+    p0 = np.asarray(list(p0) + [0.0] * (len(NAMES) - len(p0)), float)
+    idx = [i for i, nm in enumerate(NAMES) if nm in FREE]
+
+    def full(u):
+        pp = p0.copy()
+        pp[idx] = u * scale[idx]
+        return pp
+    sol = least_squares(lambda u: fun(full(u)), p0[idx] / scale[idx],
                         diff_step=0.02, ftol=1e-5, xtol=1e-6, max_nfev=150)
-    return sol.x * scale
+    return full(sol.x)
 
 
 def report(pp, write=False):
@@ -258,11 +269,11 @@ def report(pp, write=False):
 
 
 if __name__ == "__main__":
-    # The assessed liquid is build_dat.ASSESSED_EXCESS and FEO_LIQ_BETA (2026-09-29): total
-    # cost 32.58, RMS 1.14. The sub-1644 K activity offset is a property of the data's
+    # The assessed liquid is build_dat.ASSESSED_EXCESS with FEO_LIQ_BETA 0 (refitted 2026-11-28,
+    # data/slag5/ENDMEMBER_RULE.md): total cost 23.74, RMS 0.97. The sub-1644 K activity offset is a property of the data's
     # reference state, not of the database, so it lives in dataset.py. --fit re-runs from here.
-    (_, _, a00, b00), (_, _, a10, _), (_, _, a03, _), (_, _, a05, _) = bd.ASSESSED_EXCESS
-    p0 = [a00, b00, a10, a03, a05, bd.FEO_LIQ_BETA, ds.DLNA_LOW]
+    (_, _, a00, b00), (_, _, a10, b10), (_, _, a03, b03), (_, _, a05, b05) = bd.ASSESSED_EXCESS
+    p0 = [a00, b00, a10, a03, a05, bd.FEO_LIQ_BETA, ds.DLNA_LOW, b10, b03, b05]
     for arg in sys.argv:
         if arg.startswith("--p0="):
             p0 = [float(v) for v in arg[5:].split(",")]

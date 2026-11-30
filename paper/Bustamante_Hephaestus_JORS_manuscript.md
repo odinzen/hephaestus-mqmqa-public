@@ -1,12 +1,14 @@
 # Hephaestus: an open-source Gibbs energy minimizer with MQMQA, in the browser, with open databases for slags, molten salts, and alloys
 
-Michael E. Bustamante, Gabriel Bustamante
+Michael E. Bustamante^1^, Gabriel Bustamante^1^, Kristina Lilova^2^
 
-Odinzen LLC, Houston, TX, United States
+^1^ Odinzen LLC, Houston, TX, United States
+
+^2^ School of Molecular Sciences, Arizona State University, Tempe, AZ, USA
 
 Corresponding author: Michael E. Bustamante (michaelbusta\@odinzen.io)
 
-ORCID: Michael E. Bustamante, 0009-0009-9001-8151; Gabriel Bustamante, 0009-0005-3269-024X
+ORCID: Michael E. Bustamante, 0009-0009-9001-8151; Gabriel Bustamante, 0009-0005-3269-024X; Kristina Lilova, 0000-0002-9433-3310
 
 **Abstract**
 
@@ -310,13 +312,15 @@ The engine, the database, the browser application, and the validation suite are 
 
 During the development of this software the authors used Claude Code (Anthropic) to assist with implementation, validation scripting, and manuscript preparation. This assistance was agentic, not autonomous: it operated under author direction and supervision at every step and was never a closed loop that produced or accepted results without review. Every parameter was traced by the authors to its primary source before entering the database, and every reference was verified against its registry record. The authors reviewed and approved all output and take full responsibility for this article.
 
+The CaO-MgO-Al~2~O~3~ assessment fits were run on the Sol supercomputer at Arizona State University [82].
+
 ## Funding statement
 
 The development of this software received no external funding.
 
 ## Competing interests
 
-Both authors are affiliated with Odinzen LLC, which provides commercial thermodynamic modeling services, and declare this as a competing interest; Michael E. Bustamante founded the company. The software and database published here are released in full under open licenses, and no proprietary Odinzen assets are included.
+Michael E. Bustamante and Gabriel Bustamante are affiliated with Odinzen LLC, which provides commercial thermodynamic modeling services, and declare this as a competing interest; Michael E. Bustamante founded the company. The software and database published here are released in full under open licenses, and no proprietary Odinzen assets are included.
 
 ## References
 

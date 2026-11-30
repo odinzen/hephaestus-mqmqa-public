@@ -48,11 +48,11 @@ PARAMS = {
     "mt_int": (73991.48522324987, -38.3600235630428),
     # liquid: the data/feo-sio2 FeO liquid + a + b T, a correction found here and NOT carried
     # into data/feo-sio2 (PROVENANCE.md, design note: Michael decides)
-    "liq_feo_shift": (9462.772828292223, -6.17187400267588),
+    "liq_feo_shift": (10037.660071171837, -6.495548885439943),
     # liquid: G(FeO1.5) = G(hematite)/2 + a + b T
-    "liq_feo15": (71900.46972078145, -37.35665961859689),
+    "liq_feo15": (72579.52398363249, -37.71793006222754),
     # Q terms on (Fe+2, Fe+3 / O, O): (p, q, a, b)
-    "liq_Q": [(0, 0, -69289.9042849331, 24.65267159183461), (1, 0, 21321.640645852644, 0.0)],
+    "liq_Q": [(0, 0, -70830.15890251349, 25.449032039029305), (1, 0, 21439.81310372471, 0.0)],
 }
 
 

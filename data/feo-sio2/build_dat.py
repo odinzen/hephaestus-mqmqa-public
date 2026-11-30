@@ -78,12 +78,19 @@ def _mqmx_block(excess):
 
 FEO_TM = 1650.0  # FeO melting point (K); the liquid correction applies only below it
 
-# The assessed v0.4 liquid (assessment/assess.py, 2026-09-29): (p, q, a, b) for the Q term
+# The assessed v0.4 liquid (assessment/assess.py): (p, q, a, b) for the Q term
 # chi_Fe^p chi_Si^q with L = a + b*T, and the FeO(l) below-melting slope. The assessment
 # writes FeO-SiO2-liquid.dat from these and the ternary builders read them from here.
-ASSESSED_EXCESS = [(0, 0, -58713.8001, 40.2683), (1, 0, -28132.8735, 0.0),
-                   (0, 3, -24367.8708, 0.0), (0, 5, 102532.9712, 0.0)]
-FEO_LIQ_BETA = -28.3391
+# 2026-11-28 (data/slag5/ENDMEMBER_RULE.md, stage A): the FeO(l) below-melting slope moved out of
+# the shared FeO liquid, which every FeO-bearing file reads, into this excess as T coefficients on
+# [1,0] and [0,5], chosen one at a time where they paid (cost 48.9 with none, 38.9 with [0,5],
+# 23.7 with [1,0] too; a third on [0,3] bought nothing). Total cost 23.74 against 27.44 before.
+# The 2026-11-26 set was (-57104.982, 39.9646), -28367.3377, -32629.7125, 115777.5055,
+# beta -27.2646; the 2026-09-29 set (-58713.8001, 40.2683), -28132.8735, -24367.8708,
+# 102532.9712, beta -28.3391.
+ASSESSED_EXCESS = [(0, 0, -102309.513, 58.0584), (1, 0, 136367.0636, -74.6723),
+                   (0, 3, -16844.0377, 0.0), (0, 5, 360193.4804, -129.8916)]
+FEO_LIQ_BETA = 0.0
 
 
 def assessed_excess(li=(1, 2, 3, 3)):

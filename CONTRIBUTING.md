@@ -52,6 +52,9 @@ the engine should keep those comparisons passing at their existing tolerances. S
 - Tests: `pytest` from the repo root, in an environment with pycalphad, Cantera, and scipy.
 - Browser engine: `bash scripts/build_wasm.sh` builds `web/hephaestus.js` (emscripten). Rebuild
   and re-commit it whenever `src/` changes, or the browser app diverges from the library.
+- Databases: register a shipped database in `data/databases.toml`, then run
+  `python scripts/sync_databases.py`. It copies the file into `web/`, writes its load button and
+  puts it on the Library page's shelf; the tests fail until it has been run.
 - Serve the app locally: `python -m http.server -d web`, then open `index.html`.
 
 ## Provenance and licensing boundary

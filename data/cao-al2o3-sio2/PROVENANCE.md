@@ -1,4 +1,4 @@
-# CaO-Al2O3-SiO2 v0.3 - provenance and limits
+# CaO-Al2O3-SiO2 v0.4 - provenance and limits
 
 ## Scope: dry slags only (2026-10-01)
 
@@ -10,6 +10,53 @@ Ceram. Int. 27, 25-28, doi:10.1016/S0272-8842(00)00037-7). In the dry system eve
 aluminate melts peritectically. Water is unlikely in a molten slag, so the dry diagram is the one
 that applies to slag practice; the older air measurements (Shepherd, Rankin & Wright 1909; Rankin &
 Wright 1915) are used only where they do not involve Ca12Al14O33.
+
+## v0.4 (2026-11-26): the v0.2 lime-alumina liquid, silica in its own group, terms refitted
+
+Two things under the ternary terms changed.
+
+- **The CaO-AlO1.5 liquid.** v0.3 was described above as built on the dry v0.2 CaO-Al2O3
+  assessment, and its solids were, but `build_dat.py` still wrote the v0.1 liquid terms
+  (-156581.1 + 2.159 T, +133468.2 chi_Ca) on that pair. The file now takes the v0.2 terms from
+  `data/cao-al2o3/build_dat.py` (`assessed_terms()`), the same ones the CaO-Al2O3 file ships.
+- **Silica's chemical group.** SiO2 is now in its own group, CaO and AlO1.5 together, as in the
+  FeO-MgO-SiO2, CaO-FeO-MgO-SiO2 and five-oxide files (Michael, 2026-11-26: "Yes do it
+  consistently"). On the v0.2 edge with the v0.3 terms, one group scored cost 774.9 (60 of 84
+  first solids right) and the separate group 549.1 (66 of 84).
+
+The three terms were then refitted (`assessment/assess.py --fit`, Gauss-Newton, same data and
+priors as v0.3), cost 549.1 -> 458.9. The stored file reproduces it (cost 459.00).
+
+| Term | v0.3 | v0.4 | Prior |
+|---|---|---|---|
+| Ca-Si interaction with Al | +43.8 kJ | +43.0 kJ | +-50 kJ |
+| Al-Si interaction with Ca | -107.5 kJ | -129.9 kJ | +-50 kJ |
+| Ca-Al interaction with Si | -178.3 kJ | -155.3 kJ | +-50 kJ |
+
+Liquidus misses against Rankin & Wright (1915), mean absolute (v0.3 as recorded at its fit):
+
+| Primary field | Points | v0.3 | v0.4 |
+|---|---|---|---|
+| anorthite | 12 | 45 K | 34 K |
+| gehlenite | 18 | 25 K | 21 K |
+| corundum | 8 | 34 K | 58 K |
+| Ca2SiO4 | 14 | 56 K | 48 K |
+| pseudowollastonite | 9 | 103 K | 51 K |
+| CaAl2O4 | 7 | 34 K | 26 K |
+| CaAl4O7 | 4 | 27 K | 61 K |
+| Ca3Al2O6 | 6 | 116 K | 54 K |
+| ternary eutectics | 6 | 149 K | 130 K |
+| primary phase as measured | 84 | 65 | 63 |
+
+Silica activities, RMS (bias) in ln a: Kay & Taylor 0.23 -> 0.28 (-0.18); Zaitsev KEMS
+0.82 -> 0.90 (-0.62).
+
+**Limits.** Mixed against v0.3: the pseudowollastonite and Ca3Al2O6 fields and the anorthite field
+improve, the corundum and CaAl4O7 fields get worse, and the KEMS activities are missed slightly
+more. The eutectics are still about 130 K high (worst 213 K, Rankin & Wright point 6 at
+47 / 12 / 41 wt% CaO / Al2O3 / SiO2, where the model crystallizes gehlenite first). The Al-Si and Ca-Al terms sit 2.6 and 3.1 times their priors. There is no
+held-out set: every measurement on the shelf is fitted, so these numbers are fits, not tests.
+The public repository still carries v0.3.
 
 ## v0.3 (shipped 2026-10-08): three ternary terms on the rebuilt binaries
 

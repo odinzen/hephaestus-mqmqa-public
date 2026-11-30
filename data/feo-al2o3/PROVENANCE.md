@@ -81,8 +81,10 @@ wustite's changed Fe/O ratio. It is reported, not used.
    feo-al2o3-assessment) this file used its own AlO1.5 species in wustite and a provisional defect
    energy; the shared species keep one Gibbs function for the merged rock salt and spinel.
 3. **Liquid** from the 1956 liquidus and invariants, enthalpy terms only (no mixing-enthalpy data
-   exist for this melt), all solids fixed: (a) chi_Fe^p chi_Al^q with (p, q, a) = (0, 0, -10569),
-   (1, 0, 12074), (0, 3, -25424) J, three independent parameters. A (0, 1) term, written in earlier
+   exist for this melt), all solids fixed: (a) chi_Fe^p chi_Al^q with (p, q, a) = (0, 0, -10622),
+   (1, 0, 12165), (0, 3, -25440) J, three independent parameters (refitted 2026-11-26 on the
+   refitted FeO-SiO2 liquid, whose FeO(l) slope moved from -28.34 to -27.26 J/K; was -10569, 12074,
+   -25424). A (0, 1) term, written in earlier
    versions, equals (0, 0) minus (1, 0) exactly and is left out. The (0, 3) term was added for
    the alumina side:
    on the earlier solids, without it, the corundum liquidus sat 44 K high and the spinel + corundum invariant was a clear
@@ -95,15 +97,15 @@ wustite's changed Fe/O ratio. It is reported, not used.
 
 | Quantity | File | Measured |
 |---|---|---|
-| wustite + spinel eutectic | 1634.4 K, 6.5 wt% Al2O3 | 1603 K, 5-6 wt% |
-| hercynite melting (congruent) | 2054.0 K | 2053 K |
-| spinel + corundum eutectic | 2045.5 K, liquid 68.9 wt%, spinel 64.4 wt% | 2023 K, liquid 65.0 wt%, spinel 64.2 wt% |
+| wustite + spinel eutectic | 1613.6 K since the 2026-11-28 refit (1634.1 K, 6.4 wt% Al2O3 before) | 1603 K, 5-6 wt% |
+| hercynite melting (congruent) | 2053.7 K | 2053 K |
+| spinel + corundum eutectic | 2045.3 K, liquid 68.9 wt%, spinel 64.4 wt% | 2023 K, liquid 65.0 wt%, spinel 64.2 wt% |
 | dG(FeO + Al2O3 = FeAl2O4) 1123 / 1273 / 1423 K | -37.27 / -36.93 / -36.58 kJ | -23.93 / -23.47 / -23.01 kJ (EMF, not fitted) |
 | dG at 1773 K | -35.7 kJ | Fischer & Hoffmann 1955 range -31.4 to -62.8 kJ |
 | Al2O3 in wustite (x_Al) 1273 / 1423 K | 0.0051 / 0.0106 | 0.0070 / 0.0090 |
 | iron in alumina (1 - x_Al) 1273 / 1773 / 2023 K | 0.009 / 0.020 / 0.025 | 0.011 / 0.011 / 0.047 |
 | spinel against corundum (x_Al) 1773 / 2023 K | 0.694 / 0.716 | stoichiometric within X-ray, bound 0.694 / 0.7165 |
-| fitted liquidus, 14 points | RMS 15.0 K | |
+| fitted liquidus, 14 points | RMS 14.8 K | |
 
 **Left out of the fit, but not a clean held-out test.** The five liquidus points were compared between
 candidate fits while choosing among them, so their error is not an independent measure of prediction. The
@@ -112,8 +114,8 @@ set remains for this system.
 
 | Data left out of the fit | Error |
 |---|---|
-| Fischer & Hoffmann liquidus, samples 14, 16, 18, 20, 22 | -6.4, +8.4, +5.3, +10.8, +9.2 K; RMS 8.3 K |
-| Atlas & Sumida 1958 wustite + spinel solidus (1603 K) | +31.3 K |
+| Fischer & Hoffmann liquidus, samples 14, 16, 18, 20, 22 | -6.2, +8.2, +5.0, +10.5, +8.9 K; RMS 8.0 K |
+| Atlas & Sumida 1958 wustite + spinel solidus (1603 K) | +31.1 K |
 | Al2O3 in wustite at 1573 K (Elrefaie & Smeltzer) | 0.0194 against 0.0109 |
 | iron in alumina at 1573 K | 0.0153 against 0.011 |
 
@@ -157,3 +159,9 @@ python data/feo-al2o3/assessment/assess.py --stage=liquid --fit    # liquid term
 python data/feo-al2o3/build_dat.py                                 # writes FeO-Al2O3.dat
 python data/feo-al2o3/validate.py                                  # every number above, from the file
 ```
+
+## Refit of 2026-11-28 on the uncorrected FeO(l)
+
+The liquid stage was refitted on Sol (`assess.py --stage=liquid --fit`) after the FeO(l)
+below-melting correction went to 0 (data/slag5/ENDMEMBER_RULE.md): fitted liquidus RMS 12.5 K over
+14 (was 14.8 K), held-out RMS 6.3 K over 5 (was 8.0 K). Solids and hercynite unchanged.

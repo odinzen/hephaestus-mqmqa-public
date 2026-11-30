@@ -2101,17 +2101,18 @@ static int soup_to_mesh(Soup *S, Labels *L, int nbin, double z_scale, int z_is_s
 {
     int rc = 0;
     VKey *keys = NULL; int *vid = NULL, *uf = NULL, *order = NULL, *pat = NULL;
-    /* A sliver two of whose corners fall on one grid point would come out with zero area;
-     * it covers nothing, so it goes before the vertices are numbered and leaves no orphan. */
+    /* A sliver whose corners snap onto one grid point, or onto three grid points in a line,
+     * would come out with zero area; it covers nothing, so it goes before the vertices are
+     * numbered and leaves no orphan. The floor is soup_tri_t's, on the snapped corners. */
     int kept = 0;
     for (int t = 0; t < S->nt; ++t) {
-        int64_t kx[3], ky[3];
+        double sx[3], sy[3];
         for (int c = 0; c < 3; ++c) {
-            kx[c] = llround(S->v[6*t+2*c] * 68719476736.0);
-            ky[c] = llround(S->v[6*t+2*c+1] * 68719476736.0);
+            sx[c] = (double)llround(S->v[6*t+2*c] * 68719476736.0) / 68719476736.0;
+            sy[c] = (double)llround(S->v[6*t+2*c+1] * 68719476736.0) / 68719476736.0;
         }
-        if ((kx[0] == kx[1] && ky[0] == ky[1]) || (kx[1] == kx[2] && ky[1] == ky[2]) ||
-            (kx[0] == kx[2] && ky[0] == ky[2]))
+        double area2 = (sx[1] - sx[0]) * (sy[2] - sy[0]) - (sy[1] - sy[0]) * (sx[2] - sx[0]);
+        if (area2 <= 1e-15)
             continue;
         if (kept != t) {
             memmove(S->v + 6*kept, S->v + 6*t, 6 * sizeof(double));

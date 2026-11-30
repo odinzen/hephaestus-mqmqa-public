@@ -93,16 +93,18 @@ def test_three_phase_triangle_and_opx_appear():
     pts, facets = td.build(T, nsamp=4000)
 
     # a low-silica bulk between olivine and magnesiowustite sits in the liquid + olivine +
-    # magnesiowustite triangle; pycalphad on the same file is the reference (it gives about
-    # 0.41 / 0.24 / 0.35 here, so no phase is near the edge of the triangle)
-    asm = tern.assemblage(pts, facets, 0.30, 0.14)
+    # magnesiowustite triangle; pycalphad on the same file is the reference. The general solver
+    # gives about 0.35 / 0.35 / 0.30 here, so no phase is near the edge of the triangle. (The
+    # bulk was 0.30 / 0.14 until the 2026-11-28 refit moved the triangle to more iron.)
+    asm = tern.assemblage(pts, facets, 0.42, 0.16)
     phases = {ph for ph, amt, xf, xs in asm if amt > 1e-3}
-    ref = {"LIQUID" if "LIQUID" in ph else ph for ph in _pycalphad_olivine_tieline(T, 0.30, 0.14)}
+    ref = {"LIQUID" if "LIQUID" in ph else ph for ph in _pycalphad_olivine_tieline(T, 0.42, 0.16)}
     assert len(ref) == 3 and phases == ref, (phases, ref)
     assert abs(sum(amt for _, amt, _, _ in asm) - 1.0) < 1e-6  # lever rule
 
     # a Mg-rich composition near the enstatite point (below its ~1830 K peritectic) brings
-    # in orthopyroxene; pycalphad on the same file gives liquid + orthopyroxene here too
-    asm2 = tern.assemblage(pts, facets, 0.03, 0.52)
+    # in orthopyroxene, about half the bulk here. Since the 2026-11-28 refit 3% FeO melts
+    # this bulk completely at 1800 K in both codes, so the point moved from 0.03 to 0.01 FeO.
+    asm2 = tern.assemblage(pts, facets, 0.01, 0.52)
     phases2 = {ph for ph, amt, xf, xs in asm2 if amt > 1e-3}
     assert "ORTHOPYROXENE" in phases2, phases2

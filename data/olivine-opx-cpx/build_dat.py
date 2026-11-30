@@ -86,14 +86,41 @@ def _phase_block(name, endmembers, site_ratios, constituents, em_con_idx, excess
     return L
 
 
-def text():
-    """The file as assembled here, before the .dat writer lays it out (the combined
-    CaO-FeO-MgO-SiO2 builder splices these lines)."""
+def phase_blocks(elements=None):
+    """The OLIVINE, ORTHOPYROXENE and CLINOPYROXENE blocks for a file whose element order is
+    `elements` (upper case symbols, a superset of CA, FE, MG, SI, O); ELEMENTS by default."""
+    elements = elements or [e for e, _ in ELEMENTS]
+    base = [e for e, _ in ELEMENTS]
+
+    def st(v):
+        amounts = dict(zip(base, v))
+        return [amounts.get(e, 0.0) for e in elements]
+
     fo = _ol_em.gibbs_coeffs("forsterite")
     fa = _ol_em.gibbs_coeffs("fayalite")
     di = _cpx_em.gibbs_coeffs("diopside")
     hd = _cpx_em.gibbs_coeffs("hedenbergite")
+    out_lines = _phase_block(
+        "OLIVINE",
+        [("FAYALITE", fa, st([0.0, 2.0, 0.0, 1.0, 4.0])),
+         ("FORSTERITE", fo, st([0.0, 0.0, 2.0, 1.0, 4.0]))],
+        [2.0, 1.0, 4.0], [["FE", "MG"], ["SI"], ["O"]],
+        [[1, 2], [1, 1], [1, 1]],
+        [OL_L0, OL_L1])
+    out_lines += _opx.subl_block(elements)
+    out_lines += _phase_block(
+        "CLINOPYROXENE",
+        [("HEDENBERGITE", hd, st([1.0, 1.0, 0.0, 2.0, 6.0])),
+         ("DIOPSIDE", di, st([1.0, 0.0, 1.0, 2.0, 6.0]))],
+        [1.0, 1.0, 2.0, 6.0], [["CA"], ["FE", "MG"], ["SI"], ["O"]],
+        [[1, 1], [1, 2], [1, 1], [1, 1]],
+        _cpx.EXCESS)
+    return out_lines
 
+
+def text():
+    """The file as assembled here, before the .dat writer lays it out (the combined
+    CaO-FeO-MgO-SiO2 builder splices these lines)."""
     out_lines = [" Ca-Fe-Mg-Si silicate solid solutions (olivine + opx + cpx) - open CEF "
                  "model, provenance data/olivine-opx-cpx/PROVENANCE.md",
                  f"   {len(ELEMENTS)}   3   2   4   2   0",   # n_el, n_soln=3, counts [ol, opx, cpx], n_stoich=0
@@ -101,25 +128,7 @@ def text():
                  "   " + "   ".join(f"{m:.6f}" for _, m in ELEMENTS),
                  "   6   1   2   3   4   5   6",
                  "   6   1   2   3   4   5   6"]
-
-    # element order CA, FE, MG, SI, O
-    out_lines += _phase_block(
-        "OLIVINE",
-        [("FAYALITE", fa, [0.0, 2.0, 0.0, 1.0, 4.0]),
-         ("FORSTERITE", fo, [0.0, 0.0, 2.0, 1.0, 4.0])],
-        [2.0, 1.0, 4.0], [["FE", "MG"], ["SI"], ["O"]],
-        [[1, 2], [1, 1], [1, 1]],
-        [OL_L0, OL_L1])
-
-    out_lines += _opx.subl_block([e for e, _ in ELEMENTS])
-
-    out_lines += _phase_block(
-        "CLINOPYROXENE",
-        [("HEDENBERGITE", hd, [1.0, 1.0, 0.0, 2.0, 6.0]),
-         ("DIOPSIDE", di, [1.0, 0.0, 1.0, 2.0, 6.0])],
-        [1.0, 1.0, 2.0, 6.0], [["CA"], ["FE", "MG"], ["SI"], ["O"]],
-        [[1, 1], [1, 2], [1, 1], [1, 1]],
-        _cpx.EXCESS)
+    out_lines += phase_blocks()
     return "\n".join(out_lines) + "\n"
 
 

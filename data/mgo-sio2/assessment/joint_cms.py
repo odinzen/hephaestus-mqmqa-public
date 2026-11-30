@@ -10,7 +10,8 @@ The enstatite correction is held at its stored value, so the face's enstatite (c
 shipped quaternary file) is the one the binary sees.
 
 Run:  python joint_cms.py --p0=<19 values> [--workers=N]
-      (binary vector of assess.py, then casi_mg, mgsi_ca, cao_mgo in J)
+      (binary vector of assess.py, then casi_mg, mgsi_ca, cao_mgo in J; cao_mgo is a correction
+      on top of the assessed CaO-MgO edge since 2026-11-26)
 """
 import importlib.util
 import os
@@ -57,7 +58,10 @@ def face(pp):
     mgo.OXIDES["MgO"]["dCp_fus"] = nb[-3]
     mgo.MGSI_SRO_X = 1.0 / 3.0 + nb[a.NLIQ]
     mgsi = a.liquid_excess(nb, li=(3, 4, 5, 5))
-    excess = bq.EX_CAO_SIO2 + mgsi + bq.cms_excess([(t[0], 0.0), (t[1], 0.0), (t[2], 0.0)])
+    # since 2026-11-26 the face carries the assessed CaO-MgO edge (data/cao-mgo); cao_mgo is a
+    # correction on top of it, 0 in the shipped files
+    extra = [dict(code="Q", li=[1, 3, 5, 5], exp=[0, 0, 0, 0], coeffs=[t[2], 0, 0, 0, 0, 0])] if t[2] else []
+    excess = bq.EX_CAO_SIO2 + mgsi + bq.EX_CAO_MGO + bq.cms_excess([(t[0], 0.0), (t[1], 0.0)]) + extra
     liq = bq.build(excess=excess, cations=["Ca", "Mg", "Si"]).splitlines()
     head = [" System CaO-MgO-SiO2 face (joint fit scratch file)",
             f"    4    1    3    {len(cms.SOLIDS)}"] + liq[2:6]

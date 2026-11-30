@@ -4,7 +4,7 @@ JORS (Journal of Open Research Software) metapaper covering the Hephaestus
 MQMQA engine and the open slag database family in this repository as one open-science
 contribution.
 
-- **Authors:** Michael E. Bustamante, Gabriel Bustamante (Odinzen LLC)
+- **Authors:** Michael E. Bustamante, Gabriel Bustamante (Odinzen LLC), Kristina Lilova (Arizona State University)
 - **Target venue:** Journal of Open Research Software (JORS)
 - **Package built:** 2026-09-09 (source: `Desktop/Bustamante_Hephaestus_JORS_submission_2026-09-09.zip`)
 

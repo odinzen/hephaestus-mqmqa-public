@@ -81,9 +81,8 @@ def test_wustite_spinel_eutectic(f):
     assert 0.07 < xl < 0.10
 
 
-@pytest.mark.xfail(reason="known miss (PROVENANCE.md): the wustite + spinel eutectic is 31 K high, outside "
-                          "the 30 K window", strict=True)
 def test_wustite_spinel_eutectic_temperature(f):
+    # 31 K high until the 2026-11-28 refit on the uncorrected FeO(l), 11 K high since
     assert f.invariant(0.3, ("WUSTITE", "SPINEL"))[0] == pytest.approx(1603.15, abs=30.0)
 
 

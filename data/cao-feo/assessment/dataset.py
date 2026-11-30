@@ -29,7 +29,7 @@ def x_feo_mol(x_cao, x_feo, x_fe2o3):
 T_LC = 1823.15
 # The fitted offset ln a(stoichiometric FeO reference) - ln a(model, iron-saturated melt); a
 # property of the data's reference state, not of the database (assess.py fits it).
-DLNA_LC = -0.0085
+DLNA_LC = 0.1734   # refitted 2026-11-28 (was -0.0085)
 LC_AFEO = [(0.9, x_feo_mol(0.1238, 0.8384, 0.0378)),
            (0.8, x_feo_mol(0.2246, 0.7222, 0.0532)),
            (0.7, x_feo_mol(0.3060, 0.6376, 0.0564)),
@@ -79,3 +79,17 @@ LIME_LIQUIDUS_HELD = [dict(src="Gurry & Darken 1950 Fig. 1", T=1873.15,
 # a(FeO) 0.79 and a(CaO) 0.94.
 LIME_LIMIT_HELD = dict(src="Timucin & Morris 1970 Fig. 6 (1090 degC)", T=1363.15, x=0.098,
                        a_feo=0.79, a_cao=0.94)
+
+# Schurmann and Kraume 1976, Arch. Eisenhuettenwes. 47, 327, Fig. 2a: the liquidus of the
+# iron-saturated FeOn-CaO section by thermal analysis (cooling curves, pure iron crucible, argon),
+# their own points only. Digitized by the round-2 collector of the held-out literature test
+# (validation/literature/fit_round2.csv, fit data, not sealed). Mass fractions, total iron as
+# FeO. (wt fraction CaO, T in K, primary solid). Sigma 15 K (assessment/RULE.md).
+SCHURMANN_LIQUIDUS = [(w, T, "lime" if w > 0.28 else "calciowustite") for w, T in (
+    (0.000, 1643.78), (0.000, 1638.02), (0.049, 1593.88), (0.049, 1584.77), (0.054, 1589.60),
+    (0.088, 1554.17), (0.088, 1548.89), (0.087, 1574.08), (0.122, 1521.39), (0.123, 1514.17),
+    (0.167, 1477.68), (0.168, 1470.54), (0.169, 1464.51), (0.208, 1425.94), (0.215, 1415.53),
+    (0.215, 1411.16), (0.215, 1431.15), (0.223, 1434.12), (0.230, 1398.06), (0.230, 1389.51),
+    (0.230, 1403.63), (0.230, 1425.56), (0.231, 1418.22), (0.230, 1410.61), (0.217, 1423.34),
+    (0.290, 1607.72), (0.290, 1597.31))]
+SIG_LIQUIDUS_K = 15.0

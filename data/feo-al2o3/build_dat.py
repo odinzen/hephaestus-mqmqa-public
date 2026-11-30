@@ -53,8 +53,12 @@ WUSTITE = {k: _W[k] for k in ("dHf", "S298", "a", "b", "c")}
 ELEMENTS = ["Fe", "Al", "O"]
 
 # Assessed liquid (assessment/assess.py): (p, q, a, b) for (a + b T) chi_Fe^p chi_Al^q on the
-# (Fe,Al/O,O) quadruplet, FeO first.
-ASSESSED_EXCESS = [(0, 0, -10569.42, 0.0), (1, 0, 12073.56, 0.0), (0, 3, -25423.91, 0.0)]
+# (Fe,Al/O,O) quadruplet, FeO first. Refitted 2026-11-26 on the refitted FeO-SiO2 liquid (was
+# -10569.42, 12073.56, -25423.91).
+# Refitted 2026-11-28 on the FeO(l) without its below-melting correction (data/slag5/ENDMEMBER_RULE.md,
+# stage A; Sol job feoal2o3, assess.py --stage=liquid --fit): fitted liquidus RMS 12.5 K over 14,
+# held out 6.3 K over 5. Was (-10621.54, 12165.41, -25440.3).
+ASSESSED_EXCESS = [(0, 0, -12405.19, 0.0), (1, 0, 15154.19, 0.0), (0, 3, -23088.54, 0.0)]
 
 # Solubilities. Aluminium enters rock salt as the AL2_3O species (Al2/3 plus a cation vacancy) and
 # spinel as the defect alumina AL8_3O4; both are shared species whose energies data/mgo-al2o3 and

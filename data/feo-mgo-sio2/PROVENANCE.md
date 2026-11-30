@@ -217,3 +217,13 @@ tridymite or cristobalite. The fix belongs to the FeO-SiO2 binary (below), not t
 No FactSage/FToxid or optimized-TDB parameters. Every number traces to the two open binary
 assessments in this repo (themselves literature-only) or to open single-substance evaluated
 data (JANAF, CODATA, Robie-Hemingway). Bowen & Schairer 1935 is a validation target only.
+
+## Refit of 2026-11-28 on the uncorrected FeO(l)
+
+The three ternary-file terms were refitted on Sol (`assessment/assess.py --fit`) after the FeO(l)
+below-melting correction went to 0 and the FeO-SiO2 excess was refitted (data/slag5/
+ENDMEMBER_RULE.md): Fe-Si with Mg -39.67 kJ, Mg-Si with Fe 33.14 kJ, FeO-MgO 34.91 kJ (were
+-6.60, 16.77, 9.06). Cost 231.5 on the new FeO(l) before, 73.3 after; Bowen and Schairer 1935
+liquidus 15/21/25 K mean absolute in the olivine/pyroxene/silica fields, 29 of 37 primary; the
+liquid alone shows no split with less than 40% SiO2 at 1700, 1873 or 2073 K. The MgO-SiO2 liquid
+was not refitted with it, as the 2026-10-05 joint fit did.

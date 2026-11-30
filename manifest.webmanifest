@@ -1,6 +1,6 @@
 {
-  "name": "Hephaestus",
-  "short_name": "Hephaestus",
+  "name": "hephaestus-mqmqa",
+  "short_name": "hephaestus-mqmqa",
   "description": "A free calculator for slags, salts and alloys. Runs on the device, works offline, uploads nothing.",
   "start_url": "./",
   "scope": "./",

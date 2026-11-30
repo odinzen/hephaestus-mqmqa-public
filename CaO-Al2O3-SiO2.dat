@@ -1,4 +1,4 @@
- System CaO-AlO1.5-SiO2  open oxide-slag database v0.3 (provenance: three shipped binaries + three ternary terms fitted to the Rankin & Wright 1915 liquidus and 45 silica activities; see PROVENANCE.md)
+ System CaO-AlO1.5-SiO2  open oxide-slag database v0.4 (provenance: three shipped binaries + three ternary terms fitted to the Rankin & Wright 1915 liquidus and 45 silica activities; see PROVENANCE.md)
     4    2    0    6   18
  Ca                       Al                       Si                      
  O                       
@@ -31,7 +31,7 @@
  CA+2                     AL+3                     SI+4                    
  O                       
    2   3   4
-   1   1   1
+   1   1   2
    2
    1
    1   2   3
@@ -73,25 +73,43 @@
  Q   1   3   4   4   0   0   1   0
    0   0   0   0   0   0
    0   0   0   0   0   0
-   2   0   43823.4   0   0   0
+   2   0   42980.59   0   0   0
    0   0
    3
  Q   1   2   4   4   0   0   0   0
    0   0   0   0   0   0
    0   0   0   0   0   0
-   0   0   -156581.1   2.159   0   0
+   0   0   -220271.95   9.3   0   0
    0   0
    3
  Q   1   2   4   4   1   0   0   0
    0   0   0   0   0   0
    0   0   0   0   0   0
-   0   0   133468.2   0   0   0
+   0   0   194681.72   -22.43   0   0
+   0   0
+   3
+ Q   1   2   4   4   0   1   0   0
+   0   0   0   0   0   0
+   0   0   0   0   0   0
+   0   0   73407.31   29.31   0   0
+   0   0
+   3
+ Q   1   2   4   4   2   0   0   0
+   0   0   0   0   0   0
+   0   0   0   0   0   0
+   0   0   34925.39   -24.72   0   0
+   0   0
+   3
+ Q   1   2   4   4   0   2   0   0
+   0   0   0   0   0   0
+   0   0   0   0   0   0
+   0   0   -120936.69   26.13   0   0
    0   0
    3
  Q   1   2   4   4   0   0   1   0
    0   0   0   0   0   0
    0   0   0   0   0   0
-   3   0   -178314.5   0   0   0
+   3   0   -155268.01   0   0   0
    0   0
    3
  Q   2   3   4   4   0   0   0   0
@@ -115,7 +133,7 @@
  Q   2   3   4   4   0   0   1   0
    0   0   0   0   0   0
    0   0   0   0   0   0
-   1   0   -107456.5   0   0   0
+   1   0   -129877.25   0   0   0
    0   0
    0
  CAO_SOLID

@@ -32,7 +32,7 @@
 
   const wrap = document.querySelector('.wrap'), header = wrap.querySelector('header.hero');
   const h1 = header.querySelector('h1');
-  if (h1) h1.textContent = 'Hephaestus';
+  if (h1) h1.textContent = 'hephaestus-mqmqa';
   const nav = make('nav', 'dk-nav'), main = make('main', 'dk-main'), help = make('aside', 'dk-help'),
         status = make('div', 'dk-status');
   [...wrap.children].forEach(c => { if (c !== header) main.appendChild(c); });

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Hephaestus",
+  "productName": "hephaestus-mqmqa",
   "version": "0.9.0",
   "identifier": "io.odinzen.hephaestus",
   "build": {
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Hephaestus",
+        "title": "hephaestus-mqmqa",
         "width": 1400,
         "height": 920,
         "minWidth": 380,

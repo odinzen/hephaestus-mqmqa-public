@@ -461,6 +461,7 @@ static int liqm_build(LiqModel *m, const mqmqa_db *db, int p, double T)
     mqmqa_ph_mqmz(db, p, mzA, mzB, mzX, mzY, mzZ);
 #define ZC(is_cat, sp, A, B, X, Y) \
     mqmqa_coordination((is_cat), (sp), (A), (B), (X), (Y), ncat, nan_, q_cat, q_an, nmz, mzA, mzB, mzX, mzY, mzZ)
+#define ZREF(c, x, A, B, X, Y)     mqmqa_reference_z((c), (x), (A), (B), (X), (Y), ncat, nan_, q_cat, q_an, nmz, mzA, mzB, mzX, mzY, mzZ)
     for (int q = 0; q < nq; ++q) {
         int a = m->qca[q], b = m->qcb[q], x = m->qax[q], y = m->qay[q];
         m->Za[q] = ZC(1, a, a, b, x, y); m->Zb[q] = ZC(1, b, a, b, x, y);
@@ -482,12 +483,12 @@ static int liqm_build(LiqModel *m, const mqmqa_db *db, int p, double T)
         mqmqa_ph_pair_zeta(db, p, pz);
         for (int i = 0; i < np_; ++i) {
             for (int q = 0; q < nq; ++q)
-                m->Ztab[i * nq + q] = (m->pc[i] == m->qca[q] || m->pc[i] == m->qcb[q])
-                    ? ZC(1, m->pc[i], m->qca[q], m->qcb[q], m->qax[q], m->qay[q]) : 1.0;
+                m->Ztab[i * nq + q] = ZREF(m->pc[i], m->pa[i], m->qca[q], m->qcb[q], m->qax[q], m->qay[q]);
             m->zeta[m->pc[i] * nan_ + m->pa[i]] = pz[i];
         }
     }
 #undef ZC
+#undef ZREF
     free(pz); free(mzA); free(mzB); free(mzX); free(mzY); free(mzZ);
     if (!ok) return -1;
 

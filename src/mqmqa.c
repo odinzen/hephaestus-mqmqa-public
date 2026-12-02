@@ -504,14 +504,20 @@ static double chi_quads(int n_quads, const int *ca, const int *cb,
  * the Xi-based factor. */
 mqmqa_xs_status mqmqa_excess_term_status(int n_cat, int n_an, int mix, int code,
                                          int A, int B, int X, int Y,
-                                         double r, int addcat,
+                                         double p, double q, double r, int addcat,
                                          const int *cat_group, const int *an_group)
 {
+    if (code == 3) {
+        if (A == B || X == Y || q != 0.0 || r != 0.0) return XS_RECIP;
+        if (addcat < 0) return p == 0.0 ? XS_OK : XS_RECIP;
+        return p >= 1.0 && addcat < n_cat * n_an ? XS_OK : XS_RECIP;
+    }
     if (code != 0 && code != 1) return XS_CODE;
     if (mix != 0 && mix != 1) return XS_MIX;
     const int n_other = mix == 0 ? n_an : n_cat;
     if (addcat >= 0) {
         if (mix != 0) return XS_TERN_ANION;
+        if (addcat >= n_cat && addcat - n_cat == X) return XS_TERN_SAME;
         if (r < 1.0 || (r != 1.0 && n_other > 1)) return XS_TERN_R;
     }
     if (n_other > 1 && (code != 1 || addcat >= 0)
@@ -524,8 +530,9 @@ mqmqa_xs_status mqmqa_excess_term_status(int n_cat, int n_an, int mix, int code,
 /* Excess energy for a set of MQMX interaction parameters, J per mole of quadruplets
  * (Poschmann eqs 19,20,24 for the mixing term, eq 17 for the assembly). Handles the
  * Q and G mixing codes (cation and anion mixing) with their chemical-group
- * interpolation, and an additional (ternary) cation with any exponent r >= 1
- * (Poschmann eqs 25-26). A term mqmqa_excess_term_status refuses returns NaN.
+ * interpolation, an additional (ternary) cation with any exponent r >= 1
+ * (Poschmann eqs 25-26), an additional anion, and R terms (par_addcat as in mqmqa.h).
+ * A term mqmqa_excess_term_status refuses returns NaN.
  *
  * Per parameter k: par_mix = 0 for cation mixing (A != B, single anion X = Y),
  * 1 for anion mixing (single cation A = B, anions X != Y). par_code = 0 for Q,
@@ -551,7 +558,7 @@ double mqmqa_excess_energy(
     for (int k = 0; k < n_params; ++k) {
         if (mqmqa_excess_term_status(n_cat, n_an, par_mix[k], par_code[k],
                                      par_A[k], par_B[k], par_X[k], par_Y[k],
-                                     par_r ? par_r[k] : 1.0,
+                                     par_p[k], par_q[k], par_r ? par_r[k] : 1.0,
                                      par_addcat ? par_addcat[k] : -1,
                                      cat_group, an_group) != XS_OK)
             return NAN;
@@ -571,6 +578,20 @@ double mqmqa_excess_energy(
     for (int k = 0; k < n_params; ++k) {
         const int A = par_A[k], B = par_B[k], Xn = par_X[k], Yn = par_Y[k];
         const double p = par_p[k], qx = par_q[k];
+
+        /* R: Delta g of the reciprocal quadruplet itself. Its constant enters in full, as MQM
+         * Part IV eq 37 is printed (FactSage does so: validation/chi_weight/RESULTS.md); a power
+         * of a pure quadruplet's fraction (eq 49) enters by eq 38, half per quadruplet. */
+        if (par_code[k] == 3) {
+            const int qr = find_quad(n_quads, quad_ca, quad_cb, quad_ax, quad_ay, A, B, Xn, Yn);
+            const int e = par_addcat ? par_addcat[k] : -1;
+            if (qr < 0) continue;
+            if (e < 0) { energy += par_L[k] * X[qr]; continue; }
+            const int qp = find_quad(n_quads, quad_ca, quad_cb, quad_ax, quad_ay,
+                                     e / n_an, e / n_an, e % n_an, e % n_an);
+            if (qp >= 0) energy += 0.5 * X[qr] * par_L[k] * pow(X[qp], p);
+            continue;
+        }
 
         /* the mixing sublattice, its two species si,sj, the fixed ion f and the size
          * of its sublattice, and whether the term needs the group interpolation
@@ -680,7 +701,14 @@ double mqmqa_excess_energy(
          * (1 - A's (B's) share)^(r-1); otherwise m's pair fraction times
          * (1 - Xi_AB - Xi_BA)^(r-1). Beyond r = 1 or with groups the phase has a single
          * anion (status), whose site fraction Y_X is 1. */
-        if (par_addcat && par_addcat[k] >= 0) {
+        if (par_addcat && par_addcat[k] >= n_cat) {
+            /* an additional anion m, the last term of MQM Part IV eq 46: its coordination-
+             * equivalent fraction Y_m (r = 1, status) */
+            const int m = par_addcat[k] - n_cat;
+            double ym = 0.0;
+            for (int c = 0; c < n_cat; ++c) ym += NIK(c, m) / 4.0;
+            g *= ym;
+        } else if (par_addcat && par_addcat[k] >= 0) {
             const int m = par_addcat[k];
             const double r = par_r ? par_r[k] : 1.0;
             const double xm = NIK(m, Xn) / 4.0;
@@ -765,7 +793,7 @@ void mqmqa_excess_gradient(
     for (int k = 0; k < n_params; ++k) {
         if (mqmqa_excess_term_status(n_cat, n_an, par_mix[k], par_code[k],
                                      par_A[k], par_B[k], par_X[k], par_Y[k],
-                                     par_r ? par_r[k] : 1.0,
+                                     par_p[k], par_q[k], par_r ? par_r[k] : 1.0,
                                      par_addcat ? par_addcat[k] : -1,
                                      cat_group, an_group) != XS_OK) {
             for (int q = 0; q < n; ++q) grad[q] = NAN;
@@ -803,6 +831,19 @@ void mqmqa_excess_gradient(
         const int subq = soln_type == 1;
         const int grouped = needs_groups(grp, n_mix, si, sj);
         memset(W, 0, (size_t)8 * n * sizeof(double));
+
+        if (par_code[k] == 3) {                     /* R, as in the energy */
+            const int qr = find_quad(n, quad_ca, quad_cb, quad_ax, quad_ay, A, B, Xn, Yn);
+            const int e = par_addcat ? par_addcat[k] : -1;
+            if (qr < 0) continue;
+            if (e < 0) { grad[qr] += par_L[k]; continue; }
+            const int qp = find_quad(n, quad_ca, quad_cb, quad_ax, quad_ay,
+                                     e / n_an, e / n_an, e % n_an, e % n_an);
+            if (qp < 0) continue;
+            grad[qr] += 0.5 * par_L[k] * pow(X[qp], p);
+            if (X[qp] > 0.0) grad[qp] += 0.5 * X[qr] * par_L[k] * p * pow(X[qp], p - 1.0);
+            continue;
+        }
 
         const int qbase = find_quad(n, quad_ca, quad_cb, quad_ax, quad_ay, A, B, Xn, Yn);
         double weight = X[qbase];
@@ -891,7 +932,14 @@ void mqmqa_excess_gradient(
             dg[q] = g * l;
         }
 
-        if (par_addcat && par_addcat[k] >= 0) {
+        if (par_addcat && par_addcat[k] >= n_cat) {
+            const int m = par_addcat[k] - n_cat;
+            double ym = 0.0;
+            memset(du, 0, (size_t)n * sizeof(double));
+            for (int c = 0; c < n_cat; ++c) { ym += NIK(c, m) / 4.0; NIKG(c, m, 0.25, du); }
+            for (int q = 0; q < n; ++q) dg[q] = dg[q] * ym + g * du[q];
+            g *= ym;
+        } else if (par_addcat && par_addcat[k] >= 0) {
             const int m = par_addcat[k];
             const double r = par_r ? par_r[k] : 1.0;
             const double xm = NIK(m, Xn) / 4.0;
@@ -1038,6 +1086,30 @@ double mqmqa_coordination(
     (void)n_cat; (void)n_an;
     zctx c = {n_cat, n_an, q_cat, q_an, n_mqmz, mz_A, mz_B, mz_X, mz_Y, mz_Z};
     return z_get(&c, sp_is_cation, sp_idx, A, B, X, Y);
+}
+
+/* Eqs 35 and 37 give pair a/x the weight n_a n_x q_x / (Z_a Z_x D), with D = q_X/Z_X + q_Y/Z_Y
+ * the quadruplet's anion charge per bond; the table holds the Z that makes n_a n_x / (2 Z) that
+ * weight. Weighting by Z_a alone (what this replaced) splits the cation evenly between two
+ * anions, which puts the quadruplet's energy at another composition whenever a has a different
+ * coordination with each (Na 6 in NaF, 3 in Na2O: Na2/FO was 33 kJ low at 1300 K). */
+double mqmqa_reference_z(
+    int pair_cat, int pair_an,
+    int A, int B, int X, int Y,
+    int n_cat, int n_an,
+    const double *q_cat, const double *q_an,
+    int n_mqmz,
+    const int *mz_A, const int *mz_B, const int *mz_X, const int *mz_Y,
+    const double *mz_Z)
+{
+    if ((pair_cat != A && pair_cat != B) || (pair_an != X && pair_an != Y))
+        return 1.0;
+    zctx c = {n_cat, n_an, q_cat, q_an, n_mqmz, mz_A, mz_B, mz_X, mz_Y, mz_Z};
+    const double za = z_get(&c, 1, pair_cat, A, B, X, Y);
+    if (X == Y)
+        return za;                           /* eq 33 and the pure quadruplet: Z_a exactly */
+    const double d = q_an[X] / z_get(&c, 0, X, A, B, X, Y) + q_an[Y] / z_get(&c, 0, Y, A, B, X, Y);
+    return za * z_get(&c, 0, pair_an, A, B, X, Y) * d / (2.0 * q_an[pair_an]);
 }
 
 /* ------------------------------------------------------------------ *
@@ -1960,7 +2032,7 @@ double mqmqa_equilibrate_comp(
     for (int k = 0; k < n_params; ++k)
         if (mqmqa_excess_term_status(n_cat, n_an, par_mix[k], par_code[k],
                                      par_A[k], par_B[k], par_X[k], par_Y[k],
-                                     par_r ? par_r[k] : 1.0,
+                                     par_p[k], par_q[k], par_r ? par_r[k] : 1.0,
                                      par_addcat ? par_addcat[k] : -1,
                                      cat_group, an_group) != XS_OK)
             return NAN;
@@ -2192,7 +2264,7 @@ int mqmqa_driving_force_minima_comp(
     for (int k = 0; k < n_params; ++k)
         if (mqmqa_excess_term_status(n_cat, n_an, par_mix[k], par_code[k],
                                      par_A[k], par_B[k], par_X[k], par_Y[k],
-                                     par_r ? par_r[k] : 1.0,
+                                     par_p[k], par_q[k], par_r ? par_r[k] : 1.0,
                                      par_addcat ? par_addcat[k] : -1,
                                      cat_group, an_group) != XS_OK)
             return -1;

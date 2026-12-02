@@ -51,6 +51,9 @@ typedef struct {
     int A, B, X, Y;             /* 0-based sublattice indices */
     int exp[4];
     int add_cat;                /* additional (ternary) cation, 0-based; -1 none */
+    int add_an;                 /* additional anion, 0-based; -1 none. In an R term the
+                                   pair add_cat/add_an names the pure quadruplet whose
+                                   fraction carries exponent exp[0] (MQM Part IV eq 49) */
     double *coeff;              /* n_excess coefficients */
     int mix_type;               /* metadata: the ChemSage mixing-type integer, 0 if unknown */
     double meta[12];            /* the twelve unmodeled numbers after the exponents */

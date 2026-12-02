@@ -47,6 +47,7 @@ function makeApi(M){
     nQuad:  M.cwrap('mqmqa_num_quadruplets','number',['number','number']),
     enumQ:  M.cwrap('mqmqa_enumerate_quadruplets',null,Array(6).fill('number')),
     coord:  M.cwrap('mqmqa_coordination','number',Array(15).fill('number')),
+    refZ:   M.cwrap('mqmqa_reference_z','number',Array(16).fill('number')),
     equil:  M.cwrap('mqmqa_equilibrate','number',Array(41).fill('number')),
     // gas constant: the engine-wide mode, each database's own value, the value in use
     setRMode: M.cwrap('mqmqa_set_gas_constant','number',['number']),
@@ -239,8 +240,8 @@ function buildInputs(comp, T){
     }
   }
   const Ztab=[];
-  for(const c of pcat) for(let q=0;q<nq;q++)
-    Ztab.push((c===qca[q]||c===qcb[q])?Z(1,c,qca[q],qcb[q],qax[q],qay[q]):1.0);
+  for(let i=0;i<pcat.length;i++) for(let q=0;q<nq;q++)
+    Ztab.push(api.refZ(pcat[i],pan[i],qca[q],qcb[q],qax[q],qay[q],ncat,nan,pqc,pqa,mzA.length,pmA,pmB,pmX,pmY,pmZ));
   const zeta=new Array(ncat*nan).fill(0);
   for(let i=0;i<pcat.length;i++) zeta[pcat[i]*nan+pan[i]]=pzeta[i];
 
@@ -257,13 +258,17 @@ function buildInputs(comp, T){
   const ex={mix:[],code:[],A:[],B:[],X:[],Y:[],p:[],q:[],L:[],r:[],addcat:[]};
   for(let i=0;i<nxAll;i++){
     if(catNew.has(eA[i])&&catNew.has(eB[i])&&anNew.has(eX[i])&&anNew.has(eY[i])){
-      // a ternary additional constituent outside the subsystem zeroes the term
-      if(eac[i]>=0&&!catNew.has(eac[i])) continue;
+      // the term's extra ion (mqmqa.h): outside the subsystem it zeroes the term
+      const e=eac[i]; let m=e;
+      if(e>=0&&ecode[i]===3){ const c=Math.floor(e/nAnAll), a=e%nAnAll;
+        if(!catNew.has(c)||!anNew.has(a)) continue; m=catNew.get(c)*nan+anNew.get(a); }
+      else if(e>=nCatAll){ if(!anNew.has(e-nCatAll)) continue; m=ncat+anNew.get(e-nCatAll); }
+      else if(e>=0){ if(!catNew.has(e)) continue; m=catNew.get(e); }
       ex.mix.push(emix[i]); ex.code.push(ecode[i]);
       ex.A.push(catNew.get(eA[i])); ex.B.push(catNew.get(eB[i]));
       ex.X.push(anNew.get(eX[i])); ex.Y.push(anNew.get(eY[i]));
       ex.p.push(ep[i]); ex.q.push(eq[i]); ex.L.push(eL[i]);
-      ex.r.push(er[i]); ex.addcat.push(eac[i]>=0?catNew.get(eac[i]):-1);
+      ex.r.push(er[i]); ex.addcat.push(m);
     }
   }
 

@@ -523,7 +523,7 @@ def test_excess_message_names_long_ions_whole():
     li, cl = nm("LI", NAME - 2) + "+1", nm("CL", NAME)
     db = Database.read_string(licl_kcl(li=li, cl=cl, code="B"))
     msg = db.excess_unsupported(0)
-    assert f"between {li} and K+1 uses an excess code other than Q or G" in msg
+    assert f"between {li} and K+1 uses an excess code other than Q, G or R" in msg
     assert msg.endswith("so its energy is not computed")
 
 

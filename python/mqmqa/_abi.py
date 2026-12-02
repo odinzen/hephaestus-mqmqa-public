@@ -81,6 +81,14 @@ _ffi.cdef(
         int n_mqmz,
         const int *mz_A, const int *mz_B, const int *mz_X, const int *mz_Y,
         const double *mz_Z);
+    double mqmqa_reference_z(
+        int pair_cat, int pair_an,
+        int A, int B, int X, int Y,
+        int n_cat, int n_an,
+        const double *q_cat, const double *q_an,
+        int n_mqmz,
+        const int *mz_A, const int *mz_B, const int *mz_X, const int *mz_Y,
+        const double *mz_Z);
     double mqmqa_equilibrate(
         double T,
         int n_cat, int n_an, int n_quads,
@@ -459,6 +467,19 @@ def coordination(sp_is_cation, sp_idx, A, B, X, Y, n_cat, n_an, q_cat, q_an,
     """Coordination number Z of a species in a quadruplet."""
     return _lib.mqmqa_coordination(
         int(sp_is_cation), int(sp_idx),
+        int(A), int(B), int(X), int(Y),
+        int(n_cat), int(n_an),
+        _dbls(q_cat), _dbls(q_an),
+        len(mz_A),
+        _ints(mz_A), _ints(mz_B), _ints(mz_X), _ints(mz_Y), _dbls(mz_Z),
+    )
+
+
+def reference_z(pair_cat, pair_an, A, B, X, Y, n_cat, n_an, q_cat, q_an,
+                mz_A, mz_B, mz_X, mz_Y, mz_Z):
+    """Reference coordination of a pair in a quadruplet (the reference energy's Z table)."""
+    return _lib.mqmqa_reference_z(
+        int(pair_cat), int(pair_an),
         int(A), int(B), int(X), int(Y),
         int(n_cat), int(n_an),
         _dbls(q_cat), _dbls(q_an),

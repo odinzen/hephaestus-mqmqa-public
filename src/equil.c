@@ -162,8 +162,9 @@ static int inputs_build(const mqmqa_db *db, int phase, double T, PhInputs *I)
     mqmqa_ph_pair_zeta(db, phase, pz);
     for (int i = 0; i < np; ++i)
         for (int q = 0; q < nq; ++q)
-            I->Ztab[i*nq+q] = (I->pc[i]==I->qca[q]||I->pc[i]==I->qcb[q])
-                              ? ZC(1, I->pc[i], I->qca[q], I->qcb[q], I->qax[q], I->qay[q]) : 1.0;
+            I->Ztab[i*nq+q] = mqmqa_reference_z(I->pc[i], I->pa[i], I->qca[q], I->qcb[q], I->qax[q],
+                                                I->qay[q], ncat, nan, q_cat, q_an, nmz, mzA, mzB, mzX,
+                                                mzY, mzZ);
     for (int i = 0; i < np; ++i) I->zeta[I->pc[i]*nan + I->pa[i]] = pz[i];
     #undef ZC
 
@@ -300,16 +301,29 @@ static int inputs_restrict(PhInputs *I, const mqmqa_db *db, const int *el_keep, 
 #define MAP_A(k) ((k) < 0 ? (k) : newa[(k)])
     for (int t = 0; t < I->nx; ++t) {
         if (!KEPT_C(I->xA[t]) || !KEPT_C(I->xB[t]) || !KEPT_A(I->xX[t]) || !KEPT_A(I->xY[t])) continue;
-        int add = I->xac[t];
-        if (add >= 0 && newc[add] < 0) {
-            if (I->xr[t] == 0.0) goto out;
-            continue;
+        /* the term's extra index (mqmqa.h): a term whose extra ion is dropped is zero, except
+         * an additional cation with r = 0, which the subsystem cannot represent */
+        const int add = I->xac[t];
+        int mapped = add;
+        if (add >= 0 && I->xc[t] == 3) {
+            const int c = newc[add / na], a = newa[add % na];
+            if (c < 0 || a < 0) continue;
+            mapped = c * na2 + a;
+        } else if (add >= nc) {
+            if (newa[add - nc] < 0) continue;
+            mapped = nc2 + newa[add - nc];
+        } else if (add >= 0) {
+            if (newc[add] < 0) {
+                if (I->xr[t] == 0.0) goto out;
+                continue;
+            }
+            mapped = newc[add];
         }
         const int u = R.nx++;
         R.xm[u] = I->xm[t]; R.xc[u] = I->xc[t];
         R.xA[u] = MAP_C(I->xA[t]); R.xB[u] = MAP_C(I->xB[t]);
         R.xX[u] = MAP_A(I->xX[t]); R.xY[u] = MAP_A(I->xY[t]);
-        R.xac[u] = MAP_C(add);
+        R.xac[u] = mapped;
         R.xpp[u] = I->xpp[t]; R.xqp[u] = I->xqp[t]; R.xL[u] = I->xL[t]; R.xr[u] = I->xr[t];
     }
 #undef KEPT_C

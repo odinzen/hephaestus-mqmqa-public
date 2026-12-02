@@ -50,6 +50,7 @@ typedef struct {
     jmp_buf jb;
     char err[256];
     char lossy[256];    /* first source content read past without modeling */
+    int own_layout;     /* a .dat Hephaestus wrote, whose additional-anion field is known */
 } Lexer;
 
 /* Message buffers and parse flags are plain statics, not _Thread_local. Linked by lld
@@ -530,14 +531,31 @@ static void parse_subq_phase(Lexer *lx, Db *db, Phase *ph, const char *type)
         for (int i = 0; i < 4; ++i) mx->exp[i] = tok_int(lx);
         for (int i = 0; i < 12; ++i) mx->meta[i] = tok_dbl(lx);   /* not modeled; kept */
         {
-            /* additional (ternary) mixing constituents: a cation index is stored and
-             * evaluated (Poschmann Eq 25-26); an anion one is not supported. */
-            int addc = tok_int(lx);
-            int adda = tok_int(lx);
-            if (adda != 0) lex_fail(lx, "additional anion mixing constituent not supported");
+            /* The two integers before the coefficients name a cation and an anion, anions
+             * counted after the cations as in the term's own indices (0: none). On a Q or G
+             * term they are its additional constituent (Poschmann Eq 25-26; an anion is the
+             * last term of MQM Part IV eq 46). On an R term both or neither are given: the
+             * pure quadruplet whose fraction carries exp[0] (Part IV eq 49), or a constant. */
+            const int addc = tok_int(lx), adda = tok_int(lx);
             if (addc < 0 || addc > ph->n_cat)
                 lex_fail(lx, "additional cation mixing constituent out of range");
+            if (adda != 0 && (adda <= ph->n_cat || adda > ph->n_cat + ph->n_an))
+                lex_fail(lx, "additional anion mixing constituent is not an anion of the phase "
+                             "(anions are numbered after the cations)");
+            if (mx->code == 'R' && (addc == 0) != (adda == 0))
+                lex_fail(lx, "a reciprocal (R) term names a cation without an anion, or the reverse");
+            if (mx->code != 'R' && addc != 0 && adda != 0)
+                lex_fail(lx, "an excess term names both an additional cation and an additional anion");
+            /* No published file pairs this field with a printed additional-anion term, and in
+             * one FactSage-format file it is nonzero on a term with no sulfur at all, so outside
+             * Hephaestus's own files its meaning is unknown (validation/chi_weight/
+             * RECIPROCAL_TERMS.md). */
+            if (mx->code != 'R' && adda != 0 && !lx->own_layout)
+                lex_fail(lx, "an excess term carries a second integer before its coefficients; it is "
+                             "read as an additional anion only in files Hephaestus wrote, and its "
+                             "meaning in other files is not documented");
             mx->add_cat = addc - 1;                       /* 0 -> -1 = none */
+            mx->add_an = adda ? adda - 1 - ph->n_cat : -1;
         }
         mx->coeff = xalloc(lx, (size_t)db->n_excess * sizeof(double));
         for (int i = 0; i < db->n_excess; ++i) mx->coeff[i] = tok_dbl(lx);
@@ -1608,6 +1626,7 @@ static Db *read_from_text(char *text_owned)
     lx.buf = text_owned;
     lx.line = 1;
     lx.err[0] = '\0';
+    lx.own_layout = strstr(title, "Converted to ChemSage .dat by Hephaestus") != NULL;
 
     /* Skip the first line (system title / provenance), as the format's data
      * begins on line 2. */
@@ -1918,12 +1937,19 @@ void mqmqa_ph_mqmx_L(const mqmqa_db *db, int p, double T, double *L)
     for (int k = 0; k < ph->n_mqmx; ++k) L[k] = excess_coeff_gibbs(d, ph->mqmx[k].coeff, T);
 }
 
+int mqmqa_mqmx_extra(int code, int n_cat, int n_an, int add_cat, int add_an)
+{
+    if (code == 'R') return add_cat >= 0 && add_an >= 0 ? add_cat * n_an + add_an : -1;
+    return add_an >= 0 ? n_cat + add_an : add_cat;
+}
+
 void mqmqa_ph_mqmx_ternary(const mqmqa_db *db, int p, double *r_exp, int *add_cat)
 {
     const Phase *ph = &((const Db *)db)->phases[p];
     for (int k = 0; k < ph->n_mqmx; ++k) {
-        r_exp[k] = (double)ph->mqmx[k].exp[2];
-        add_cat[k] = ph->mqmx[k].add_cat;
+        const Mqmx *mx = &ph->mqmx[k];
+        r_exp[k] = (double)mx->exp[2];
+        add_cat[k] = mqmqa_mqmx_extra(mx->code, ph->n_cat, ph->n_an, mx->add_cat, mx->add_an);
     }
 }
 
@@ -1943,21 +1969,26 @@ const char *mqmqa_ph_excess_unsupported(const mqmqa_db *db, int p)
     }
     for (int k = 0; k < ph->n_mqmx; ++k) {
         const Mqmx *mx = &ph->mqmx[k];
-        const int code = (mx->code == 'Q') ? 0 : (mx->code == 'G') ? 1 : -1;
+        const int code = (mx->code == 'Q') ? 0 : (mx->code == 'G') ? 1 : (mx->code == 'R') ? 3 : -1;
         const mqmqa_xs_status st = mqmqa_excess_term_status(
             ph->n_cat, ph->n_an, mx->mix, code, mx->A, mx->B, mx->X, mx->Y,
-            (double)mx->exp[2], mx->add_cat, ph->cat_group, ph->an_group);
+            (double)mx->exp[0], (double)mx->exp[1], (double)mx->exp[2],
+            mqmqa_mqmx_extra(mx->code, ph->n_cat, ph->n_an, mx->add_cat, mx->add_an),
+            ph->cat_group, ph->an_group);
         if (st == XS_OK) continue;
         const char *a = mx->mix == 1 ? ph->an_name[mx->X] : ph->cat_name[mx->A];
         const char *b = mx->mix == 1 ? ph->an_name[mx->Y] : ph->cat_name[mx->B];
         const char *why =
-            st == XS_CODE ? "uses an excess code other than Q or G, which is not supported" :
+            st == XS_CODE ? "uses an excess code other than Q, G or R, which is not supported" :
+            st == XS_RECIP ? "is a reciprocal (R) term of a form other than a constant or a "
+                             "power of one pure quadruplet's fraction, which is not supported" :
             st == XS_MIX ? "mixes two cations and two anions at once (reciprocal), which is "
                            "not supported" :
             st == XS_TERN_ANION ? "has an additional constituent on an anion-mixing term, "
                                   "which is not supported" :
             st == XS_TERN_R ? "has an additional-constituent exponent r other than 1, which "
                               "is supported only for r >= 1 in a phase with a single anion" :
+            st == XS_TERN_SAME ? "names its own anion as the additional anion" :
             mx->mix == 1 ? "mixes species that the file assigns to different chemical groups "
                            "in a phase with more than one cation; mixed chemical groups are "
                            "not supported there except in a G term without an additional "
@@ -3652,6 +3683,7 @@ static void tdb_build_q_phase(Tdb *tb, Db *db, TdbPhase *tp)
             /* the ternary exponent lives in exp[2] (see mqmqa_ph_mqmx_ternary) */
             x->exp[2] = (mq->exp_r >= 0) ? mq->exp_r : 0; x->exp[3] = 0;
             x->add_cat = -1;
+            x->add_an = -1;
             if (mq->exp_r >= 0 && mq->n_names >= 5) {
                 t = tdb_q_name_index(tp->con[0], ncat, mq->names[4]);
                 if (t < 0) tdb_fail(tb, "MQX ternary cation not in the phase");

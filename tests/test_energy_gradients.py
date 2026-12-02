@@ -21,6 +21,7 @@ SHIPPED = [ROOT / p for p in (
     "data/cao-al2o3-sio2/CaO-Al2O3-SiO2.dat",
     "data/cao-feo-mgo-sio2/CaO-FeO-MgO-SiO2-liquid.dat",
     "data/nacl-kcl-mgcl2/NaCl-KCl-MgCl2.dat",
+    "tests/fixtures/lambotte2011_full.dat",   # R terms + an additional anion (Lambotte and Chartrand 2011)
 )]
 # pycalphad's fixtures add the G code, anion mixing, reciprocal SUBQ and SUBG liquids
 FIXTURES = [Path(p) for p in U.pycalphad_fixtures([

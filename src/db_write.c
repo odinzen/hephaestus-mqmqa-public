@@ -601,6 +601,11 @@ static void tdb_q_phase(W *w, const Phase *ph, char (*qc)[NAME_MAX], char (*qa)[
                      ".dat holds it", who);
             return;
         }
+        if (x->add_an >= 0) {
+            wfail(w, "%s names an additional anion or a reciprocal pure quadruplet, which has "
+                     "no uTDB slot; .dat holds it", who);
+            return;
+        }
         if (x->exp[2] != 0 || x->add_cat >= 0) {
             OUT(" PARAMETER MQXT%c(%s,%s,%s:%s,%s;%d,%d,%d", x->code, ph->name, qc[x->A],
                 qc[x->B], qa[x->X], qa[x->Y], x->exp[0], x->exp[1], x->exp[2]);
@@ -1263,7 +1268,7 @@ static void dat_q_phase(W *w, const Phase *ph)
         for (int v = 0; v < 4; ++v) OUT("   %d", e[v]);
         OUT("\n");
         for (int v = 0; v < 12; ++v) OUT("   %s%s", tb_num(num, x->meta[v]), v == 5 ? "\n" : "");
-        OUT("\n   %d   0", x->add_cat + 1);
+        OUT("\n   %d   %d", x->add_cat + 1, x->add_an >= 0 ? x->add_an + 1 + ph->n_cat : 0);
         for (int i = 0; i < db->n_excess; ++i)
             OUT("%s   %s", i == 4 ? "\n" : "", tb_num(num, x->coeff[i]));
         OUT("\n");

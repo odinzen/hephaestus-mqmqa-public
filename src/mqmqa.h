@@ -93,12 +93,12 @@ MQMQA_API double mqmqa_ideal_entropy_binary(double x);
  *             sum over quadruplets q of  X[q] * n_a(q) * n_x(q) / (2 Z(a, q))
  *
  * where n_a(q) is how many of the quadruplet's two cation slots hold cation a
- * (0, 1, or 2), n_x(q) likewise for anion x, and Z(a, q) is the coordination
- * number of a in quadruplet q.
+ * (0, 1, or 2), n_x(q) likewise for anion x, and Z(a, q) is the reference
+ * coordination of pair a/x in quadruplet q, mqmqa_reference_z.
  *
  * Cations and anions are referred to by integer index. Quadruplet q holds cation
  * indices (quad_ca[q], quad_cb[q]) and anion indices (quad_ax[q], quad_ay[q]).
- * Z is a row-major [n_pairs][n_quads] table: Z[p*n_quads + q] = Z(pair_c[p], q).
+ * Z is a row-major [n_pairs][n_quads] table: Z[p*n_quads + q] = Z(pair p, q).
  */
 MQMQA_API double mqmqa_reference_energy(
     int n_quads,
@@ -144,11 +144,13 @@ MQMQA_API void mqmqa_ideal_mixing_gradient(
 /* MQMQA excess energy for a set of MQMX interaction parameters, J per mole of
  * quadruplets (Poschmann eqs 19,20,24 mixing term, eq 17 assembly). Handles the Q
  * code (Xi, any exponents) and the G code (Chi, any exponents) for cation and anion
- * mixing, with their chemical-group interpolation, and an additional (ternary) cation
- * with exponent r >= 1. Unsupported cases return NaN rather than a wrong number:
- * Bragg-Williams B/H, reciprocal R, reciprocal mixing, an additional anion, and, where
- * the other sublattice holds more than one species, r > 1 and the group interpolation
- * of a Q term or of a term with an additional cation.
+ * mixing, with their chemical-group interpolation, an additional (ternary) cation
+ * with exponent r >= 1, an additional anion on a cation-mixing term with r = 1 (MQM
+ * Part IV eq 46, last term), and the R code (Part IV eqs 37 and 49: a constant, or a
+ * power of one pure quadruplet's fraction). Unsupported cases return NaN rather than a
+ * wrong number: Bragg-Williams B/H, other R forms, reciprocal Q/G mixing, an addition to
+ * an anion-mixing term, and, where the other sublattice holds more than one species,
+ * r > 1 and the group interpolation of a Q term or of a term with an additional cation.
  *
  * soln_type is 0 for SUBG, 1 for SUBQ, as in mqmqa_ideal_mixing_energy; in a SUBQ
  * phase whose other sublattice holds more than one species the G-code Chi variables
@@ -159,9 +161,13 @@ MQMQA_API void mqmqa_ideal_mixing_gradient(
  * one group.
  *
  * Per parameter k: par_mix 0 = cation mixing (A != B, X = Y), 1 = anion mixing
- * (A = B, X != Y). par_code 0 = Q, 1 = G. par_A,par_B cations; par_X,par_Y anions;
- * par_p,par_q exponents; par_L interaction coefficient at T. Za..Zy are the
- * per-quadruplet slot coordination numbers, as in mqmqa_ideal_mixing_energy. */
+ * (A = B, X != Y), -1 = reciprocal (an R term). par_code 0 = Q, 1 = G, 3 = R.
+ * par_A,par_B cations; par_X,par_Y anions; par_p,par_q exponents; par_L interaction
+ * coefficient at T. par_r the additional constituent's exponent. par_addcat -1 for none;
+ * on a Q or G term the additional cation (0..n_cat-1) or n_cat plus the additional anion;
+ * on an R term c * n_an + a for the pure quadruplet c2/a2 whose fraction carries par_p.
+ * Za..Zy are the per-quadruplet slot coordination numbers, as in
+ * mqmqa_ideal_mixing_energy. */
 MQMQA_API double mqmqa_excess_energy(
     int n_cat, int n_an, int n_quads,
     const int *quad_ca, const int *quad_cb,
@@ -199,6 +205,20 @@ MQMQA_API void mqmqa_excess_gradient(
  * four slot coordinations [A,B,X,Y] per entry. q_cat/q_an are absolute charges. */
 MQMQA_API double mqmqa_coordination(
     int sp_is_cation, int sp_idx,
+    int A, int B, int X, int Y,
+    int n_cat, int n_an,
+    const double *q_cat, const double *q_an,
+    int n_mqmz,
+    const int *mz_A, const int *mz_B, const int *mz_X, const int *mz_Y,
+    const double *mz_Z);
+
+/* Reference coordination of pair a/x (pair_cat, pair_an) in quadruplet A,B,X,Y, the Z of
+ * mqmqa_reference_energy's table. It makes the quadruplet's standard energy that of MQM Part IV
+ * (Pelton 2001 eqs 33, 35, 37), the pure quadruplets mixed at the quadruplet's own composition.
+ * With one anion it is Z of a. 1 when the pair is not in the quadruplet. Arguments past the
+ * quadruplet as mqmqa_coordination. */
+MQMQA_API double mqmqa_reference_z(
+    int pair_cat, int pair_an,
     int A, int B, int X, int Y,
     int n_cat, int n_an,
     const double *q_cat, const double *q_an,

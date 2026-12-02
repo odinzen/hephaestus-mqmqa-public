@@ -30,6 +30,18 @@ def _element(name):
     return re.match(r"[A-Z]+", name).group(0)
 
 
+def _restrict_extra(e, code, n_cat, n_an, cat_new, an_new):
+    """A term's extra index (mqmqa.h, mqmqa_excess_energy) in the subsystem, None if its ion is dropped."""
+    if e < 0:
+        return e
+    if code == 3:                              # R: the pure quadruplet c2/a2
+        c, a = divmod(e, n_an)
+        return cat_new[c] * len(an_new) + an_new[a] if c in cat_new and a in an_new else None
+    if e >= n_cat:                             # an additional anion
+        return len(cat_new) + an_new[e - n_cat] if e - n_cat in an_new else None
+    return cat_new.get(e)
+
+
 def build_inputs(db, phase, T, components=None):
     """Assemble everything the energy routines need for one phase at temperature T.
 
@@ -93,9 +105,10 @@ def build_inputs(db, phase, T, components=None):
             pcat.append(cat_new[c]); pan.append(an_new[a])
             pG.append(g); pstoich.append(s); pzeta.append(z)
     Ztab = []
-    for pc in pcat:
+    for pc, pa in zip(pcat, pan):
         for A, B, X, Y in quads:
-            Ztab.append(Z(1, pc, A, B, X, Y) if pc in (A, B) else 1.0)
+            Ztab.append(mqmqa.reference_z(pc, pa, A, B, X, Y, ncat, nan, q_cat, q_an,
+                                          mzA, mzB, mzX, mzY, mzZ))
     zeta = [0.0] * (ncat * nan)
     for c, a, z in zip(pcat, pan, pzeta):
         zeta[c * nan + a] = z
@@ -106,12 +119,13 @@ def build_inputs(db, phase, T, components=None):
     for i in range(len(mx["A"])):
         A, B, X, Y = mx["A"][i], mx["B"][i], mx["X"][i], mx["Y"][i]
         if A in cat_new and B in cat_new and X in an_new and Y in an_new:
-            m = mx.get("addcat", [-1] * len(mx["A"]))[i]
-            if m >= 0 and m not in cat_new:
-                continue    # ternary constituent absent -> its pair fraction is 0 -> term is 0
+            m = _restrict_extra(mx.get("addcat", [-1] * len(mx["A"]))[i], mx["code"][i],
+                                len(db.cations(phase)), len(db.anions(phase)), cat_new, an_new)
+            if m is None:
+                continue    # the term's extra ion is absent, so the term is 0
             ex["A"].append(cat_new[A]); ex["B"].append(cat_new[B])
             ex["X"].append(an_new[X]); ex["Y"].append(an_new[Y])
-            ex["addcat"].append(cat_new[m] if m >= 0 else -1)
+            ex["addcat"].append(m)
             ex["r"].append(mx.get("r", [0.0] * len(mx["A"]))[i])
             for k in ("mix", "code", "p", "q", "L"):
                 ex[k].append(mx[k][i])

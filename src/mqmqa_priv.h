@@ -8,10 +8,12 @@
  * names the phase (mqmqa_ph_excess_unsupported). */
 typedef enum {
     XS_OK = 0,
-    XS_CODE,          /* excess code other than Q or G (Bragg-Williams B/H, reciprocal R) */
+    XS_CODE,          /* excess code other than Q, G or R (Bragg-Williams B/H) */
+    XS_RECIP,         /* R term other than a constant or one pure quadruplet's power */
     XS_MIX,           /* reciprocal mixing: two cations and two anions in one term */
     XS_TERN_ANION,    /* additional constituent on an anion-mixing term */
     XS_TERN_R,        /* additional-constituent exponent r other than 1 */
+    XS_TERN_SAME,     /* additional anion that is the term's own anion */
     XS_GROUPS         /* needs the mixed chemical-group (nu/gamma) interpolation */
 } mqmqa_xs_status;
 
@@ -19,8 +21,12 @@ typedef enum {
  * that sublattice is in one chemical group. */
 mqmqa_xs_status mqmqa_excess_term_status(int n_cat, int n_an, int mix, int code,
                                          int A, int B, int X, int Y,
-                                         double r, int addcat,
+                                         double p, double q, double r, int addcat,
                                          const int *cat_group, const int *an_group);
+
+/* A term's extra index as the energy routines take it (mqmqa.h, mqmqa_excess_energy):
+ * code is the file's letter. */
+int mqmqa_mqmx_extra(int code, int n_cat, int n_an, int add_cat, int add_an);
 
 /* The gas-constant mode changed: databases whose expressions reference R are re-read
  * with the value R now takes (cs_dat.c). */

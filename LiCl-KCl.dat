@@ -1,4 +1,4 @@
- System LiCl-KCl  open oxide-slag database v0.1 (provenance: TKV/Barin endmembers + eutectic from the pyroprocessing literature; see PROVENANCE.md)
+ System LiCl-KCl  open molten-salt database v0.1 (provenance: TKV/Barin endmembers + eutectic from the pyroprocessing literature; see PROVENANCE.md)
     3    2    0    3    5
  Li                       K                        Cl                      
    6.94   39.098   35.453

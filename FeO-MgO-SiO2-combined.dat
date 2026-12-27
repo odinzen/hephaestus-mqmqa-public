@@ -1,4 +1,4 @@
- System FeO-MgO-SiO2 combined liquid+olivine+opx+oxides (validation .dat for pycalphad end-to-end; provenance PROVENANCE.md)
+ System FeO-MgO-SiO2 combined liquid + olivine + opx + magnesiowustite + cristobalite (iron saturated; provenance data/feo-mgo-sio2/PROVENANCE.md)
     4    5    0    6    2    4    2    5
  Fe                       Mg                       Si                      
  O                       

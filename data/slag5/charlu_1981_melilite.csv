@@ -1,0 +1,17 @@
+# Charlu, Newton & Kleppa 1981, Geochim. Cosmochim. Acta 45, 1609, Table 2: enthalpy of solution of
+# synthetic gehlenite-akermanite melilites in molten Pb2B2O5 at 970 K, kcal per gram formula weight.
+# Typed from the page image (220 dpi) and checked against the PDF text layer: all 76 numbers agree,
+# and the means of the runs reproduce the printed averages. synthesis: ss = solid-state sintering,
+# gl = crystallized from glass, both at 1300 C.
+x_gehlenite,synthesis,runs_kcal,avg_kcal,sd_kcal
+0.0,gl,14.90 15.03 15.10 15.06,15.02,0.08
+0.1,ss,14.07 14.15 13.78 13.96,13.99,0.14
+0.1,gl,14.06 14.08 13.98,14.04,0.04
+0.3,ss,12.94 12.84 12.74 12.79 12.97 13.11 13.11,12.93,0.14
+0.3,gl,13.03 12.99 12.58 12.73 12.47 13.03 13.20 12.90 12.63,12.84,0.23
+0.5,ss,12.21 11.92 11.68,11.93,0.22
+0.5,gl,12.29 11.64 11.75,11.89,0.28
+0.7,ss,11.46 11.51 11.12,11.36,0.17
+0.7,gl,11.23 11.24 11.62 11.52,11.40,0.17
+0.9,ss,11.10 11.08 11.26 11.19 10.96 10.91 10.29,10.97,0.32
+1.0,ss,10.32 10.69 10.40 10.43 10.24 10.28 10.48,10.41,0.15

@@ -56,7 +56,7 @@ def build(terms=(), out=None):
     # charge-proportional Z could not reproduce the eutectic COMPOSITION at any excess
     # (x_KCl pinned near 0.458 vs measured 0.415) - see PROVENANCE.md.
     lines = dbbuild.write_dat(spec, anion_sym="Cl", anion_charge=1.0,
-                              z_per_charge=6.0).splitlines()
+                              z_per_charge=6.0, family="molten-salt").splitlines()
     lines[1] = "    3    1    2    2"      # 3 elements, 1 solution (2 cations), 2 stoich solids
     for name, (comp, _x) in SOLIDS.items():
         lines += _stoich_block(name, comp)
@@ -66,4 +66,6 @@ def build(terms=(), out=None):
 
 
 if __name__ == "__main__":
-    print("wrote", build())
+    # build() alone writes an ideal liquid. The shipped file carries the fitted excess.
+    import v01_fit
+    print("wrote", build(v01_fit.terms_from(v01_fit.STORED)))

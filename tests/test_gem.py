@@ -165,6 +165,9 @@ def test_default_grid_retries_when_it_does_not_finish():
 
 
 CFMS =ROOT / "data" / "cao-feo-mgo-sio2" / "CaO-FeO-MgO-SiO2-combined.dat"
+# The 2026-11-30 file, before the CaO-FeO-SiO2 terms and the Ca-Mg silicates, for the solver cases
+# found on it that those changes moved away (each test says what moved).
+CFMS_1130 = ROOT / "tests" / "fixtures" / "CaO-FeO-MgO-SiO2-combined_2026-11-30.dat"
 
 
 @pytest.mark.parametrize("T,cat", [
@@ -200,7 +203,9 @@ def test_four_oxide_lp_does_not_reenter_a_basic_column():
     conds = {v.T: 1773, v.P: 101325, v.N: 1}
     conds.update({v.X(el): n / tot for el, n in amt.items() if el != "CA"})
     eq = equilibrium(pdb, sorted(amt), list(pdb.phases), conds)
-    assert r.phases() == sorted(set(p for p in eq.Phase.values.ravel() if p))
+    # pycalphad can leave a pure-element phase at 1e-9 mol beside the liquid
+    held = [p for p, n in zip(eq.Phase.values.ravel(), eq.NP.values.ravel()) if p and n > 1e-6]
+    assert r.phases() == sorted(set(held))
     assert r.G == pytest.approx(float(eq.GM.squeeze()), abs=0.01)
 
 
@@ -263,12 +268,13 @@ def test_four_oxide_assemblage_below_pycalphad_is_real():
     here. Liquid + olivine + clinopyroxene is 56 J/mol lower, and pycalphad's own energies of
     those three sets, each computed at the composition the engine reports, add up to the
     engine's total."""
+    # On the 2026-11-30 file: with akermanite in the shipped file both codes find it here.
     cat = {"CA": .2, "FE": .05, "MG": .35, "SI": .4}
     T = 1573
     amt = _cfms_amounts(cat)
     tot = sum(amt.values())
-    r = gem.equilibrium(mqmqa.Database.read(CFMS), T, amt)
-    pdb = Database(str(CFMS))
+    r = gem.equilibrium(mqmqa.Database.read(CFMS_1130), T, amt)
+    pdb = Database(str(CFMS_1130))
     conds = {v.T: T, v.P: 101325, v.N: 1}
     conds.update({v.X(el): n / tot for el, n in amt.items() if el != "CA"})
     g_pyc = float(equilibrium(pdb, sorted(amt), list(pdb.phases), conds).GM.squeeze())
@@ -288,7 +294,7 @@ def test_liquid_drives_out_the_assemblage_pycalphad_reports():
     """Holding out the liquid and clinopyroxene leaves pycalphad's olivine + wollastonite;
     against its potentials the liquid lies hundreds of J/mol below the plane."""
     cat = {"CA": .2, "FE": .05, "MG": .35, "SI": .4}
-    db = mqmqa.Database.read(CFMS)
+    db = mqmqa.Database.read(CFMS_1130)       # the shipped file crystallizes akermanite here
     liq = next(n for n in db.phase_names if "LIQUID" in n)
     amt = _cfms_amounts(cat)
     full = gem.equilibrium(db, 1573, amt)
@@ -296,7 +302,7 @@ def test_liquid_drives_out_the_assemblage_pycalphad_reports():
     assert held.phases() == ["OLIVINE", "WOLLASTONITE"]
     # 56.37 J/mol until 2026-11-26, when the CaO-FeO and CaO-MgO edges became their own
     # assessments (data/cao-feo-mgo-sio2/PROVENANCE.md); 64.67 until the 2026-11-28 refits on
-    # the uncorrected FeO(l) (data/slag5/ENDMEMBER_RULE.md)
+    # the uncorrected FeO(l) (data/slag5/ENDMEMBER_RULE.md); 53.03 on the frozen 2026-11-30 file
     assert held.G - full.G == pytest.approx(53.03, abs=0.01)
     assert gem.driving_force(db, liq, 1573, held.mu)[0].df < -500.0
     assert gem.driving_force(db, liq, 1573, full.mu)[0].df > -0.01
@@ -386,14 +392,17 @@ def test_silica_rich_second_liquid_is_found():
     cation sublattice. That minimum is pinned against a corner of the quadruplet space; with
     only centre, corner-push and random-walk starts the search missed it and reported liquid +
     cristobalite 24 J/mol higher."""
+    # On the 2026-11-30 file. The 2026-12-01 CaO-FeO-SiO2 terms move this liquid to 93% Si, off
+    # the corner (engine and pycalphad agree there too).
+    dat = CFMS_1130
     cat = {"CA": 0.95 * 4 / 60, "FE": 0.05, "MG": 0.95 - 0.95 * 54 / 60, "SI": 0.95 * 50 / 60}
     amt = dict(cat, O=cat["CA"] + cat["FE"] + cat["MG"] + 2 * cat["SI"])
     tot = sum(amt.values())
     T = 1990.15
-    db = mqmqa.Database.read(CFMS)
+    db = mqmqa.Database.read(dat)
     r = gem.equilibrium(db, T, amt)
     liq = next(n for n in db.phase_names if "LIQUID" in n)
-    pdb = Database(str(CFMS))
+    pdb = Database(str(dat))
     conds = {v.T: T, v.P: 101325, v.N: 1}
     conds.update({v.X(el): n / tot for el, n in amt.items() if el != "O"})
     eq = equilibrium(pdb, sorted(amt), [liq], conds)

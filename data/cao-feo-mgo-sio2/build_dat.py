@@ -100,12 +100,26 @@ def cms_excess(vals=None):
     return [t for t in (q([1, 4, 5, 5], 3, casi_mg), q([3, 4, 5, 5], 1, mgsi_ca)) if any(t["coeffs"])]
 
 
+# CaO-FeO-SiO2 ternary-level terms (Poschmann r = 1, a + bT in J), assessed by
+# data/cao-feo-sio2/assessment/RULE.md on Elliott's 1955 FetO activities at 1873 K: Ca-Fe with Si,
+# Ca-Si with Fe, Fe-Si with Ca. Zero terms are not written. Fe-Si with Ca did not earn its place.
+CFS_TERNARY = ((-197274.7, 0.0), (35261.8, 0.0), (0.0, 0.0))
+
+
+def cfs_excess(vals=None):
+    cafe_si, casi_fe, fesi_ca = CFS_TERNARY if vals is None else vals
+    q = lambda li, add, ab: dict(code="Q", li=li, exp=[0, 0, 1, 0],
+                                 coeffs=[ab[0], ab[1], 0, 0, 0, 0], add=add)
+    return [t for t in (q([1, 2, 5, 5], 4, cafe_si), q([1, 4, 5, 5], 2, casi_fe),
+                        q([2, 4, 5, 5], 1, fesi_ca)) if any(t["coeffs"])]
+
+
 EXCESS = (EX_CAO_SIO2
           + [_remap(t, _M) for t in _fms.EX_FEO_SIO2]
           + [_remap(t, _M) for t in _fms.EX_MGO_SIO2]
           + [_remap(t, _M) for t in _fms.ternary_excess()]
           + EX_CAO_FEO + EX_CAO_MGO
-          + cms_excess())
+          + cms_excess() + cfs_excess())
 
 
 def _fmt(x):
@@ -147,7 +161,7 @@ def _subset(excess, cations):
     return out
 
 
-def build(excess=EXCESS, version="v0.3", cations=CATIONS):
+def build(excess=EXCESS, version="v0.4", cations=CATIONS):
     """The liquid .dat; `cations` picks a sub-system (a face of the quaternary)."""
     assert set(cations) <= set(CATIONS) and "Si" in cations
     cations = [c for c in CATIONS if c in cations]

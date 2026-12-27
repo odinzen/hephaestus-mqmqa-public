@@ -1,0 +1,354 @@
+{
+ "sealed": "Published FactSage-calculated values for the targets in conditions.json (chi_weight). Do not open until the predictions are committed.",
+ "paper": "Lambotte and Chartrand, J. Chem. Thermodyn. 43 (2011) 1678-1699, doi 10.1016/j.jct.2011.05.038",
+ "values_as_printed": "Tabulated values are strings exactly as printed. Digitized values are numbers read from the embedded figure rasters (pixel columns at the stated x, axes calibrated on the plot frame).",
+ "digitization_check": "Frame calibration reproduces tabulated lines in the same figures: Fig. 12 invariant line read 1189.7 K (Table 2: 1189.3), Fig. 14 lines read 1073.4 and 980.3 K (Table 2: 1072.9; Table 1 Na2Si2O5 beta/gamma Cp breakpoint 980 K), Fig. 12 x = 1 read 1363.2 K (Table 2: 1362.2), Fig. 14 x = 1 read 1147.2 K (Table 2: 1147.1).",
+ "entries": [
+  {
+   "id": "L01",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1405.0"
+  },
+  {
+   "id": "L02",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1996.0"
+  },
+  {
+   "id": "L03",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1173.2",
+   "composition": "0.1325",
+   "composition_basis": "mole fraction SiO2 (footnote a)"
+  },
+  {
+   "id": "L04",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1245.2"
+  },
+  {
+   "id": "L05",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1049.0",
+   "composition": "0.2226",
+   "composition_basis": "mole fraction SiO2 (footnote a)"
+  },
+  {
+   "id": "L06",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1381.7"
+  },
+  {
+   "id": "L07",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1335.0",
+   "composition": "0.3732",
+   "composition_basis": "mole fraction SiO2 (footnote a)"
+  },
+  {
+   "id": "L08",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1373.3"
+  },
+  {
+   "id": "L09",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1297.0",
+   "composition": "0.4431",
+   "composition_basis": "mole fraction SiO2 (footnote a)"
+  },
+  {
+   "id": "L10",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1362.2"
+  },
+  {
+   "id": "L11",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1124.8",
+   "composition": "0.6343",
+   "composition_basis": "mole fraction SiO2 (footnote a)"
+  },
+  {
+   "id": "L12",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1147.1"
+  },
+  {
+   "id": "L13",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1070.8"
+  },
+  {
+   "id": "L14",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1065.8",
+   "composition": "0.7491",
+   "composition_basis": "mole fraction SiO2 (footnote a)"
+  },
+  {
+   "id": "L15",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1269.0"
+  },
+  {
+   "id": "L16",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "178.0"
+  },
+  {
+   "id": "L17",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "968.1",
+   "composition": "0.2450",
+   "composition_basis": "mole fraction SiF4 (footnote a)"
+  },
+  {
+   "id": "L18",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1189.2"
+  },
+  {
+   "id": "L19",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1189.3",
+   "composition": "0.4504",
+   "composition_basis": "mole fraction Na2SiO3 in the NaF-Na2SiO3 section (footnote b)"
+  },
+  {
+   "id": "L20",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1072.9",
+   "composition": "0.7075",
+   "composition_basis": "mole fraction Na2Si2O5 in the NaF-Na2Si2O5 section (footnote b)"
+  },
+  {
+   "id": "L21",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1052.6",
+   "composition": [
+    "0.1202",
+    "0.3297",
+    "0.5501"
+   ],
+   "composition_basis": "mole fractions NaF, Na2O, SiO2 (footnote c)"
+  },
+  {
+   "id": "L22",
+   "source": "Table 2, Calculated columns (page 1696)",
+   "digitized": false,
+   "T_K": "1027.8",
+   "composition": [
+    "0.0685",
+    "0.1987",
+    "0.5801"
+   ],
+   "composition_basis": "mole fractions NaF, Na2O, SiO2 (footnote c)"
+  },
+  {
+   "id": "L23",
+   "source": "Section 4.3 text, page 1685",
+   "digitized": false,
+   "value": "60.3",
+   "unit": "kJ/mol"
+  },
+  {
+   "id": "L24",
+   "source": "Section 4.3 text, page 1685",
+   "digitized": false,
+   "value": "38.3",
+   "unit": "kJ/mol"
+  },
+  {
+   "id": "L25",
+   "source": "Section 5 text, page 1691",
+   "digitized": false,
+   "value": "47.42",
+   "unit": "kJ/mol"
+  },
+  {
+   "id": "L26",
+   "source": "Section 5 text, page 1691",
+   "digitized": false,
+   "T_K": "1130"
+  },
+  {
+   "id": "L27",
+   "source": "Section 6 text, page 1693",
+   "digitized": false,
+   "value": "0.3",
+   "unit": "Pa"
+  },
+  {
+   "id": "L28",
+   "source": "Section 6 text, page 1693",
+   "digitized": false,
+   "value": "2568.7",
+   "unit": "Pa"
+  },
+  {
+   "id": "L29",
+   "source": "Section 6 text, page 1693",
+   "digitized": false,
+   "value": "14771.2",
+   "unit": "Pa"
+  },
+  {
+   "id": "L30",
+   "source": "FIGURE 11, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.7,
+   "T_K": 1298.5,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L31",
+   "source": "FIGURE 11, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.9,
+   "T_K": 1352.8,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L32",
+   "source": "FIGURE 12, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.3,
+   "T_K": 1232.8,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L33",
+   "source": "FIGURE 12, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.65,
+   "T_K": 1238.7,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L34",
+   "source": "FIGURE 12, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.85,
+   "T_K": 1309.5,
+   "read_uncertainty_K": 3
+  },
+  {
+   "id": "L35",
+   "source": "FIGURE 13, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.3,
+   "T_K": 1236.9,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L36",
+   "source": "FIGURE 13, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.5,
+   "T_K": 1190.0,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L37",
+   "source": "FIGURE 13, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.9,
+   "T_K": 1175.3,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L38",
+   "source": "FIGURE 14, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.25,
+   "T_K": 1239.5,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L39",
+   "source": "FIGURE 14, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.36,
+   "T_K": 1217.8,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L40",
+   "source": "FIGURE 14, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.95,
+   "T_K": 1133.9,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L41",
+   "source": "FIGURE 15, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.3,
+   "T_K": 1220.7,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L42",
+   "source": "FIGURE 15, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.5,
+   "T_K": 1158.3,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L43",
+   "source": "FIGURE 15, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.9,
+   "T_K": 1101.5,
+   "read_uncertainty_K": 2
+  },
+  {
+   "id": "L44",
+   "source": "FIGURE 16, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.2,
+   "T_K": 1245.6,
+   "read_uncertainty_K": 4
+  },
+  {
+   "id": "L45",
+   "source": "FIGURE 16, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.6,
+   "T_K": 1360.9,
+   "read_uncertainty_K": 4
+  },
+  {
+   "id": "L46",
+   "source": "FIGURE 16, calculated liquidus",
+   "digitized": true,
+   "x_section": 0.8,
+   "T_K": 1501.1,
+   "read_uncertainty_K": 4
+  }
+ ]
+}

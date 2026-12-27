@@ -1,0 +1,10 @@
+# Taniguchi, Morita, Sano, ISIJ Int. 37 (1997) 956-961, doi:10.2355/isijinternational.37.956.
+# CaO-Al2O3-FeO melts equilibrated with Cu-Fe alloy under CO-CO2; gamma_FeO against stoichiometric
+# liquid FeO through the paper's Eq. (10). fig4 rows: Fig. 4 (p. 958), filled circles, base 48.2 CaO
+# 51.8 Al2O3 mass%, N_FeO on CaO + Al2O3 + FeO molecules, digitized by digitize.py
+# (calibration residual 0.00020). table5 row: Table 5 (p. 959) sample 401, CaF2 0, as printed.
+where,T_K,CaO_mass,Al2O3_mass,TFe_mass,N_FeO,a_FeO,gamma_FeO
+fig4,1673,48.2,51.8,,0.0123,0.0420,
+fig4,1673,48.2,51.8,,0.0377,0.1207,
+fig4,1673,48.2,51.8,,0.0494,0.1675,
+table5_401,1723,39.9,59.6,0.435,,,1.75

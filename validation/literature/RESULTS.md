@@ -56,3 +56,41 @@ another assemblage there; they count as misses.
 
 NaCl-KCl-MgCl2 (Wang 2021): solidus 8 K low against the measured onset (baseline 29 K high). The
 two Xu 2018 points are excluded (RULES.md).
+
+## Re-run of 1 December 2026 (not blind)
+
+The same rows on the databases of 1 December (`score_round1_2026-12-01.md`): the 26-29 November
+edge refits, the CaO-FeO-SiO2 terms of data/cao-feo-sio2 and akermanite, merwinite and monticellite
+in the CaO-FeO-MgO-SiO2 file. The values had been open since 16 November, so this is a comparison,
+not a test. To separate the CaO-FeO-SiO2 terms, that face was also computed on the file of
+30 November, which differs from the 1 December one only by those terms on this face.
+
+| Quantity | November | 1 December, no CaO-FeO-SiO2 terms | 1 December |
+|---|---|---|---|
+| CaO-FeO-SiO2 liquidus, 85 points, RMS (mean) | 79 K (+58) | 84 K (+64) | 89 K (+53) |
+| CaO-FeO-SiO2 solidus, 15 points | 48 K (-7) | 55 K (-28) | 85 K (-73) |
+| CaO-MgO-SiO2 invariant temperatures | 0 of 12 computed | | 5 computed, RMS 33 K (+1) |
+| CaO-MgO-SiO2 invariant liquid compositions | 0 of 36 | | 15 computed, RMS 0.016 mass fraction |
+| FeO-SiO2 mixing enthalpy, 25 points | 10.2 kJ/mol (-10.0) | | 3.0 kJ/mol (+2.9) |
+| CaO-Al2O3-SiO2 activity, 151 points (log10) | 0.28 (+0.13) | | 0.33 (+0.09) |
+| Primary phase as reported | 58% | 66% | 64% |
+
+The CaO-FeO-SiO2 terms, fitted to Elliott's FeO activities with SiO2 at most half the cations,
+move the liquidus by field (RMS without -> with the terms): Ca-Fe olivine 99 -> 94 K, wollastonite
+solid solution 104 -> 93 K, Ca2SiO4 40 -> 38 K (mean +34 -> +6 K), rankinite unchanged,
+pseudowollastonite 70 -> 80 K, tridymite 32 -> 103 K (mean -10 -> -52 K, worst -263 K). The
+silica-rich melts lie beyond the fitted region, where the Ca-Fe with Si term (-197 kJ) grows with
+silica and lowers the liquidus; the solidus along the CaSiO3-FeO side drops about 40 K at every
+point.
+
+CaO-MgO-SiO2 invariants of Ferguson and Merwin, now computed: L + akermanite + forsterite +
+diopside +25 K, L + pseudowollastonite + rankinite + akermanite +24 K, L + b-Ca2SiO4 + rankinite +
+akermanite +21 K, L + akermanite + forsterite + monticellite -3 K, L + periclase + forsterite +
+monticellite -61 K. Two count as misses: where Ferguson and Merwin name a-Ca2SiO4 with monticellite
+the file holds merwinite, which has the composition of that pair. Five rows name 5CaO.2MgO.6SiO2
+and stay not represented.
+
+The changes between 14 and 30 November (the middle column) move the liquidus from 79 to 84 K and
+the solidus from 48 to 55 K. The FeO-SiO2 and CaO-Al2O3-SiO2 rows are computed with the FeO-MgO-SiO2
+and CaO-Al2O3-SiO2 files, which the 1 December work does not touch, so their changes date from
+before it.

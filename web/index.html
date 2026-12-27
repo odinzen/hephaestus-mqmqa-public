@@ -435,6 +435,8 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
       <button class="filebtn ghost" id="example-cao-feo" type="button" data-shipped="CaO-FeO.dat">Load CaO-FeO (iron saturated)</button>
       <button class="filebtn ghost" id="example-fe-o" type="button" data-shipped="Fe-O.dat">Load Fe-O (with ferric iron)</button>
       <button class="filebtn ghost" id="example-cao-mgo" type="button" data-shipped="CaO-MgO.dat">Load CaO-MgO</button>
+      <button class="filebtn ghost" id="example-cao-feo-mgo-sio2" type="button" data-shipped="CaO-FeO-MgO-SiO2-combined.dat">Load CaO-FeO-MgO-SiO2</button>
+      <button class="filebtn ghost" id="example-slag5" type="button" data-shipped="CaO-FeO-MgO-Al2O3-SiO2.dat">Load CaO-FeO-MgO-Al2O3-SiO2 (iron saturated)</button>
       <button class="filebtn ghost" id="example-nacl-kcl" type="button" data-shipped="NaCl-KCl.dat">Load NaCl-KCl</button>
       <button class="filebtn ghost" id="example-kcl-mgcl2" type="button" data-shipped="KCl-MgCl2.dat">Load KCl-MgCl2</button>
       <button class="filebtn ghost" id="example-nacl-mgcl2" type="button" data-shipped="NaCl-MgCl2.dat">Load NaCl-MgCl2</button>
@@ -539,6 +541,11 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
       <div id="eqout" class="hidden" style="margin-top:1rem">
         <p id="eqphases" style="font-size:1.05rem;margin:0 0 .4rem"></p>
         <p id="eqphases-note" class="muted" style="margin:0 0 1rem"></p>
+        <div id="eqexact" hidden style="margin:0 0 1rem">
+          <button id="eqexact-run" type="button">Compute this exact composition (several minutes)</button>
+          <button id="eqexact-stop" type="button" class="ghost" hidden>Stop</button>
+          <p id="eqexact-msg" class="muted" style="margin:.4rem 0 0"></p>
+        </div>
         <h3 style="font-size:.95rem;margin:.6rem 0 .4rem">The liquid itself</h3>
         <p class="muted" style="margin:0 0 .6rem">The Gibbs energy and short range order of a liquid
           of this overall composition, from the MQMQA model. Where solids are present above, this
@@ -965,7 +972,7 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
 <script src="./tips.js"></script>
 <script src="./references.js"></script>
 <script src="./refs.js"></script>
-<script src="./hephaestus.js?v=0d49ce36ce80"></script>
+<script src="./hephaestus.js?v=10abeb2a74ad"></script>
 <script src="./calc_core.js"></script>
 <script src="./calc_pool.js"></script>
 <script src="./svg_export.js"></script>
@@ -1123,6 +1130,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
 Hephaestus().then(M => {
   api = makeApi(M);
+  window._startRMode = api.RMode(); window._startChi = api.chiMode ? api.chiMode() : null;
   if (window._bldRedraw) window._bldRedraw();   // drawn before the engine loaded
   // the library window opens a shelf dataset in a fresh tab as index.html#orchid=<file>
   const m = /^#orchid=(.+)$/.exec(location.hash);
@@ -1692,25 +1700,145 @@ function meltPhases(target, T){
   return null;
 }
 
-function showMeltPhases(target, T){
+function showMeltPhases(target, T, rows){
   const p=document.getElementById('eqphases'), note=document.getElementById('eqphases-note');
   let r=null, err='';
   try{ r=meltPhases(target, T); }catch(e){ err=e.message; }
+  const nCats=pdVary.filter(v=>v.isCat && (target[v.sym]||0)>1e-12).length;
+  if(!r && !err && nCats>=3 && pdCommon.length===1){ showManyPhases(target, T, rows||[]); return; }
+  hideExactSolve();
   if(!r){
     p.textContent='Phases present: not calculated for this selection.';
     note.textContent=(err?'The phase calculation failed ('+err+'). ':'')
-      +'Phase amounts are calculated for two or three end members of a melt with one anion. '
+      +'Phase amounts are calculated for a melt with one anion. '
       +'For other selections use the phase diagram cards below.';
     return;
   }
-  const ph=r.phases.filter(x=>x.f>5e-4).sort((a,b)=>b.f-a.f);
-  const liquid=ph.some(x=>/liquid/i.test(x.name));
-  const pct=f=>100*f<0.5 ? '<1' : (100*f).toFixed(0);
-  const list=ph.map(x=>phaseNice(x.name)+' '+pct(x.f)+' '+r.unit).join('  +  ');
-  window.setT(p, 'At '+window.tTok(T)+': '+(ph.length===1&&liquid ? 'fully liquid.'
-    : !liquid ? 'fully solid, '+list+'.' : list+'.'));
+  window.setT(p, phaseSentence(r.phases, r.unit, T));
   note.textContent='Amounts in '+r.unit+' '+r.basis+', by the lever rule on the same lower convex hull '
     +'the phase diagrams use.';
+}
+
+// The phases-present sentence shared by the hull, the precomputed table and the exact solve.
+function phaseSentence(phases, unit, T){
+  const ph=phases.filter(x=>x.f>5e-4).sort((a,b)=>b.f-a.f);
+  const nLiq=ph.filter(x=>/liquid/i.test(x.name)).length;
+  const pct=f=>100*f<0.5 ? '<1' : (100*f).toFixed(0);
+  const list=ph.map(x=>phaseNice(x.name)+' '+pct(x.f)+' '+unit).join('  +  ');
+  return 'At '+window.tTok(T)+': '+(ph.length===1&&nLiq ? 'fully liquid.'
+    : !nLiq ? 'fully solid, '+list+'.' : list+'.')
+    +(nLiq>1 ? ' The liquid has split into '+nLiq+' liquids.' : '');
+}
+
+// Four or more components. The general solver (src/gem.c) takes minutes per point, so the
+// shipped five-oxide and CaO-FeO-MgO-SiO2 files come with a precomputed grid
+// (scripts/precompute_melt.py, web/precomputed/); the answer shown is the nearest grid point,
+// and an exact solve of the entry runs in a worker, one at a time, only when asked for.
+const _pre = {};
+async function precomputedFor(name, text){
+  if(!name) return null;
+  const file='precomputed/'+name.replace(/\.dat$/i,'')+'.json';
+  if(!(file in _pre)){
+    _pre[file]=fetch(file).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  }
+  const t=await _pre[file];
+  if(!t) return null;
+  const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text.replace(/\r\n/g,'\n')));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return hex===t.sha256 ? t : null;   // a renamed or edited file gets no table
+}
+
+function engineSettings(){
+  let declaredR=null;
+  if(api.dbROwnSrc(db)===3) for(const c of [1,2,3]) if(api.RChoice(c)===api.dbROwn(db)) declaredR=c;
+  return {rMode:api.RMode(), chi:api.chiMode ? api.chiMode() : null, declaredR};
+}
+
+function oxideText(names, x){ return names.map((o,i)=>o+' '+x[i].toFixed(2)).join(', '); }
+
+let _exact=null;   // the one running exact solve: {worker, timer, t0, label}
+function hideExactSolve(){ if(!_exact) document.getElementById('eqexact').hidden=true; }
+
+async function showManyPhases(target, T, rows){
+  const p=document.getElementById('eqphases'), note=document.getElementById('eqphases-note');
+  const box=document.getElementById('eqexact'), run=document.getElementById('eqexact-run');
+  p.textContent='Phases present: looking up the precomputed table…'; note.textContent='';
+  const sum=rows.reduce((a,r)=>a+(r.x>0?r.x:0),0)||1;
+  const frac={}; rows.forEach(r=>{ if(r.c) frac[r.c.label]=(frac[r.c.label]||0)+Math.max(0,r.x)/sum; });
+  const t=await precomputedFor(window._dbName, window._dbText||'');
+  const s=engineSettings();
+  let shown=false;
+  if(t && s.rMode===window._startRMode && (s.chi??null)===(window._startChi??null)
+     && Object.keys(frac).every(k=>t.oxides.includes(k))){
+    const want=t.oxides.map(o=>frac[o]||0);
+    const inside=t.oxides.every((o,i)=>want[i]>=t.limits[o][0]-t.step/2 && want[i]<=t.limits[o][1]+t.step/2);
+    const tNear=t.temperatures.reduce((a,b)=>Math.abs(b-T)<Math.abs(a-T)?b:a);
+    if(inside && Math.abs(tNear-T)<=50.01){
+      const n=Math.round(1/t.step);
+      let best=null, bd=Infinity;
+      for(const row of t.points){
+        if(row[1]!==tNear) continue;
+        const d=row[0].reduce((a,k,i)=>a+(k/n-want[i])**2,0);
+        if(d<bd){ bd=d; best=row; }
+      }
+      if(best){
+        const gx=best[0].map(k=>k/n), same=Math.sqrt(bd)<1e-6 && Math.abs(tNear-T)<1e-6;
+        if(best[4] || !best[2]) {
+          p.textContent='Phases present: the precomputed solve failed at the nearest grid point.';
+        } else {
+          window.setT(p, (same ? '' : 'Nearest precomputed point ('+oxideText(t.oxides,gx)+', '
+            +window.tTok(tNear)+'). ')+phaseSentence(best[2].map(([name,f])=>({name,f})), 'mol%', tNear)
+            +(best[3] ? '' : ' The solver could not refine these amounts exactly, so treat them as approximate.'));
+        }
+        note.textContent='Amounts in mol% of atoms, from the general equilibrium solver run ahead of time on a grid '
+          +'of '+t.step+' in each oxide fraction and every 100 K, so this is '
+          +(same ? 'your entry exactly.' : 'the nearest grid point, not your exact entry.');
+        shown=true;
+      }
+    }
+  }
+  if(!shown){
+    p.textContent='Phases present: no precomputed answer for this entry.';
+    note.textContent=t ? 'The table covers '+t.oxides.map(o=>o+' '+t.limits[o][0]+' to '+t.limits[o][1]).join(', ')
+      +' (mole fractions), from '+window.tLabel(t.temperatures[0])+' to '+window.tLabel(t.temperatures[t.temperatures.length-1])
+      +', with the default gas constant and mixing settings. This entry falls outside it.'
+      : 'Precomputed answers ship only for the open five-oxide and CaO-FeO-MgO-SiO2 slag files.';
+  }
+  box.hidden=false;
+  if(!_exact){
+    run.disabled=false;
+    run.onclick=()=>startExactSolve(target, T, oxideText(Object.keys(frac), Object.values(frac)));
+    document.getElementById('eqexact-msg').textContent='The exact solve takes several minutes for four or '
+      +'more components and runs in the background, one at a time; the page stays usable meanwhile.';
+  }
+}
+
+function startExactSolve(target, T, label){
+  if(_exact) return;
+  const run=document.getElementById('eqexact-run'), stop=document.getElementById('eqexact-stop');
+  const msg=document.getElementById('eqexact-msg');
+  const engine=(document.querySelector('script[src*="hephaestus.js"]')||{getAttribute:()=> 'hephaestus.js'}).getAttribute('src');
+  const worker=new Worker('gem_worker.js?engine='+encodeURIComponent(engine));
+  const t0=Date.now();
+  const tick=()=>{ const s=Math.round((Date.now()-t0)/1000);
+    window.setT(msg, 'Exact solve running for '+label+' at '+window.tTok(T)+': '
+      +Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' elapsed. With five oxides this can take several minutes. '
+      +'Only one exact solve runs at a time.'); };
+  _exact={worker, timer:setInterval(tick,1000)};
+  tick(); run.disabled=true; stop.hidden=false;
+  const end=()=>{ clearInterval(_exact.timer); _exact.worker.terminate(); _exact=null;
+    run.disabled=false; stop.hidden=true; };
+  stop.onclick=()=>{ end(); msg.textContent='Exact solve stopped.'; };
+  worker.onmessage=ev=>{
+    const m=ev.data; end();
+    if(!m.ok){ msg.textContent='The exact solve failed: '+m.error; return; }
+    const secs=Math.round(m.seconds);
+    window.setT(msg, 'Exact solve for '+label+' ('+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')
+      +'). '+phaseSentence(m.r.sets, 'mol%', T)+' Amounts in mol% of atoms.'
+      +(m.r.exact ? '' : ' The solver could not refine these amounts exactly, so treat them as approximate.'));
+  };
+  worker.onerror=e=>{ end(); msg.textContent='The exact solve failed: '+(e.message||'worker error'); };
+  worker.postMessage({text:window._dbText, settings:engineSettings(), T, amounts:target});
 }
 
 document.getElementById('solve').addEventListener('click', () => {
@@ -1752,7 +1880,7 @@ document.getElementById('solve').addEventListener('click', () => {
     }
     // Thermodynamic data are assessed from 298.15 K up; below that the numbers are extrapolations.
     window.setT(msg, T<298.15 ? 'Below '+window.tTok(298.15)+' the databases are extrapolated, so treat this result with caution.' : '');
-    showMeltPhases(target, T);
+    showMeltPhases(target, T, rows);
     document.getElementById('gm').textContent =
       res.GM.toLocaleString(undefined,{maximumFractionDigits:2})+' J/mol';
     document.getElementById('cerr').textContent = res.comp_error.toExponential(1);

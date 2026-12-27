@@ -1,0 +1,15 @@
+# Eissa, El-Fawakhry, Tayor, El-Faramawy, Ahmed, ISIJ Int. 36 (1996) 512-516, doi:10.2355/isijinternational.36.512,
+# Table 1 (p. 514), the nine rows with TiO2 = 0, liquid FeO-CaO-Al2O3 at 1450 C in Armco iron crucibles under
+# 50% Ar with CO2/H2 as listed. Read from a page render (the PDF text layer drops digits). a_FeO is the paper's,
+# FeO in equilibrium with solid iron the reference. Al2O3 is the average of each group's final analyses (p. 513),
+# not a per-sample value. Mole percent, FeO + CaO + Al2O3 = 100 on every row.
+CO2_H2,a_FeO_reported,FeO_mol,CaO_mol,Al2O3_mol
+0.263,0.4,72.5,17.8,9.7
+0.320,0.5,77.1,13.2,9.7
+0.370,0.6,86.0,4.3,9.7
+0.263,0.4,72.0,15.0,13.0
+0.320,0.5,77.5,9.5,13.0
+0.370,0.6,81.0,6.0,13.0
+0.263,0.4,71.0,11.0,18.0
+0.320,0.5,76.0,6.0,18.0
+0.370,0.6,79.0,3.0,18.0

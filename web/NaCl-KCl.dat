@@ -1,4 +1,4 @@
- System NaCl-KCl  open oxide-slag database v0.1 (provenance: H&K 1965 mixing enthalpy (liquid) + evaluated solvus consolute (halite); liquidus minimum is validation only; see PROVENANCE.md)
+ System NaCl-KCl  open molten-salt database v0.1 (provenance: H&K 1965 mixing enthalpy (liquid) + evaluated solvus consolute (halite); liquidus minimum is validation only; see PROVENANCE.md)
     3    3    0    3    2    3
  Na                       K                        Cl                      
    22.99   39.098   35.453

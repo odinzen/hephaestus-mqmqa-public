@@ -87,9 +87,12 @@ orthopyroxene appearing in the silica-rich field (`tests/test_ternary_minimizer.
 **End-to-end validation vs pycalphad (`build_combined_dat.py`, `validate_combined.py`,
 `tests/test_ternary_combined_vs_pycalphad.py`).** `build_combined_dat.py` assembles ONE
 ChemSage .dat holding every phase - the liquid SUBQ and the olivine/opx SUBL blocks spliced
-verbatim from the shipped .dat files, plus three stoichiometric oxide blocks (cristobalite,
-periclase, wustite) generated from the same solid Gibbs coefficients the minimizer uses (Gibbs
-eq. type 1; they reproduce our `_solid_oxide_g` to ~1e-7 J/formula). pycalphad runs a full
+verbatim from the shipped .dat files, plus, at the time of this check, three stoichiometric
+oxide blocks (cristobalite, periclase, wustite) generated from the same solid Gibbs
+coefficients the minimizer uses (Gibbs eq. type 1; they reproduce our `_solid_oxide_g` to
+~1e-7 J/formula). The shipped file now carries periclase and wustite as one magnesiowustite
+solution (data/magnesiowustite), so its phases are the liquid, olivine, orthopyroxene,
+magnesiowustite and cristobalite. pycalphad runs a full
 multi-phase `equilibrium` on that file and the minimizer runs on the same model (with
 the full model on both sides, since the opx enstatite correction is embedded in the .dat
 adjustment absent from the .dat). Across bulk compositions at 1600/1700 K the stable phase SET
@@ -112,7 +115,11 @@ orientation: SiO2 apex, MgO left, FeO right). It reproduces the topology of Bowe
 1935 Fig. 6 - olivine, orthopyroxene, cristobalite, periclase and wustite primary fields with
 fusion surfaces sloping toward the FeO-SiO2 side.
 
-**Enstatite high-T entropy correction (18.014 J/mol/K, now a second Gibbs interval in the opx database).** The Robie-Hemingway
+**Enstatite high-T entropy correction (history, since superseded).** The shipped
+orthopyroxene no longer uses the term below. Enstatite above 800 K takes the Thieblot, Tequi &
+Richet (1999) heat capacity, with a further Gibbs step above the 1360 K ortho to proto
+transition, so the Mg-bearing end members break at 800 K and 1360 K (data/olivine-opx/PROVENANCE.md).
+The original correction was as follows. The Robie-Hemingway
 opx Cp is fitted only to ~1000 K and extrapolated flat (dCp = 0) above it, which leaves
 enstatite too stable near 1830-2000 K and put the forsterite + liquid -> enstatite peritectic
 ~236 K high (2066 vs measured 1830 K). A high-T entropy correction dG = ENSTATITE_B*(T - 1000)

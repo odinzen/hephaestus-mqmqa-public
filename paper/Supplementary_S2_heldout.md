@@ -3,7 +3,7 @@
 ## How the test was run
 
 Measured values not used in any fit of the shipped databases were collected by a separate agent
-that writes no Hephaestus code, under rules fixed before collection: the systems the databases
+that writes no hephaestus-mqmqa code, under rules fixed before collection: the systems the databases
 claim to cover, measured quantities only, every point a source reports, and sources not cited by
 the database being tested. The collector sealed 480 values from seven sources and committed only
 their conditions (compositions, temperatures, what was measured), with the SHA-256 fingerprint of

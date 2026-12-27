@@ -97,6 +97,30 @@ function makeApi(M){
       M._free(cp); M._free(po); M._free(am); M._free(gm);
       return m>=0 ? out : null;
     },
+    // General equilibrium (src/gem.c) for any number of elements and phases, the solver the
+    // Python package's gem.equilibrium wraps. amounts maps element symbol -> moles. Returns
+    // {sets:[{name, f}], exact, residual} with f in moles of atoms per mole of atoms of the
+    // system, or throws with the engine's reason.
+    gemEquilibrium(db, T, amounts){
+      const nel=api.nElDb(db), up={};
+      for(const [e,n] of Object.entries(amounts)) up[e.toUpperCase()]=(up[e.toUpperCase()]||0)+n;
+      const bp=M._malloc(nel*8);
+      for(let e=0;e<nel;e++) M.setValue(bp+e*8, up[api.elDb(db,e).toUpperCase()]||0, 'double');
+      const r=M.ccall('mqmqa_gem_equilibrium','number',
+        ['number','number','number','number','number','number'],[db,T,bp,0,0,0]);
+      M._free(bp);
+      if(!r) throw new Error(api.error()||'equilibrium failed');
+      try{
+        const sets=[];
+        for(let k=0, n=M.ccall('mqmqa_gem_num_sets','number',['number'],[r]); k<n; k++){
+          const tag=M.ccall('mqmqa_gem_set_phase','number',['number','number'],[r,k]);
+          sets.push({name: tag>=0 ? api.phName(db,tag) : api.stoichNm(db,-tag-1),
+                     f: M.ccall('mqmqa_gem_set_amount','number',['number','number'],[r,k])});
+        }
+        return {sets, exact: !!M.ccall('mqmqa_gem_exact','number',['number'],[r]),
+                residual: M.ccall('mqmqa_gem_residual','number',['number'],[r])};
+      } finally { M.ccall('mqmqa_gem_free',null,['number'],[r]); }
+    },
     // ---- ideal-gas (NASA polynomial) engine ----
     gasRead: txt => { const n=M.lengthBytesUTF8(txt)+1, p=M._malloc(n); M.stringToUTF8(txt,p,n);
                       const g=M.ccall('mqmqa_gas_read_string','number',['number'],[p]); M._free(p); return g; },

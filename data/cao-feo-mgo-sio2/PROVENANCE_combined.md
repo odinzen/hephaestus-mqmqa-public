@@ -1,64 +1,100 @@
 # CaO-FeO-MgO-SiO2 combined multiphase file provenance and limits
 
-One ChemSage .dat holding every candidate phase of the system so a full multi-phase
-equilibrium can be run: the ferromagnesian silicates crystallizing from the slag melt.
-Built 2026-08-26.
+One ChemSage .dat holding every candidate phase of the system, so a full multiphase equilibrium
+can be run. Built 2026-08-26. This note was rewritten on 2026-11-30 from the file and its builder,
+because the earlier text described an older file (eight phases, separate periclase and wustite, a
+CaO(l) melting interval).
 
-  liquid   CAO-FEO-MGO-SIO2-LIQUID (MQMQA SUBQ)
-  solid solutions   OLIVINE, ORTHOPYROXENE, CLINOPYROXENE (CEF SUBL)
-  oxide solids      CRISTOBALITE, LIME, PERICLASE, WUSTITE (stoichiometric)
-  calcium silicates WOLLASTONITE CaSiO3, LARNITE Ca2SiO4 (stoichiometric)
+    liquid              CAO-FEO-MGO-SIO2-LIQUID (MQMQA SUBQ)
+    solid solutions     OLIVINE, ORTHOPYROXENE, CLINOPYROXENE, MAGNESIOWUSTITE (CEF SUBL)
+    oxides              CRISTOBALITE, LIME (stoichiometric)
+    calcium silicates   WOLLASTONITE CaSiO3, RANKINITE Ca3Si2O7, LARNITE Ca2SiO4,
+                        HATRURITE Ca3SiO5 (stoichiometric)
+    Ca-Mg silicates     AKERMANITE Ca2MgSi2O7, MERWINITE Ca3MgSi2O8, MONTICELLITE CaMgSiO4
+                        (stoichiometric, since 2026-12-01; section below)
 
-The two congruently-melting calcium silicates carry a small dHf melting calibration
-(fit so wollastonite melts at 1817 K and larnite at 2403 K in this liquid): one CaO(l)
-anchor sets diopside but cannot also set the pure calcium silicates, so each gets its own
-melting anchor, the same discipline as the CaO(l)/diopside calibration. They crystallize
-on the calcium-rich side at low FeO (higher FeO fluxes the melt and the Fe-bearing olivine
-/ clinopyroxene take over). Rankinite and tricalcium silicate (incongruent) are a later step.
+Fourteen phases in all. `tests/test_cao_feo_mgo_sio2_combined.py` checks the list.
 
 ## Assembly
 
-The liquid block is spliced **byte-for-byte** from CaO-FeO-MgO-SiO2-liquid.dat; the three
-CEF blocks are spliced byte-for-byte from data/olivine-opx-cpx/Olivine-Opx-Cpx-CEF.dat; the
-four oxide solids come from the same solid-oxide Gibbs coefficients the binaries use.
-Element order Ca, Fe, Mg, Si, O throughout. Nothing is refit.
+`build_combined_dat.py` fits nothing. It splices text the shipped builders write.
 
-## What is validated (the machinery)
+- **Liquid.** The block written by `build_dat.py` in this folder, described in PROVENANCE.md.
+- **Olivine, orthopyroxene, clinopyroxene.** From data/olivine-opx-cpx. The orthopyroxene is the
+  two-site model of data/olivine-opx, with the Thieblot, Tequi and Richet (1999) enstatite heat
+  capacity above 800 K and the enstatite step above the 1360 K ortho to proto transition.
+- **Magnesiowustite.** From data/magnesiowustite. Periclase and wustite are its two ends. Lime
+  stays a separate phase because CaO-MgO has a wide solvus.
+- **Cristobalite and lime.** The Gibbs functions the CaO-SiO2 binary uses.
+- **Calcium silicates.** The Robie and Hemingway (1995) functions of data/cao-sio2/silicates.py,
+  shared with the CaO-SiO2 and CaO-Al2O3-SiO2 files. Wollastonite is pseudowollastonite, the
+  high-temperature form. Larnite has two intervals, alpha' and alpha, joined at 1710 K by the
+  measured 14.1 kJ transition. Rankinite carries a -1768 J shift in its enthalpy of formation,
+  assessed with the CaO-SiO2 liquid and inside the +-10 kJ uncertainty Robie and Hemingway give.
 
-- **pycalphad reads all eight phases** and runs a full multi-phase `equilibrium`.
-- **The splice is faithful**: the liquid block is byte-identical to the standalone liquid
-  file, and the olivine / opx / cpx CEF Gibbs energies equal the standalone solids database
-  to machine precision.
-- **The melting is calibrated (v0.2) and the primary-phase fields are physical.** The
-  silicate solids and the liquid are put on one absolute scale by below-melting Gibbs
-  intervals on the liquid oxide endmembers (the FeO-MgO-SiO2 technique): MgO(l) is fit so
-  forsterite melts congruently at 2163 K, FeO(l) so the FeO-SiO2 diagram is right, and the
-  new **CaO(l) interval (data/cao-feo-mgo-sio2 liquid v0.2) is fit so diopside CaMgSi2O6
-  melts congruently at 1670 K**. Checked: diopside melts at 1670 K and forsterite at 2163 K
-  (both to within the grid step), and hedenbergite comes out near its measured ~1413 K
-  (unfitted, from the FeO(l) + CaO(l) endmembers). With this, the crystallization is
-  physical: a mafic low-Ca melt crystallizes **olivine** first, a diopsidic / Ca-rich melt
-  crystallizes **clinopyroxene**, and an iron-rich melt crystallizes olivine (fayalitic).
-  Before the CaO(l) calibration the R&H-vs-MQMQA reference offset over-stabilized the
-  silicates and cpx was primary everywhere.
+Element order is Ca, Fe, Mg, Si, O throughout. The .dat writer lays the file out as FactSage does.
+
+## Melting scale
+
+There has been no CaO(l) correction since 2026-09-29. The two CaO-MgO-SiO2 ternary terms of the
+liquid carry that interaction. Pure diopside melts congruently at 1673 K in this file (measured
+1664-1670 K). Forsterite melts 83 K low, inherited from MgO-SiO2.
+
+## What is validated
+
+- **pycalphad reads all fourteen phases** and runs a full multiphase `equilibrium`.
+- **The splice is faithful.** The liquid block equals the standalone liquid file, and the olivine,
+  orthopyroxene and clinopyroxene energies equal the standalone solids database to machine
+  precision.
+- **The primary phases are physical.** A mafic, low-Ca melt crystallizes olivine first, and a
+  Ca-rich melt crystallizes a calcium phase. Wollastonite and larnite crystallize on the
+  calcium-rich side at low FeO.
+- **Diopside melts between 1650 and 1690 K** (solid stable below, liquid above).
 
 ## Known limits
 
-- **One Ca-silicate anchor.** CaO(l) is fit to diopside; the other Ca-silicate melting
-  points (wollastonite, larnite, hedenbergite) are then predictions, close but not exact,
-  since a single endmember shift cannot hit every calcium silicate. Adding those line
-  compounds and refining against their melting is a later step.
-- **No Ca-silicate line compounds** (wollastonite, rankinite, larnite, ...) are in the
-  file yet, so the CaO-SiO2 edge of the diagram is represented by lime + cristobalite + the
-  melt only; the silicate solid solutions (olivine, pyroxenes) are the crystallizing phases.
-- **Near-endmember / congruent compositions** remain numerically stiff for the global
-  solver (occasional non-convergence at exact pure-endmember boundaries).
+- **Iron saturation only.** Fe is Fe2+ throughout, with no Fe3+.
+- **The CaO-FeO-SiO2 face has no ternary term** and carries a two-liquid region in basic, lime-
+  and iron oxide-rich melts that no measurement supports. Since 2026-11-26 the CaO-FeO edge is
+  the assessed binary (data/cao-feo), which shrinks that region (PROVENANCE.md). Hephaestus
+  v0.8.1 shipped this file with an ideal CaO-FeO edge and the larger region.
+- **The quaternary interior is a prediction.** There is no quaternary term.
+- **Near-endmember and congruent compositions** remain numerically stiff for the global solver.
+
+## Basic Ca-Mg silicates (2026-12-01)
+
+Akermanite, merwinite and monticellite were missing, so basic CaO-MgO-SiO2 melts crystallized
+periclase and dicalcium silicate where these phases have fields, and the blind test listed its
+akermanite and monticellite invariants as not represented (validation/literature/RESULTS.md).
+`ca_mg_silicates.py` fits them on Robie & Hemingway (1995) the way data/cao-sio2/silicates.py fits
+the calcium silicates, and the five-oxide file takes the same functions:
+
+| Phase | Data | Fit residual |
+|---|---|---|
+| akermanite | high-T table p. 321 to 1700 K (`rh1995_ca_mg_silicates.csv`, 1500 K row left out, misprinted S) | 7 J from 1000 K |
+| merwinite | high-T table p. 322 to 1600 K | 13 J from 1000 K |
+| monticellite | 298 K values p. 32 and the Cp equation of p. 59, valid to 1000 K | 0.3 J; above 1000 K an extrapolation |
+
+Nothing is adjusted. Checks in the combined file:
+
+- Each is the only solid at its own composition at 1600 K, and akermanite and monticellite at
+  1400 K as well.
+- Akermanite melts congruently at 1766 K against the 1731 K Robie & Hemingway print, a test of
+  the liquid, which was not fitted to it.
+- Monticellite melts incongruently to periclase and liquid between 1700 and 1725 K.
+- **Merwinite is not stable below about 1590 K.** It has the formula of larnite plus
+  monticellite, and Robie & Hemingway's own 298 K Gibbs energies of formation (p. 32) put it
+  16.3 kJ above that pair, far beyond their stated uncertainties (merwinite 3.0, monticellite
+  3.1, larnite 1.5 kJ). The fitted functions give +1.4 kJ at 1400 K and -0.7 kJ
+  at 1700 K. Above 1700 K it melts to larnite, periclase and liquid. Its field here is a narrow
+  window, 1590 to 1700 K; how far the real one reaches is a phase-diagram question no source on
+  the shelf was assessed for, so merwinite is carried as published and not shifted.
 
 ## Sources
 
-Every phase's parameters come from the shipped databases (data/cao-feo-mgo-sio2 liquid,
-data/olivine-opx-cpx solids, and the binary oxide builders); their PROVENANCE files carry
-the citations. Nothing new is introduced here.
+Every parameter comes from the shipped databases named above, and their PROVENANCE files carry
+the citations. The Ca-Mg silicates are the exception: Robie & Hemingway (1995), USGS Bull. 2131,
+section above.
 
-Repro: `build_combined_dat.py` (splices the shipped liquid + solids into
-CaO-FeO-MgO-SiO2-combined.dat), `validate_combined.py` (the checks above).
+Repro: `build_combined_dat.py` (rebuilds the liquid and solids files, then splices them into
+CaO-FeO-MgO-SiO2-combined.dat), `validate_combined.py`.

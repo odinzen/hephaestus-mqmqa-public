@@ -1,0 +1,1285 @@
+{
+ "purpose": "Inputs and conditions for recomputing FactSage MQMQA results published for the Na-Si-F-O reciprocal liquid, to test the weight of the reciprocal quadruplets in the chi variables of the binary G-code terms. This file holds no result values; the published values are sealed in factsage_published.json (hash in SEALED_HASHES.txt).",
+ "created_utc": "2026-11-29",
+ "transcription": "All parameters were transcribed from page images rendered at 200 to 400 dpi from the local PDF, and compared with the PDF text layer where readable (the text layer drops all minus signs and scrambles subscripts). Check any parameter against the cited table or equation before use.",
+ "sources_file": "SOURCES.md",
+ "source": {
+  "citation": "G. Lambotte, P. Chartrand, Thermodynamic optimization of the (Na2O + SiO2 + NaF + SiF4) reciprocal system using the Modified Quasichemical Model in the Quadruplet Approximation, J. Chem. Thermodyn. 43 (2011) 1678-1699",
+  "doi": "10.1016/j.jct.2011.05.038",
+  "local_copy": "juno\\literature\\_cross-cutting\\methods\\Lambotte_Chartrand_2011_JCT43_1678_Na2O_SiO2_NaF_SiF4_reciprocal_system_MQM_quadruplet_approx.pdf"
+ },
+ "software": "FactSage (version not stated; cites Bale et al. 2002 [25] and 2009 [26])",
+ "databases": "gas species from the Fact53 database (not printed); Na2O and SiO2 functions from Wu et al. [30], NaF from Renaud et al. [116], all printed in Table 1; liquid SiF4, Na10SiO7, Na6Si8O19, Na2SiF6 'this work' (Table 1)",
+ "pressure": "not stated except where noted per target; FactSage default 1 atm",
+ "phases": {
+  "LIQUID": "MQMQA with modifications of Appendix A; cations Na+ and Si4+, anions F- and O2-; nine quadruplets: Na2/F2, Si2/F2, Na2/O2, Si2/O2 (unary); NaSi/F2, NaSi/O2, Na2/FO, Si2/FO (binary); NaSi/FO (reciprocal). Simple ions only (no polymerised species).",
+  "stoichiometric": [
+   "Na2O(gamma)",
+   "Na2O(beta)",
+   "Na2O(alpha)",
+   "Na2O(l)",
+   "SiO2(low-quartz)",
+   "SiO2(high-quartz)",
+   "SiO2(high-tridymite)",
+   "SiO2(high-cristobalite)",
+   "SiO2(l)",
+   "NaF(s)",
+   "NaF(l)",
+   "SiF4(l)",
+   "Na10SiO7(s)",
+   "Na4SiO4(beta)",
+   "Na4SiO4(alpha)",
+   "Na6Si2O7(s)",
+   "Na2SiO3(s)",
+   "Na2Si2O5(alpha)",
+   "Na2Si2O5(beta)",
+   "Na2Si2O5(gamma)",
+   "Na6Si8O19(s)",
+   "Na2SiF6(alpha)",
+   "Na2SiF6(beta)"
+  ],
+  "gas": {
+   "statement": "'The Gibbs free energies of the gaseous species present in the system have been taken from the Fact53 database of the FactSage thermochemical software.' and 'The thermodynamic properties for SiF4 gas from Fact53 used in this work correspond to the recommended values from the NIST-JANAF thermochemical tables.'",
+   "printed": false,
+   "species_named_in_text": "SiF4(g) (main species except at very low pressure, where NaF(g) becomes the main species, per section 6); Na(g), O2(g) and NaO2 are named only in the discussion of experiments",
+   "consequence": "targets that need the gas phase (L16, L26, L27-L29) cannot be computed from printed data alone; they need SiF4(g) (and possibly NaF(g), Na2F2(g) and others) from JANAF/Fact53"
+  },
+  "liquid_end_members": "Na2O(l), SiO2(l), NaF(l) and the hypothetical SiF4(l) of Table 1; 'The standard Gibbs free energies per charge equivalent of the unary quadruplets ... are proportional [12] to the Gibbs free energy of the corresponding pure liquid'"
+ },
+ "parameters": {
+  "pure_phases": {
+   "table": "Table 1, 'Thermodynamic properties of pure phases relative to the elements at 298.15 K.'",
+   "columns": "T range/K; dH(298.15 K)/(J/mol), enthalpy relative to the elements in their standard state at 298.15 K (footnote b); S(298.15 K)/(J/mol/K), absolute (third-law) entropy (footnote c); Cp/(J/mol/K) with T in K",
+   "footnote_a": "Cp is assumed to be constant above the maximum given temperature.",
+   "cp_expressions_note": "Cp expressions are copied as printed, T meaning T/K. '1.40875e-5*T^2' etc. are the printed '1.40875.10^-5(T/K)^2'. Every sign was read from the page image (the text layer drops minus signs).",
+   "data": {
+    "Na2O(gamma)": {
+     "dH298_J": -417982.0,
+     "S298_J_K": 75.061,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1405
+       ],
+       "Cp_J_per_mol_K": "66.21600 + 4.38651e-2*T - 8.13370e5*T^-2 - 1.40875e-5*T^2"
+      },
+      {
+       "T_range_K": [
+        1405,
+        1500
+       ],
+       "Cp_J_per_mol_K": "104.60000"
+      }
+     ]
+    },
+    "Na2O(beta)": {
+     "dH298_J": -416224.7,
+     "S298_J_K": 76.7788,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1405
+       ],
+       "Cp_J_per_mol_K": "66.21600 + 4.38651e-2*T - 8.13370e5*T^-2 - 1.40875e-5*T^2"
+      },
+      {
+       "T_range_K": [
+        1405,
+        1500
+       ],
+       "Cp_J_per_mol_K": "104.60000"
+      }
+     ]
+    },
+    "Na2O(alpha)": {
+     "dH298_J": -404300.3,
+     "S298_J_K": 86.372,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1405
+       ],
+       "Cp_J_per_mol_K": "66.21600 + 4.38651e-2*T - 8.13370e5*T^-2 - 1.40875e-5*T^2"
+      },
+      {
+       "T_range_K": [
+        1405,
+        1500
+       ],
+       "Cp_J_per_mol_K": "104.60000"
+      }
+     ]
+    },
+    "Na2O(l)": {
+     "dH298_J": -356602.7,
+     "S298_J_K": 120.3205,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1405
+       ],
+       "Cp_J_per_mol_K": "66.21600 + 4.38651e-2*T - 8.13370e5*T^-2 - 1.40875e-5*T^2"
+      },
+      {
+       "T_range_K": [
+        1405,
+        1500
+       ],
+       "Cp_J_per_mol_K": "104.60000"
+      }
+     ]
+    },
+    "SiO2(low-quartz)": {
+     "dH298_J": -910699.9,
+     "S298_J_K": 41.46,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        373
+       ],
+       "Cp_J_per_mol_K": "80.01199 - 240.27560*T^-0.5 - 35.46684e5*T^-2 + 4.91568369e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        373,
+        848
+       ],
+       "Cp_J_per_mol_K": "80.01199 + 8.44002e-3*T - 35.46684e5*T^-2 - 4.52127e-5*T^2 + 6.05504e-8*T^3 - 240.27600*T^-0.5 + 4.91568369e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        848,
+        850
+       ],
+       "Cp_J_per_mol_K": "0.04184"
+      }
+     ],
+     "note": "the 848-850 K segment is printed as 0.04184; note the first segment prints 240.27560 and the second 240.27600 for the T^-0.5 coefficient"
+    },
+    "SiO2(high-quartz)": {
+     "dH298_J": -908626.8,
+     "S298_J_K": 44.2068,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1995.99
+       ],
+       "Cp_J_per_mol_K": "80.01199 - 240.27560*T^-0.5 - 35.46684e5*T^-2 + 4.91568369e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        1995.99,
+        3000
+       ],
+       "Cp_J_per_mol_K": "85.77200"
+      }
+     ]
+    },
+    "SiO2(high-tridymite)": {
+     "dH298_J": -907045.1,
+     "S298_J_K": 45.5237,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1991.28
+       ],
+       "Cp_J_per_mol_K": "75.37267 - 59.58095e5*T^-2 + 9.58246123e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        1991.28,
+        3000
+       ],
+       "Cp_J_per_mol_K": "85.77200"
+      }
+     ]
+    },
+    "SiO2(high-cristobalite)": {
+     "dH298_J": -906377.2,
+     "S298_J_K": 46.0288,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1995.99
+       ],
+       "Cp_J_per_mol_K": "83.51360 - 24.55360e5*T^-2 - 374.69300*T^-0.5 + 2.80072194e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        1995.99,
+        3000
+       ],
+       "Cp_J_per_mol_K": "85.77200"
+      }
+     ]
+    },
+    "SiO2(l)": {
+     "dH298_J": -896795.9,
+     "S298_J_K": 50.8291,
+     "ref": "[30]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1995.99
+       ],
+       "Cp_J_per_mol_K": "83.51360 - 24.55360e5*T^-2 - 374.69300*T^-0.5 + 2.80072194e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        1995.99,
+        3000
+       ],
+       "Cp_J_per_mol_K": "85.77200"
+      }
+     ]
+    },
+    "NaF(s)": {
+     "dH298_J": -575384.0,
+     "S298_J_K": 51.212,
+     "ref": "[116]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        2500
+       ],
+       "Cp_J_per_mol_K": "46.58884 + 0.01170*T - 2.12966e5*T^-2"
+      }
+     ]
+    },
+    "NaF(l)": {
+     "dH298_J": -556963.4,
+     "S298_J_K": 52.9864,
+     "ref": "[116]",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        2500
+       ],
+       "Cp_J_per_mol_K": "70.56734"
+      }
+     ]
+    },
+    "SiF4(l)": {
+     "dH298_J": -1639458.6,
+     "S298_J_K": 135.4117,
+     "ref": "This work (hypothetical liquid, estimated)",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        2500
+       ],
+       "Cp_J_per_mol_K": "128.68938"
+      }
+     ],
+     "note": "liquid SiF4 is hypothetical above its critical point (259 K); its dH, S and Cp are model parameters. The printed range starts at 298.15 K although Table 2 lists a calculated SiF4 boiling temperature below that (target L16)"
+    },
+    "Na10SiO7(s)": {
+     "dH298_J": -3164535.0,
+     "S298_J_K": 615.7,
+     "ref": "This work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1358
+       ],
+       "Cp_J_per_mol_K": "578.52100 - 502.59000*T^-0.5 - 280.48810e5*T^-2 + 45.31947000e8*T^-3"
+      }
+     ]
+    },
+    "Na4SiO4(beta)": {
+     "dH298_J": -2111538.4,
+     "S298_J_K": 195.8112,
+     "ref": "Cp & S [30], H this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1358
+       ],
+       "Cp_J_per_mol_K": "162.59024 + 74.22416e-3*T"
+      },
+      {
+       "T_range_K": [
+        1358,
+        1450
+       ],
+       "Cp_J_per_mol_K": "259.40800"
+      }
+     ]
+    },
+    "Na4SiO4(alpha)": {
+     "dH298_J": -2111038.4,
+     "S298_J_K": 196.2167,
+     "ref": "Cp [30], H & S this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1358
+       ],
+       "Cp_J_per_mol_K": "162.59024 + 7.42242e-2*T"
+      },
+      {
+       "T_range_K": [
+        1358,
+        1450
+       ],
+       "Cp_J_per_mol_K": "259.40800"
+      }
+     ],
+     "note": "the T coefficient is printed 74.22416e-3 for beta and 7.42242e-2 for alpha (same value to 6 digits, different printed digits)"
+    },
+    "Na6Si2O7(s)": {
+     "dH298_J": -3614769.2,
+     "S298_J_K": 352.75,
+     "ref": "Cp [30], H & S this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1397
+       ],
+       "Cp_J_per_mol_K": "461.00601 - 1005.18002*T^-0.5 - 203.69270e5*T^-2 + 32.28358041e8*T^-3"
+      }
+     ]
+    },
+    "Na2SiO3(s)": {
+     "dH298_J": -1558350.0,
+     "S298_J_K": 115.147,
+     "ref": "Cp [30], H & S this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1363
+       ],
+       "Cp_J_per_mol_K": "234.77000 - 2218.90001*T^-0.5 + 1.35300000e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        1363,
+        1450
+       ],
+       "Cp_J_per_mol_K": "177.31792"
+      }
+     ]
+    },
+    "Na2Si2O5(alpha)": {
+     "dH298_J": -2470070.0,
+     "S298_J_K": 164.55,
+     "ref": "Cp & S [30], H this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1148
+       ],
+       "Cp_J_per_mol_K": "250.69000 - 156.51000e5*T^-2 + 22.17000012e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        1148,
+        1250
+       ],
+       "Cp_J_per_mol_K": "261.20712"
+      }
+     ]
+    },
+    "Na2Si2O5(beta)": {
+     "dH298_J": -2469652.0,
+     "S298_J_K": 164.9895,
+     "ref": "Cp [30], H & S this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        980
+       ],
+       "Cp_J_per_mol_K": "250.69000 - 156.51000e5*T^-2 + 22.17000012e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        980,
+        1148
+       ],
+       "Cp_J_per_mol_K": "292.88000"
+      },
+      {
+       "T_range_K": [
+        1148,
+        1250
+       ],
+       "Cp_J_per_mol_K": "261.20712"
+      }
+     ]
+    },
+    "Na2Si2O5(gamma)": {
+     "dH298_J": -2469024.0,
+     "S298_J_K": 165.6304,
+     "ref": "Cp [30], H & S this work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        980
+       ],
+       "Cp_J_per_mol_K": "250.69000 - 156.51000e5*T^-2 + 22.17000012e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        980,
+        1148
+       ],
+       "Cp_J_per_mol_K": "292.88000"
+      },
+      {
+       "T_range_K": [
+        1148,
+        1250
+       ],
+       "Cp_J_per_mol_K": "261.20712"
+      }
+     ]
+    },
+    "Na6Si8O19(s)": {
+     "dH298_J": -9207406.1,
+     "S298_J_K": 602.707,
+     "ref": "This work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        980
+       ],
+       "Cp_J_per_mol_K": "912.09398 - 540.46368e5*T^-2 - 480.55200*T^-0.5 + 76.34136776e8*T^-3"
+      },
+      {
+       "T_range_K": [
+        980,
+        1150
+       ],
+       "Cp_J_per_mol_K": "1038.66398 - 70.93368e5*T^-2 - 480.55200*T^-0.5 + 9.83136739e8*T^-3"
+      }
+     ]
+    },
+    "Na2SiF6(alpha)": {
+     "dH298_J": -2921657.7,
+     "S298_J_K": 207.066,
+     "ref": "This work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        833
+       ],
+       "Cp_J_per_mol_K": "182.70000 + 0.07217*T - 15.27000e5*T^-2"
+      }
+     ]
+    },
+    "Na2SiF6(beta)": {
+     "dH298_J": -2873541.7,
+     "S298_J_K": 264.8179,
+     "ref": "This work",
+     "cp": [
+      {
+       "T_range_K": [
+        298.15,
+        1500
+       ],
+       "Cp_J_per_mol_K": "182.70000 + 0.07217*T - 15.27000e5*T^-2"
+      }
+     ]
+    }
+   },
+   "printed_precision": "dH to 0.1 J/mol; S to 0.0001 J/mol/K; Cp coefficients 5 to 11 significant digits as printed; T limits to 0.01 K or integer K",
+   "not_printed": "transition temperatures between polymorphs are not tabulated (they follow from the G functions); no solid solutions are modelled (Na2SiF6 treated as stoichiometric, text section 5)"
+  },
+  "liquid_coordination_numbers": {
+   "source": "Section 3 text (page 1680), read from the page image",
+   "notation": "Z^i_{quad} = SNN coordination number of ion i in that quadruplet; A or Na = Na+, B or Si = Si4+, X = F-, Y = O2- in the paper's generic notation where needed",
+   "charges": {
+    "Na+": 1,
+    "Si4+": 4,
+    "F-": -1,
+    "O2-": -2
+   },
+   "quadruplets": {
+    "Na2/O2": {
+     "Z_Na": 3,
+     "Z_O": 6
+    },
+    "Si2/O2": {
+     "Z_Si": 6,
+     "Z_O": 3
+    },
+    "NaSi/O2": {
+     "Z_Na": 3,
+     "Z_Si": 12,
+     "Z_O": 6,
+     "note": "sets the composition of maximum ordering at 0.330 mole fraction SiO2 (Na4SiO4)"
+    },
+    "Na2/F2": {
+     "Z_Na": 6,
+     "Z_F": 6,
+     "note": "taken from Chartrand and Pelton [13]"
+    },
+    "Si2/F2": {
+     "Z_Si": 6,
+     "Z_F": 1.5
+    },
+    "NaSi/F2": {
+     "Z_Na": 3,
+     "Z_Si": 6,
+     "Z_F": 2,
+     "note": "sets maximum ordering at 0.330 mole fraction SiF4 (Na2SiF6)"
+    },
+    "Na2/FO": {
+     "Z_F": 6,
+     "Z_O": 6,
+     "Z_Na": 4,
+     "note": "'default values calculated from the SNN coordination numbers of the unary quadruplets [12]'"
+    },
+    "Si2/FO": {
+     "Z_F": 1.5,
+     "Z_O": 3,
+     "Z_Si": 6,
+     "note": "default values, as above"
+    },
+    "NaSi/FO": {
+     "Z_Na": 2,
+     "Z_Si": 7.9204,
+     "Z_F": 12.4375,
+     "Z_O": 2.163,
+     "note": "reciprocal quadruplet, chosen to fit the reciprocal data"
+    }
+   },
+   "charge_neutrality_eq6": "q_A/Z^A_{AB/XY} + q_B/Z^B_{AB/XY} = q_X/Z^X_{AB/XY} + q_Y/Z^Y_{AB/XY}; holds also when A = B and/or X = Y. All nine printed sets satisfy it (checked by the transcriber; NaSi/FO to 1e-5).",
+   "zeta": {
+    "eq12": "zeta_{A/X} = 2 Z^A_{A2/X2} Z^X_{A2/X2} / (Z^A_{A2/X2} + Z^X_{A2/X2})",
+    "printed_values": {
+     "Na2/O2": 4,
+     "Si2/O2": 4,
+     "Na2/F2": 6,
+     "Si2/F2": 2.4
+    },
+    "note": "per-pair ratio of quadruplets to FNN pairs used in the modified entropy (Appendix A.3-A.4); one zeta per unary quadruplet (i.e. per FNN pair Na-O, Si-O, Na-F, Si-F)"
+   },
+   "printed_precision": "integers, 1.5, and 4 to 6 significant digits for the reciprocal quadruplet (7.9204, 12.4375, 2.1630)"
+  },
+  "liquid_excess": {
+   "units": "J/mol of quadruplet formation reaction, T in K",
+   "form": "G-code (chi composition variables) for both binaries; no Q-code (no Y-power terms) in the binaries",
+   "eq7_binary_quad_reaction": "[A2X2]quad + [B2X2]quad = 2[ABX2]quad, dg_{AB/X2}",
+   "eq8_binary_quad_reaction": "[A2X2]quad + [A2Y2]quad = 2[A2XY]quad, dg_{A2/XY}",
+   "eq10_reciprocal_quad_reaction": "1/2([ABX2]quad + [ABY2]quad + [A2XY]quad + [B2XY]quad) = 2[ABXY]quad, dg_{AB/XY}",
+   "eq18_NaSi_O2": "dg_{NaSi/O2}/(J/mol) = -71128.0 + 2.0920 (T/K) + (-68231.8 + 11.5897 (T/K)) chi_{SiNa/O2} + (64852.0 + 0.4184 (T/K)) chi_{SiNa/O2}^2 - 10041.6 chi_{SiNa/O2}^3 - 7.1128 (T/K) chi_{NaSi/O2} - 4184.0 chi_{NaSi/O2}^2",
+   "eq18_terms": [
+    {
+     "chi_power": "none",
+     "a": -71128.0,
+     "b_per_K": 2.092
+    },
+    {
+     "variable": "chi_SiNa/O2",
+     "power": 1,
+     "a": -68231.8,
+     "b_per_K": 11.5897
+    },
+    {
+     "variable": "chi_SiNa/O2",
+     "power": 2,
+     "a": 64852.0,
+     "b_per_K": 0.4184
+    },
+    {
+     "variable": "chi_SiNa/O2",
+     "power": 3,
+     "a": -10041.6,
+     "b_per_K": 0
+    },
+    {
+     "variable": "chi_NaSi/O2",
+     "power": 1,
+     "a": 0,
+     "b_per_K": -7.1128
+    },
+    {
+     "variable": "chi_NaSi/O2",
+     "power": 2,
+     "a": -4184.0,
+     "b_per_K": 0
+    }
+   ],
+   "eq20_NaSi_F2": "dg_{NaSi/F2}/(J/mol) = -40815.8 + 1.8075 (T/K) + 1344.5 chi_{NaSi/F2}",
+   "eq20_terms": [
+    {
+     "chi_power": "none",
+     "a": -40815.8,
+     "b_per_K": 1.8075
+    },
+    {
+     "variable": "chi_NaSi/F2",
+     "power": 1,
+     "a": 1344.5,
+     "b_per_K": 0
+    }
+   ],
+   "chi_subscript_convention": "By Eq. 9, chi_{AB/X2} has X_{AA/X2} (the A2X2 quadruplet) in its numerator, so chi_{SiNa/O2} is the Si-Si (SiO2-side) variable and chi_{NaSi/O2} the Na-Na (Na2O-side) variable; likewise chi_{NaSi/F2} is the Na-Na (NaF-side) variable. Subscripts read from page images (Eq. 18 prints SiNa for the three terms with nonzero T-independent parts and NaSi for the last two; Eq. 20 prints NaSi).",
+   "eq21_NaSi_FO_reciprocal": "dg_{NaSi/FO}/(J/mol) = 209.2 + 0.9623 (T/K) - 3347.2 X_{Na2/F2} + 1.4644 (T/K) X_{Na2/F2}^3 - 5020.8 X_{Si2/O2}",
+   "eq21_terms": [
+    {
+     "variable": "none",
+     "a": 209.2,
+     "b_per_K": 0.9623
+    },
+    {
+     "variable": "X_Na2/F2",
+     "power": 1,
+     "a": -3347.2,
+     "b_per_K": 0
+    },
+    {
+     "variable": "X_Na2/F2",
+     "power": 3,
+     "a": 0,
+     "b_per_K": 1.4644
+    },
+    {
+     "variable": "X_Si2/O2",
+     "power": 1,
+     "a": -5020.8,
+     "b_per_K": 0
+    }
+   ],
+   "eq21_variable_note": "printed as X with subscript Na2/F2 and Si2/O2 (roman X), the same letter the paper uses in Eq. 9 for quadruplet mole fractions (X_{ij/k2}); the paper does not define these two variables further. Transcriber's doubt: they could equally be the FactSage reciprocal-term composition variables; the paper does not say.",
+   "eq22_reciprocal_term_on_NaSi_O2": "dg_{NaSi/O2}/(J/mol) = dg_{NaSi/O2}(equation (18)) + (-6276 - 7.3220 (T/K)) Y_F chi_{SiNa/O2}^3",
+   "eq22_terms": [
+    {
+     "variables": "Y_F * chi_SiNa/O2^3",
+     "a": -6276,
+     "b_per_K": -7.322
+    }
+   ],
+   "eq22_note": "'This parameter corresponds to the influence of F- on the Gibbs free energy of formation of the (Na-[O]-Si)pair SNN pair.' Y_F is the coordination-equivalent site fraction of F ([12]), not defined further in this paper.",
+   "zero_terms": "dg_{Na2/FO} = 0 and dg_{Si2/FO} = 0: Conclusion states '(Na2O + NaF) and (SiO2 + SiF4) binary systems have been considered to be ideal'. No other ternary or reciprocal terms are printed.",
+   "printed_precision": "constants to 0.1 J/mol (Eq. 22: integer, -6276); T coefficients to 0.0001 J/mol/K"
+  }
+ },
+ "model_equations_verbatim": {
+  "note": "Transcribed from page images into plain text. X_{...} quadruplet or pair mole fractions, n_{...} moles, Y coordination-equivalent fractions, Z coordination numbers. Equation numbers are the paper's.",
+  "eq1": "2Na2O(l) + SiF4(l) = 4NaF(l) + SiO2(l); dg^exchange_{NaSi/FO}",
+  "eq5": "Z^A_{A2/XY} denotes the coordination of ion A within the quadruplet [A2XY]quad",
+  "eq6": "q_A/Z^A_{AB/XY} + q_B/Z^B_{AB/XY} = q_X/Z^X_{AB/XY} + q_Y/Z^Y_{AB/XY}. 'equation (6) also holds when A equals B and/or X equals Y.'",
+  "eq7": "[A2X2]quad + [B2X2]quad = 2[ABX2]quad, dg_{AB/X2}",
+  "eq8": "[A2X2]quad + [A2Y2]quad = 2[A2XY]quad, dg_{A2/XY}",
+  "eq9": "chi_{AB/X2} = (X_{AA/X2} + 0.5 X_{AA/XY}) / (X_{AA/X2} + X_{AB/X2} + X_{BB/X2} + 0.5 (X_{AA/XY} + X_{AB/XY} + X_{BB/XY})), where X_{ij/k2} corresponds to the mole fraction of the ij/k2 quadruplet. [Context: 'The expansion of the interaction parameters for the Gibbs free energy of formation of the binary quadruplets has been previously described [12] and requires the use of composition variables, chi_{ij/k2}, which for the (Na + Si + F + O) system are defined as follows'. Then: 'The coordination equivalent site fractions, Y_i, is also used in the expansion of the Gibbs free energy of formation of the quadruplets as described in [12].']",
+  "eq9_reading": "In the Na-Si-F-O system X_{AA/XY} is the binary quadruplet A2FO and X_{AB/XY} is the reciprocal quadruplet NaSi/FO; Eq. 9 weights both by 0.5, in numerator (A2XY only) and denominator (A2XY, ABXY, B2XY).",
+  "eq10": "1/2([ABX2]quad + [ABY2]quad + [A2XY]quad + [B2XY]quad) = 2[ABXY]quad, dg_{AB/XY}",
+  "text_after_eq10": "'The standard Gibbs free energies per charge equivalent of the unary quadruplets, denoted g°_{i2/k2}, are proportional [12] to the Gibbs free energy of the corresponding pure liquid: Na2O, SiO2, NaF and the estimated liquid SiF4. The standard Gibbs free energies per charge equivalent of the binary (g°_{ij/k2} or g°_{i2/kl}) and reciprocal (g°_{ij/kl}) quadruplets depend on the standard Gibbs free energies of the unary quadruplets and on the noncomposition-dependent excess parameters of the Gibbs free energy of formation of the corresponding binary and reciprocal quadruplets as given in [12].' The proportionality factors and those formulas are NOT printed in this paper.",
+  "eq11": "G/J = sum n_{ij/kl} g°_{ij/kl} - T dS^config, where n_{ij/kl} is the number of moles of the ij/kl quadruplet. 'No exact mathematical expression is known and the configurational entropy has been approximated by Pelton et al. [12].'",
+  "eq12": "zeta_{A/X} = 2 Z^A_{A2/X2} Z^X_{A2/X2} / (Z^A_{A2/X2} + Z^X_{A2/X2}); values for [Na2O2], [Si2O2], [Na2F2], [Si2F2] are respectively 4, 4, 6 and 2.4",
+  "eqA1_previous_entropy": "(-dS^config/R) = (n_A ln X_A + n_B ln X_B + ... + n_X ln X_X + n_Y ln X_Y + ...) + (n_{A/X} ln(X_{A/X}/(Y_A Y_X)) + n_{B/X} ln(X_{B/X}/(Y_B Y_X)) + n_{A/Y} ln(X_{A/Y}/(Y_A Y_Y)) + ...) + ( n_{A2/X2} ln(X_{A2/X2}/(X_{A/X}^4/(Y_A^2 Y_X^2))) + ... + n_{AB/X2} ln(X_{AB/X2}/(2 X_{A/X}^2 X_{B/X}^2/(Y_A Y_B Y_X^2))) + n_{A2/XY} ln(X_{A2/XY}/(2 X_{A/X}^2 X_{A/Y}^2/(Y_A^2 Y_X Y_Y))) + ... + n_{AB/XY} ln(X_{AB/XY}/(4 X_{A/X} X_{B/X} X_{A/Y} X_{B/Y}/(Y_A Y_B Y_X Y_Y))) + ... ). [Printed left side is (-dS^config/R); 'equation (39) in [12]'. 'The definitions of the variables are given in [12] and are not modified.']",
+  "eqA2_new_second_term": "(n*_{A/X} ln(X*_{A/X}/(F_A F_X)) + n*_{B/X} ln(X*_{B/X}/(F_B F_X)) + n*_{A/Y} ln(X*_{A/Y}/(F_A F_Y)) + ...)",
+  "eqA3": "n*_{A/X} = 1/zeta_{A/X} (4 n_{A2/X2} + 2 n_{AB/X2} + 2 n_{A2/XY} + n_{AB/XY} + ...); n*_{A/Y} = 1/zeta_{A/Y} (4 n_{A2/Y2} + 2 n_{AB/Y2} + 2 n_{A2/XY} + n_{AB/XY} + ...); n*_{B/X} = 1/zeta_{B/X} (4 n_{B2/X2} + 2 n_{AB/X2} + 2 n_{B2/XY} + n_{AB/XY} + ...)",
+  "eqA4": "zeta_{A/X} = 2 Z^A_{A2/X2} Z^X_{A2/X2} / (Z^A_{A2/X2} + Z^X_{A2/X2})",
+  "eqA5": "X*_{A/X} = n*_{A/X} / sum n*_{i/j}",
+  "eqA6": "F_A = X*_{A/X} + X*_{A/Y} + ...; F_X = X*_{A/X} + X*_{B/X} + ... 'These adjusted variables are used only in the second term of the configurational entropy.'",
+  "eqA7": "if all zeta_{i/j} equal a constant zeta: n*_{i/j} = n_{i/j}, X*_{i/j} = X_{i/j}, F_A = Y_A, F_X = Y_X",
+  "eqA8_new_third_term": "( n_{A2/X2} ln(X_{A2/X2}/(X_{A/X}^3/(Y_A Y_X))) + ... + n_{AB/X2} ln(X_{AB/X2}/(2 X_{A/X}^{3/2} X_{B/X}^{3/2}/(Y_A^{1/2} Y_B^{1/2} Y_X))) + n_{A2/XY} ln(X_{A2/XY}/(2 X_{A/X}^{3/2} X_{A/Y}^{3/2}/(Y_A Y_X^{1/2} Y_Y^{1/2}))) + ... + n_{AB/XY} ln(X_{AB/XY}/(4 X_{A/X}^{3/4} X_{B/X}^{3/4} X_{A/Y}^{3/4} X_{B/Y}^{3/4}/(Y_A^{1/2} Y_B^{1/2} Y_X^{1/2} Y_Y^{1/2}))) + ... ). [The pair fractions X_{A/X} and Y in A.8 are printed without asterisks, i.e. the unadjusted ones.]",
+  "eqA9": "'The function chi_{ij}, defined in equation (29) in [138] and later referred to as chi_{ij/k2} in [12] has been modified by replacing the quadruplet fractions X_{ij/k2} by the following sum: (X_{ij/k2} + 0.5 (sum_l X_{ij/kl})). This modification also applies when i = j.'",
+  "eqA10_old": "chi_{BC/X2} = ((X_{BB/X2} + X_{EE/X2}) + X_{BE/X2}) / ((X_{BB/X2} + X_{EE/X2} + X_{CC/X2} + X_{DD/X2}) + (X_{BE/X2} + X_{BC/X2} + X_{BD/X2} + X_{EC/X2} + X_{ED/X2} + X_{CD/X2})) [example system (A+B+C+D+E+X+Y+Z), cations A-E on one sublattice, X, Y, Z on the other, symmetric/asymmetric ternary subsystems as in figure 2 of [138]]",
+  "eqA11_new": "chi_{BC/X2} = ( (X_{BB/X2} + X_{EE/X2} + X_{BE/X2}) + 0.5 (X_{BB/XY} + X_{BB/XZ} + X_{EE/XY} + X_{EE/XZ} + X_{BE/XY} + X_{BE/XZ}) ) / ( (X_{BB/X2} + X_{EE/X2} + X_{CC/X2} + X_{DD/X2}) + (X_{BE/X2} + X_{BC/X2} + X_{BD/X2} + X_{EC/X2} + X_{ED/X2} + X_{CD/X2}) + 0.5 (X_{BB/XY} + X_{BB/XZ} + X_{EE/XY} + X_{EE/XZ} + X_{CC/XY} + X_{CC/XZ} + X_{DD/XY} + X_{DD/XZ}) + 0.5 (X_{BE/XY} + X_{BE/XZ} + X_{BC/XY} + X_{BC/XZ} + X_{BD/XY} + X_{BD/XZ} + X_{EC/XY} + X_{EC/XZ} + X_{ED/XY} + X_{ED/XZ} + X_{CD/XY} + X_{CD/XZ}) )",
+  "appendix_context": "'Recent modifications to the MQMQA [15] (A.D. Pelton, G. Eriksson, P. Chartrand, Y.-B. Kang, D. Lindberg, unpublished results, 2009) have been made to improve the model in reciprocal systems when the Gibbs free energy change of the exchange reaction is very negative (below -100 kJ per charge equivalent).' The first modification (zeta_{i/j}) 'only affects the configurational entropy in the reciprocal field of composition (i.e. the binary subsystems remain unchanged).' 'The complete description of the interpolation formulae along with a comprehensive example are given in [138] and will not be repeated here.'",
+  "not_printed": [
+   "the definitions of Y_i, X_i, X_{i/j}, n_i, n_{i/j} (refers to [12])",
+   "the formulas giving g° of unary quadruplets from the pure-liquid Gibbs energies and g° of binary and reciprocal quadruplets from unary g° and dg (refers to [12])",
+   "the mass-balance relations between quadruplet amounts and ion amounts (refers to [12])",
+   "the interpolation (symmetric/asymmetric) scheme of [138] beyond Eqs. A.9-A.11 (irrelevant here: two cations and two anions only)"
+  ]
+ },
+ "references_cited_for_the_model": {
+  "[12]": "A.D. Pelton, P. Chartrand, G. Eriksson, Metall. Mater. Trans. A 32A (2001) 1409-1416 (MQM Part IV, quadruplet approximation)",
+  "[13]": "P. Chartrand, A.D. Pelton, Metall. Mater. Trans. A 32A (2001) 1417-1430",
+  "[14]": "P. Chartrand, New thermodynamic models for liquid solutions, CRCT, Ecole Polytechnique, Montreal, 2000",
+  "[15]": "A.D. Pelton, G. Eriksson, P. Chartrand, Y.-B. Kang, D. Lindberg, Unpublished results, 2009",
+  "[25]": "C.W. Bale et al., CALPHAD 26 (2002) 189-228 (FactSage)",
+  "[26]": "C.W. Bale et al., CALPHAD 33 (2009) 295-311 (FactSage)",
+  "[30]": "P. Wu, G. Eriksson, A.D. Pelton, J. Am. Ceram. Soc. 76 (1993) 2059-2064",
+  "[116]": "E. Renaud, C. Robelin, M. Heyrman, P. Chartrand, J. Chem. Thermodyn. 41 (2009) 666-682",
+  "[118]": "SGTE, SSUB Pure Substance Database, 2009",
+  "[138]": "A.D. Pelton, P. Chartrand, Metall. Mater. Trans. A 32A (2001) 1355-1360 (MQM Part II)"
+ },
+ "printed_precision_summary": {
+  "Table 1": "dH to 0.1 J/mol; S to 0.0001 J/mol/K; Cp coefficients 5 to 11 significant digits as printed; T limits to 0.01 K or integer K",
+  "coordination numbers": "integers, 1.5, and 4 to 6 significant digits for the reciprocal quadruplet (7.9204, 12.4375, 2.1630)",
+  "liquid excess parameters": "constants to 0.1 J/mol (Eq. 22: integer, -6276); T coefficients to 0.0001 J/mol/K",
+  "Table 2 calculated values": "T to 0.1 K; compositions to 0.0001 mole fraction"
+ },
+ "targets": [
+  {
+   "id": "L01",
+   "quantity": "melting temperature, T",
+   "conditions": "pure Na2O; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na2O(alpha) = liquid",
+   "source": "Table 2, 'Calculated' columns, row 'Na2O melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "L02",
+   "quantity": "melting temperature, T",
+   "conditions": "pure SiO2; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "SiO2 (high-cristobalite) = liquid",
+   "source": "Table 2, 'Calculated' columns, row 'SiO2 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "L03",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiO2 on the Na2O-SiO2 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na2O-Na10SiO7 eutectic, L = Na2O + Na10SiO7 (Na2O polymorph not named)",
+   "source": "Table 2, 'Calculated' columns, row 'Na2O-Na10SiO7 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L04",
+   "quantity": "melting temperature, T",
+   "conditions": "Na10SiO7 composition; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na10SiO7 melting (congruent or incongruent not stated)",
+   "source": "Table 2, 'Calculated' columns, row 'Na10SiO7 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L05",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiO2 on the Na2O-SiO2 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na10SiO7-Na4SiO4 eutectic",
+   "source": "Table 2, 'Calculated' columns, row 'Na10SiO7-Na4SiO4 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L06",
+   "quantity": "melting temperature, T",
+   "conditions": "Na4SiO4 composition; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na4SiO4 = liquid (congruent melting adopted, text 4.2)",
+   "source": "Table 2, 'Calculated' columns, row 'Na4SiO4 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L07",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiO2 on the Na2O-SiO2 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na4SiO4-Na6Si2O7 eutectic",
+   "source": "Table 2, 'Calculated' columns, row 'Na4SiO4-Na6Si2O7 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L08",
+   "quantity": "melting temperature, T",
+   "conditions": "Na6Si2O7 composition; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na6Si2O7 melting",
+   "source": "Table 2, 'Calculated' columns, row 'Na6Si2O7 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L09",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiO2 on the Na2O-SiO2 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na6Si2O7-Na2SiO3 eutectic",
+   "source": "Table 2, 'Calculated' columns, row 'Na6Si2O7-Na2SiO3 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L10",
+   "quantity": "melting temperature, T",
+   "conditions": "Na2SiO3 composition; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na2SiO3 = liquid",
+   "source": "Table 2, 'Calculated' columns, row 'Na2SiO3 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L11",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiO2 on the Na2O-SiO2 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na2SiO3-Na2Si2O5 eutectic",
+   "source": "Table 2, 'Calculated' columns, row 'Na2SiO3-Na2Si2O5 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L12",
+   "quantity": "melting temperature, T",
+   "conditions": "Na2Si2O5 composition; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na2Si2O5 = liquid (polymorph not named)",
+   "source": "Table 2, 'Calculated' columns, row 'Na2Si2O5 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L13",
+   "quantity": "peritectic temperature, T",
+   "conditions": "Na6Si8O19 composition region; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na6Si8O19 peritectic (products of the calculated reaction not named in Table 2)",
+   "source": "Table 2, 'Calculated' columns, row 'Na6Si8O19 peritectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L14",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiO2 on the Na2O-SiO2 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na6Si8O19-SiO2 eutectic (SiO2 polymorph not named)",
+   "source": "Table 2, 'Calculated' columns, row 'Na6Si8O19-SiO2 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L15",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaF; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "NaF(s) = liquid",
+   "source": "Table 2, 'Calculated' columns, row 'NaF melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "L16",
+   "quantity": "boiling temperature, T",
+   "conditions": "pure SiF4 at the pressure the text names for the boiling point (printed as '102.325 kPa', presumably meant 101.325 kPa)",
+   "reaction_or_phases": "SiF4(l) = SiF4(g)",
+   "source": "Table 2, 'Calculated' columns, row 'SiF4 boiling temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": false,
+   "note": "needs SiF4(g) from Fact53 (JANAF), not printed; and Table 1 liquid SiF4 starts at 298.15 K"
+  },
+  {
+   "id": "L17",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "composition as mole fraction SiF4 on the NaF-SiF4 join (footnote a); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "NaF-Na2SiF6 eutectic, L = NaF + Na2SiF6 (polymorph not named)",
+   "source": "Table 2, 'Calculated' columns, row 'NaF-Na2SiF6 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L18",
+   "quantity": "melting temperature, T",
+   "conditions": "Na2SiF6 composition; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "Na2SiF6 = liquid",
+   "source": "Table 2, 'Calculated' columns, row 'Na2SiF6 melting temperature'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 K",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L19",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "NaF-Na2SiO3 section; composition as mole fraction Na2SiO3 relative to the NaF-Na2SiO3 section (footnote b), i.e. x Na2SiO3 + (1-x) NaF; gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "NaF-Na2SiO3 eutectic, L = NaF + Na2SiO3",
+   "source": "Table 2, 'Calculated' columns, row 'NaF-Na2SiO3 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true,
+   "note": "the paper calls the section pseudo-binary; whether the calculated point is a true binary eutectic of the section or the section's crossing of a univariant line is not stated"
+  },
+  {
+   "id": "L20",
+   "quantity": "eutectic T and liquid composition",
+   "conditions": "NaF-Na2Si2O5 section; composition as mole fraction Na2Si2O5 relative to the section (footnote b); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "NaF-Na2Si2O5 eutectic, L = NaF + Na2Si2O5 (polymorph not named)",
+   "source": "Table 2, 'Calculated' columns, row 'NaF-Na2Si2O5 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true,
+   "note": "same remark as L19"
+  },
+  {
+   "id": "L21",
+   "quantity": "ternary eutectic T and liquid composition (three mole fractions)",
+   "conditions": "composition as mole fractions NaF, Na2O and SiO2 (footnote c); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "NaF-Na2SiO3-Na2Si2O5 eutectic, L = NaF + Na2SiO3 + Na2Si2O5",
+   "source": "Table 2, 'Calculated' columns, row 'NaF-Na2SiO3-Na2Si2O5 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L22",
+   "quantity": "ternary eutectic T and liquid composition (three mole fractions)",
+   "conditions": "composition as mole fractions NaF, Na2O and SiO2 (footnote c); gas phase treatment not stated for Table 2; Section 6 says the liquidus projection (Fig. 17) is 'calculated without the gas phase'. Treat as condensed phases only, P = 1 atm (not stated).",
+   "reaction_or_phases": "NaF-Na2Si2O5-SiO2 eutectic, L = NaF + Na2Si2O5 + SiO2 (polymorphs not named)",
+   "source": "Table 2, 'Calculated' columns, row 'NaF-Na2Si2O5-SiO2 eutectic'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 0.1 K, x 0.0001",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L23",
+   "quantity": "calculated enthalpy of fusion of Na2SiO3, kJ/mol",
+   "conditions": "at the calculated melting point of Na2SiO3 (L10); H(liquid of Na2SiO3 composition) - H(Na2SiO3 solid)",
+   "reaction_or_phases": "Na2SiO3(s) = liquid",
+   "source": "Section 4.3 text, page 1685: 'The calculated enthalpy of fusion for Na2SiO3 and Na2Si2O5 are respectively ... kJ/mol'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 kJ/mol",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L24",
+   "quantity": "calculated enthalpy of fusion of Na2Si2O5, kJ/mol",
+   "conditions": "at the calculated melting point of Na2Si2O5 (L12)",
+   "reaction_or_phases": "Na2Si2O5 (polymorph stable at melting) = liquid",
+   "source": "Section 4.3 text, page 1685, same sentence as L23",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.1 kJ/mol",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L25",
+   "quantity": "calculated enthalpy of fusion of Na2SiF6, kJ/mol",
+   "conditions": "at the calculated melting temperature of Na2SiF6 (target L18)",
+   "reaction_or_phases": "Na2SiF6(beta) = liquid",
+   "source": "Section 5 text, page 1691: 'The calculated enthalpy of fusion is then ... kJ/mol'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "0.01 kJ/mol",
+   "computable_from_printed_data": true
+  },
+  {
+   "id": "L26",
+   "quantity": "temperature of the equilibrium Na2SiF6 + liquid + gas at a total pressure of 7.093 MPa",
+   "conditions": "NaF-SiF4 system, Na2SiF6-rich liquidus intersected by the 7.093 MPa isobar (Fig. 9 context), gas phase included",
+   "reaction_or_phases": "Na2SiF6 + liquid + gas",
+   "source": "Section 5 text, page 1691: 'we calculated a temperature of ... K for the equilibrium between Na2SiF6, the liquid solution and the gas phase at 7.093 MPa'",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K (integer printed)",
+   "computable_from_printed_data": false,
+   "note": "needs gas species data (Fact53), not printed; the exact bulk composition is not stated (the point where the isobar meets the Na2SiF6-rich liquidus)"
+  },
+  {
+   "id": "L27",
+   "quantity": "partial pressure of SiF4 at 1000 K, Pa",
+   "conditions": "NaF-SiO2 section at 0.360 mole fraction SiO2 ('the composition of the reported thermogravimetric data (which was supposed to be in mole fraction for the calculation)'); equilibrium partial pressure of SiF4 over that bulk composition. Total pressure, amount of gas and whether the bulk composition is held fixed are NOT stated; low weight.",
+   "reaction_or_phases": "condensed assemblage at that T (not named) + gas",
+   "source": "Section 6 text, page 1693: 'the calculated partial pressure of SiF4 at the composition of the reported thermogravimetric data ... is ... Pa at 1000 K, ... Pa at 1200 K and ... Pa at 1400 K'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "T_K": 1000,
+   "precision": "0.1 Pa",
+   "computable_from_printed_data": false,
+   "note": "needs SiF4(g) (Fact53 = JANAF), not printed; conditions ambiguous"
+  },
+  {
+   "id": "L28",
+   "quantity": "partial pressure of SiF4 at 1200 K, Pa",
+   "conditions": "NaF-SiO2 section at 0.360 mole fraction SiO2 ('the composition of the reported thermogravimetric data (which was supposed to be in mole fraction for the calculation)'); equilibrium partial pressure of SiF4 over that bulk composition. Total pressure, amount of gas and whether the bulk composition is held fixed are NOT stated; low weight.",
+   "reaction_or_phases": "condensed assemblage at that T (not named) + gas",
+   "source": "Section 6 text, page 1693: 'the calculated partial pressure of SiF4 at the composition of the reported thermogravimetric data ... is ... Pa at 1000 K, ... Pa at 1200 K and ... Pa at 1400 K'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "T_K": 1200,
+   "precision": "0.1 Pa",
+   "computable_from_printed_data": false,
+   "note": "needs SiF4(g) (Fact53 = JANAF), not printed; conditions ambiguous"
+  },
+  {
+   "id": "L29",
+   "quantity": "partial pressure of SiF4 at 1400 K, Pa",
+   "conditions": "NaF-SiO2 section at 0.360 mole fraction SiO2 ('the composition of the reported thermogravimetric data (which was supposed to be in mole fraction for the calculation)'); equilibrium partial pressure of SiF4 over that bulk composition. Total pressure, amount of gas and whether the bulk composition is held fixed are NOT stated; low weight.",
+   "reaction_or_phases": "condensed assemblage at that T (not named) + gas",
+   "source": "Section 6 text, page 1693: 'the calculated partial pressure of SiF4 at the composition of the reported thermogravimetric data ... is ... Pa at 1000 K, ... Pa at 1200 K and ... Pa at 1400 K'",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "T_K": 1400,
+   "precision": "0.1 Pa",
+   "computable_from_printed_data": false,
+   "note": "needs SiF4(g) (Fact53 = JANAF), not printed; conditions ambiguous"
+  },
+  {
+   "id": "L30",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na6Si2O7 section, mole fraction Na6Si2O7 = 0.70 (x Na6Si2O7 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na6Si2O7(s) boundary (primary phase Na6Si2O7(s), from the region label)",
+   "source": "FIGURE 11, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); caption prints '(NaF + Na6SiO7)' but the axis is 'Mole fraction Na6Si2O7'; the axis is taken as the section"
+  },
+  {
+   "id": "L31",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na6Si2O7 section, mole fraction Na6Si2O7 = 0.90 (x Na6Si2O7 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na6Si2O7(s) boundary (primary phase Na6Si2O7(s), from the region label)",
+   "source": "FIGURE 11, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); caption prints '(NaF + Na6SiO7)' but the axis is 'Mole fraction Na6Si2O7'; the axis is taken as the section"
+  },
+  {
+   "id": "L32",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2SiO3 section, mole fraction Na2SiO3 = 0.30 (x Na2SiO3 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 12, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L33",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2SiO3 section, mole fraction Na2SiO3 = 0.65 (x Na2SiO3 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na2SiO3(s) boundary (primary phase Na2SiO3(s), from the region label)",
+   "source": "FIGURE 12, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L34",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2SiO3 section, mole fraction Na2SiO3 = 0.85 (x Na2SiO3 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na2SiO3(s) boundary (primary phase Na2SiO3(s), from the region label)",
+   "source": "FIGURE 12, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 3,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L35",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si1.5O4 section, mole fraction Na2Si1.5O4 = 0.30 (x Na2Si1.5O4 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 13, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); the text once writes 'NaSi1.5O4'; the axis and caption print Na2Si1.5O4"
+  },
+  {
+   "id": "L36",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si1.5O4 section, mole fraction Na2Si1.5O4 = 0.50 (x Na2Si1.5O4 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 13, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); the text once writes 'NaSi1.5O4'; the axis and caption print Na2Si1.5O4"
+  },
+  {
+   "id": "L37",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si1.5O4 section, mole fraction Na2Si1.5O4 = 0.90 (x Na2Si1.5O4 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na2SiO3(s) boundary (primary phase Na2SiO3(s), from the region label)",
+   "source": "FIGURE 13, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); the text once writes 'NaSi1.5O4'; the axis and caption print Na2Si1.5O4"
+  },
+  {
+   "id": "L38",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si2O5 section, mole fraction Na2Si2O5 = 0.25 (x Na2Si2O5 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 14, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L39",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si2O5 section, mole fraction Na2Si2O5 = 0.36 (x Na2Si2O5 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 14, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L40",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si2O5 section, mole fraction Na2Si2O5 = 0.95 (x Na2Si2O5 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na2Si2O5(gamma) boundary (primary phase Na2Si2O5(gamma), from the region label)",
+   "source": "FIGURE 14, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L41",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si2.33O5.66 section, mole fraction Na2Si2.33O5.66 = 0.30 (x Na2Si2.33O5.66 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 15, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); formula printed with 2.33 and 5.66 (not 7/3 and 17/3); use the printed formula"
+  },
+  {
+   "id": "L42",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si2.33O5.66 section, mole fraction Na2Si2.33O5.66 = 0.50 (x Na2Si2.33O5.66 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 15, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); formula printed with 2.33 and 5.66 (not 7/3 and 17/3); use the printed formula"
+  },
+  {
+   "id": "L43",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-Na2Si2.33O5.66 section, mole fraction Na2Si2.33O5.66 = 0.90 (x Na2Si2.33O5.66 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + Na2Si2O5(gamma) boundary (primary phase Na2Si2O5(gamma), from the region label)",
+   "source": "FIGURE 15, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K); formula printed with 2.33 and 5.66 (not 7/3 and 17/3); use the printed formula"
+  },
+  {
+   "id": "L44",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-SiO2 section, mole fraction SiO2 = 0.20 (x SiO2 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + NaF(s) boundary (primary phase NaF(s), from the region label)",
+   "source": "FIGURE 16, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 4,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L45",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-SiO2 section, mole fraction SiO2 = 0.60 (x SiO2 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + SiO2(high-tridymite) boundary (primary phase SiO2(high-tridymite), from the region label)",
+   "source": "FIGURE 16, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 4,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  },
+  {
+   "id": "L46",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaF-SiO2 section, mole fraction SiO2 = 0.80 (x SiO2 + (1-x) NaF, formula units as printed on the axis); condensed phases only (no gas field is drawn; not stated explicitly for this figure); P not stated",
+   "reaction_or_phases": "liquid / liquid + SiO2(high-tridymite) boundary (primary phase SiO2(high-tridymite), from the region label)",
+   "source": "FIGURE 16, calculated curve",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 4,
+   "computable_from_printed_data": true,
+   "note": "read from the embedded raster image (867 x 602 px); axes calibrated on the plot frame, checked against tick marks and against tabulated invariant lines in the same figures (agreement within 1 K)"
+  }
+ ],
+ "excluded": [
+  "Experimental values in Table 2 and all experimental points in the figures (not targets).",
+  "Gibbs energy and enthalpy change of reaction (19), Na2SiF6(s) = 2NaF(s) + SiF4(g), at 298.15 K (text page 1689): no liquid involved, and needs SiF4(g).",
+  "Exchange Gibbs energy at 1473.15 K (text page 1678): printed only as an inequality.",
+  "Enthalpy-of-mixing reference values at the Na2SiO3 and Na2Si2O5 compositions (text page 1685) and the value used to shift the solution-calorimetry data (Fig. 2 caption): derived from fusion data, not model output.",
+  "Figures 1-5, 9, 10 (binary-edge diagrams and properties) were not digitized: Table 2 already covers the edge invariants.",
+  "Figures 17 (liquidus projection) and 18 (1250 K isothermal section with isobars): dense line work, not read to a useful uncertainty."
+ ]
+}

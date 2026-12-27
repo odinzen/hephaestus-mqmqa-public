@@ -74,7 +74,7 @@ def build(liq_terms=(), out=None):
         provenance="H&K 1965 mixing enthalpy (liquid) + evaluated solvus consolute "
                    "(halite); liquidus minimum is validation only; see PROVENANCE.md")
     lines = dbbuild.write_dat(spec, anion_sym="Cl", anion_charge=1.0,
-                              z_per_charge=6.0).splitlines()
+                              z_per_charge=6.0, family="molten-salt").splitlines()
     lines[1] = "    3    2    2    2    0"   # 3 elements, 2 solutions (2 cations, 2 subl-consts), 0 stoich
     lines += _halite_block()
     path = out or (HERE / "NaCl-KCl.dat")
@@ -83,4 +83,6 @@ def build(liq_terms=(), out=None):
 
 
 if __name__ == "__main__":
-    print("wrote", build())
+    # build() alone writes an ideal liquid. The shipped file carries the fitted excess.
+    import v01_fit
+    print("wrote", build([ExcessTerm(a=v01_fit.STORED[0], b=0.0, p=0, q=0)]))

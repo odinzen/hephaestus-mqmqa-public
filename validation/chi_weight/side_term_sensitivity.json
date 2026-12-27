@@ -1,0 +1,242 @@
+[
+ {
+  "dropped": "Eq. 22",
+  "id": "L19",
+  "quantity": "T_K",
+  "published": 1189.3,
+  "bar": 0.09915846348512787,
+  "with_term": 1189.3388034611935,
+  "without_term": 1195.344532386433,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L19",
+  "quantity": "x",
+  "published": 0.4504,
+  "bar": 0.0007642159595681097,
+  "with_term": 0.45038650002589736,
+  "without_term": 0.46492416947789095,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L20",
+  "quantity": "T_K",
+  "published": 1072.9,
+  "bar": 0.06578252555805193,
+  "with_term": 1072.8487668507876,
+  "without_term": 1083.330008999687,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L20",
+  "quantity": "x",
+  "published": 0.7075,
+  "bar": 0.00011324344404551318,
+  "with_term": 0.7075334935014673,
+  "without_term": 0.7478800999956433,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L21",
+  "quantity": "T_K",
+  "published": 1052.6,
+  "bar": 0.06437619320586237,
+  "with_term": 1052.5891393626514,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L21",
+  "quantity": "x_NaF",
+  "published": 0.1202,
+  "bar": 7.752995342458763e-05,
+  "with_term": 0.12021078895925705,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L21",
+  "quantity": "x_Na2O",
+  "published": 0.3297,
+  "bar": 5.959708023662298e-05,
+  "with_term": 0.32965774524388936,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L21",
+  "quantity": "x_SiO2",
+  "published": 0.5501,
+  "bar": 6.835697841034988e-05,
+  "with_term": 0.5501314657968536,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L32",
+  "quantity": "T_K",
+  "published": 1232.8,
+  "bar": 2.0886186557286237,
+  "with_term": 1232.739436913311,
+  "without_term": 1238.7602552994597,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L36",
+  "quantity": "T_K",
+  "published": 1190.0,
+  "bar": 2.086196079539377,
+  "with_term": 1190.2453416366398,
+  "without_term": null,
+  "error": "ValueError: f(a) and f(b) must have different signs"
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L41",
+  "quantity": "T_K",
+  "published": 1220.7,
+  "bar": 2.0855493692754408,
+  "with_term": 1220.75441072412,
+  "without_term": null,
+  "error": "ValueError: f(a) and f(b) must have different signs"
+ },
+ {
+  "dropped": "Eq. 22",
+  "id": "L45",
+  "quantity": "T_K",
+  "published": 1360.9,
+  "bar": 4.012355957320096,
+  "with_term": 1360.9213908177219,
+  "without_term": 1355.9394871473196,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L19",
+  "quantity": "T_K",
+  "published": 1189.3,
+  "bar": 0.09915846348512787,
+  "with_term": 1189.3388034611935,
+  "without_term": 1224.0768340721834,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L19",
+  "quantity": "x",
+  "published": 0.4504,
+  "bar": 0.0007642159595681097,
+  "with_term": 0.45038650002589736,
+  "without_term": 0.4998454999661063,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L20",
+  "quantity": "T_K",
+  "published": 1072.9,
+  "bar": 0.06578252555805193,
+  "with_term": 1072.8487668507876,
+  "without_term": 1106.2916779320815,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L20",
+  "quantity": "x",
+  "published": 0.7075,
+  "bar": 0.00011324344404551318,
+  "with_term": 0.7075334935014673,
+  "without_term": 0.7906996999596709,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L21",
+  "quantity": "T_K",
+  "published": 1052.6,
+  "bar": 0.06437619320586237,
+  "with_term": 1052.5891393626514,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L21",
+  "quantity": "x_NaF",
+  "published": 0.1202,
+  "bar": 7.752995342458763e-05,
+  "with_term": 0.12021078895925705,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L21",
+  "quantity": "x_Na2O",
+  "published": 0.3297,
+  "bar": 5.959708023662298e-05,
+  "with_term": 0.32965774524388936,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L21",
+  "quantity": "x_SiO2",
+  "published": 0.5501,
+  "bar": 6.835697841034988e-05,
+  "with_term": 0.5501314657968536,
+  "without_term": null,
+  "error": "RuntimeError: composition outside the square"
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L32",
+  "quantity": "T_K",
+  "published": 1232.8,
+  "bar": 2.0886186557286237,
+  "with_term": 1232.739436913311,
+  "without_term": 1251.211153424739,
+  "error": null
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L36",
+  "quantity": "T_K",
+  "published": 1190.0,
+  "bar": 2.086196079539377,
+  "with_term": 1190.2453416366398,
+  "without_term": null,
+  "error": "ValueError: f(a) and f(b) must have different signs"
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L41",
+  "quantity": "T_K",
+  "published": 1220.7,
+  "bar": 2.0855493692754408,
+  "with_term": 1220.75441072412,
+  "without_term": null,
+  "error": "ValueError: f(a) and f(b) must have different signs"
+ },
+ {
+  "dropped": "Eq. 21 composition terms",
+  "id": "L45",
+  "quantity": "T_K",
+  "published": 1360.9,
+  "bar": 4.012355957320096,
+  "with_term": 1360.9213908177219,
+  "without_term": 1377.7448748874006,
+  "error": null
+ }
+]

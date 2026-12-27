@@ -38,7 +38,8 @@ def summary(errs, within=None):
 def score(values_path, rnd="round1"):
     pred = json.loads((HERE / f"predictions_{rnd}.json").read_text(encoding="utf-8"))["predictions"]
     sealed = list(csv.DictReader(open(values_path, encoding="utf-8-sig")))
-    cond = list(csv.DictReader(open(HERE / f"conditions_{rnd.removesuffix('_corrected')}.csv", encoding="utf-8-sig")))
+    # a re-run is named <round>_<suffix>, and reads its round's conditions
+    cond = list(csv.DictReader(open(HERE / f"conditions_{rnd.split('_')[0]}.csv", encoding="utf-8-sig")))
     # the sealed file has no row column; seal.py numbered its rows by position from 1
     if len(sealed) != len(cond):
         raise SystemExit(f"sealed file has {len(sealed)} rows, conditions {len(cond)}")

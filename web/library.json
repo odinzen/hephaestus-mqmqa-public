@@ -113,6 +113,20 @@
    "blurb": "CaO-MgO: oxide liquid and the lime-periclase solid solution with its miscibility gap."
   },
   {
+   "button": "example-cao-feo-mgo-sio2",
+   "file": "CaO-FeO-MgO-SiO2-combined.dat",
+   "title": "CaO-FeO-MgO-SiO2 slag",
+   "kind": "slag",
+   "blurb": "CaO-FeO-MgO-SiO2: the iron-bearing basic slag with olivine, pyroxenes, magnesiowustite and the calcium silicates."
+  },
+  {
+   "button": "example-slag5",
+   "file": "CaO-FeO-MgO-Al2O3-SiO2.dat",
+   "title": "Five-oxide iron-saturated slag",
+   "kind": "slag",
+   "blurb": "CaO-FeO-MgO-Al2O3-SiO2 at iron saturation: the blast-furnace and steelmaking slag family, with spinel, melilite and the aluminosilicates. Its liquid still splits in parts of the basic region."
+  },
+  {
    "button": "example-nacl-kcl",
    "file": "NaCl-KCl.dat",
    "title": "NaCl-KCl salt",

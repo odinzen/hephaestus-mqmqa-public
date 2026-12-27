@@ -1,0 +1,1083 @@
+{
+ "purpose": "Inputs and conditions for recomputing the FactSage MQMQA results published for the NaCl-NaI-MgCl2-MgI2 reciprocal liquid (Na+, Mg2+ // Cl-, I-), to test the weight of the reciprocal quadruplets in the chi variables of the binary G-code terms. This file holds no result values; the published values are sealed in factsage_published.json (hash in SEALED_HASHES.txt).",
+ "created_utc": "2026-11-29",
+ "transcription": "All parameters were transcribed from page images rendered at 200 to 500 dpi from the local PDF (Table 2 is printed rotated and was rendered rotated), and compared with the PDF text layer (which drops minus signs and scrambles subscripts and the rotated table). Signs, subscripts and superscripts come from the images. Numbers keep the printed thousands commas and 'x 10^n' notation as strings. Check any parameter against the cited table or equation before use.",
+ "sources_file": "SOURCES.md",
+ "source": {
+  "citation": "D.C. Alders, B.A.S. Rooijakkers, R.J.M. Konings, A.L. Smith, Experimental Investigation and Thermodynamic Modeling Assessment of the NaCl-NaI-MgCl2-MgI2 Quaternary System, J. Phys. Chem. C 129 (2025) 2726-2738",
+  "doi": "10.1021/acs.jpcc.4c07788",
+  "license": "CC BY 4.0 (printed on the first article page)",
+  "first_author_note": "the first author is printed as Dennis C. Alders (the task brief said L. Alders)",
+  "local_copy": "juno\\literature\\_cross-cutting\\methods\\Alders_etal_2025_JPCC129_2726_NaCl-NaI-MgCl2-MgI2_assessment.pdf",
+  "supporting_information": "juno\\literature\\_cross-cutting\\methods\\Alders_etal_2025_JPCC129_2726_NaCl-NaI-MgCl2-MgI2_supporting_information.pdf (Tables S1-S4 experimental DSC data and Figure S1 XRD only; no model parameters and no calculated values)"
+ },
+ "software": "FactSage. Text 2.2: 'using the FactSage software, Version 8.2.[18]'; reference 18 reads 'Centre for Research in Computational Thermochemistry, FactSage 7.2 [computer software]'. The version is therefore inconsistent (8.2 in text, 7.2 in the reference list).",
+ "databases": "No FactSage database is named. Pure-substance data: NaI, MgCl2, MgI2 from NIST-JANAF (Chase [10]); NaCl from van Oudenaren et al. [19] and Dumaire et al. [21]; NaMgCl3 and Na2MgCl4 Cp from Chartrand and Pelton [24]. Solid-solution description 'consistent with the description of the JRC Molten Salt Database (JRCMSD).[26]'. All pure-phase data used are printed in Table 2.",
+ "model_type_statements": [
+  "Abstract: 'with the quadruplet approximation in the modified quasichemical model for the liquid phase, and two-sublattice polynomial models for the solid solution phases.'",
+  "2.2.2: 'The excess Gibbs energy terms of the liquid solution are modeled using the quasi-chemical formalism in the quadruplet approximation, as proposed by Pelton et al.,[25]' (ref 25 = Pelton, Chartrand, Eriksson, Metall. Mater. Trans. A 32 (2001) 1409-1416, MQM Part IV).",
+  "2.2.2: 'Using the data for the binary systems as a basis, extrapolations to the ternary and quaternary fields were made with Kohler/Toop interpolations, due to the asymmetry of the system. In this work, MgCl2 and MgI2 are considered asymmetric components, as their ionic structure in the liquid (i.e., molecular species) is different from the sodium halides (i.e., ionic species).'",
+  "No FactSage model keyword (SUBG, SUBQ) is printed, no zeta values are printed, and the 2011 chi modification (Lambotte and Chartrand) is not mentioned. The chi definition printed (Eq. 10) is the binary one only. Figure 15 carries the in-plot label 'Meltsoln' (top left), apparently the FactSage solution name of the liquid; not explained in the text."
+ ],
+ "pressure": "not stated anywhere; FactSage default 1 atm assumed",
+ "gas": "no gas phase is mentioned in the paper; all targets are condensed-phase equilibria",
+ "phases": {
+  "LIQUID": "MQMQA (quadruplet approximation), cations Na+ and Mg2+, anions Cl- and I-; quadruplets Na2/Cl2, Mg2/Cl2, Na2/I2, Mg2/I2 (unary), NaMg/Cl2, NaMg/I2, Na2/ClI, Mg2/ClI (binary), NaMg/ClI (reciprocal, coordination numbers not listed).",
+  "stoichiometric": [
+   "NaCl(s)",
+   "NaI(s)",
+   "MgCl2(s)",
+   "MgI2(s)",
+   "NaMgCl3(s)",
+   "Na2MgCl4(s)",
+   "Na6MgCl8(s)",
+   "Na2Mg3Cl8(s)"
+  ],
+  "stoichiometric_note": "Table 2 lists these with their liquids NaCl(l), NaI(l), MgCl2(l), MgI2(l). NaCl, NaI, MgCl2 and MgI2 are also end members of the solid solutions below, so in the model they may exist only inside those solutions; the paper does not say.",
+  "solid_solutions": {
+   "model_text": "2.2.3: 'The thermodynamic description of solid solutions is done using the two-sublattice polynomial model to be consistent with the description of the JRC Molten Salt Database (JRCMSD).[26]' Eqs. 18-20 (below) are one-site (substitutional) in form: X_A, X_B are 'site molar fractions of the end-members A and B', y_A, y_B charge-equivalent site fractions.",
+   "eq18": "G(T) = X_A*G^0_A + X_B*G^0_B + X_A*R*T*ln(X_A) + X_B*R*T*ln(X_B) + dG^excess_m",
+   "eq19": "dG^excess_m = Sum_{i,j>=1} y_A^i y_B^i L^{ij}_{AB}   [printed with superscript i on both y; the specific Eqs. 21-23 use y_A^i y_B^j]",
+   "eq20": "y_A = q^A X_A / (q^A X_A + q^B X_B), q^i the charge of species i",
+   "eq21_NaCl_NaI": "dG^excess_{m,ICl} = y_I y_Cl (30,000 - 5T)",
+   "eq22_NaI_MgI2": "dG^excess_{m,NaMg} = y_Na y_Mg (-1000) + y_Na y_Mg^2 (14,000) + y_Na^2 y_Mg (9000)",
+   "eq23_MgCl2_MgI2": "dG^excess_{m,ICl} = y_I y_Cl (-1000 + 6.5T) + y_I y_Cl^2 (20,000) + y_I^2 y_Cl (10T)",
+   "units": "not printed (J/mol of formula presumably; per formula unit or per charge equivalent not stated)",
+   "phase_names_printed": {
+    "Na(Cl,I) rock salt": "'Na1-xIxCl1-x' (Figure 15 caption, field A); 'NaIxCl1-x' (Figure 6 in-plot label, NaI side only); excess Eq. 21",
+    "NaI-rich (Na,Mg)I": "'Na1-xMgxI1+x' (Table 8 every row, text 3.5.2, Figure 3 label); excess Eq. 22",
+    "MgI2-rich (Mg,Na)I": "'NayMg1-yI2-y' (SI Table S4), 'Mg1-yNayI2-y' (Table 8 last row, Figure 3 label); excess Eq. 22",
+    "MgCl2-rich Mg(Cl,I)2": "'MgCl2-2xI2x' (Tables 7 and 8, Figure 13 label), 'MgCl2-2yI2y' (Figure 15 caption, field H); excess Eq. 23",
+    "MgI2-rich Mg(I,Cl)2": "'MgI2-2yCl2y' (Tables 7 and 8), 'MgI2-2xCl2x' (Figure 15 caption, field G); excess Eq. 23",
+    "names with Cl and Na-Mg mixing": "'Na1-xMgxCl1+x' (Figure 15 field J, in-plot labels of Figures 11 and 13, Table 5 reaction) and 'NayMg1-yCl2-y' (Figure 15 field I, Table 5 reaction). Table 5 is the NaI-MgI2 table, so these names look like typos for the iodide solutions; Figure 11's label 'NaCl + Na1-xMgxCl1+x + Na6MgCl8' lists it beside NaCl. No NaCl-MgCl2 solid-solution parameter is printed and Figure 1 shows none."
+   },
+   "contradiction_NaCl_NaI": "Text 3.3: 'Oonk et al. suggest that negligible solid solubility in the Na(Cl,I) system can be expected based on the crystal sizes, so for this reason, solid solubility has been included in the thermodynamic model shown in Figure 6.' Summary: 'NaCl-NaI, which has been assessed as a simple binary eutectic. In contrast to previous assessments, no solid solubility has been included in this model.' Eq. 21 nevertheless prints an excess term, and Figure 6 shows a labelled NaIxCl1-x field.",
+   "not_printed": [
+    "which sublattices each solution has and which ions mix on them (the text says two-sublattice, the equations are one-site)",
+    "whether the NaI-rich and MgI2-rich (Na,Mg)I solutions are one phase with a miscibility gap or two phases; likewise for the two Mg(Cl,I)2 solutions and for Na(Cl,I)",
+    "end-member Gibbs energies for components dissolved in a foreign structure (MgI2 in the NaI rock-salt lattice, NaI in the MgI2 lattice, MgCl2 in MgI2 if separate phases, and so on); Table 2 gives only the pure stable solids",
+    "whether any solid solution dissolves the third and fourth ions (e.g. Cl in Na1-xMgxI1+x) inside the reciprocal system; the Table 8 phases all lie inside it",
+    "the vacancy treatment implied by Na1-xMgxI1+x (charge balance of Mg2+ substituting Na+)"
+   ]
+  }
+ },
+ "parameters": {
+  "pure_phases": {
+   "table": "Table 2, 'Thermodynamic Functions Used in the CALPHAD Model in This Work'; footnote a 'Optimized values are marked in bold.' (bold: dH298 and S298 of the four intermediates)",
+   "eq1": "G(T) = dfH^o_m(298) - S^o_m(298) T + Int_298^T Cp,m(T) dT - T Int_298^T Cp,m(T)/T dT  (T in K)",
+   "eq2": "Cp,m(T) = a + bT + cT^-2 + dT^2 + eT^1/2",
+   "cp_form_conflict": "Eq. 2 prints dT^2; the Table 2 column header prints 'Cp,m(T)(J K^-1 mol^-1) = a + bT + cT^-2 + dT + eT^(1/2)', i.e. d multiplies T. The d values (order 1e-5 to 1e-9) fit T^2 (as in the JANAF-type fits). e multiplies T^(1/2) (positive exponent) in both places.",
+   "columns": "compound; dfH^o_m(298) (J mol^-1); S^o_m(298) (J K^-1 mol^-1); a; b; c; d; e; temperature range (K); source",
+   "lower_limit": "ranges are printed starting at 298 (not 298.15)",
+   "data": {
+    "NaCl(s)": {
+     "dH298_J": "-411,260",
+     "S298_J_K": "72.15",
+     "source": "van Oudenaren et al. [19]",
+     "cp": [
+      {
+       "T_range_K": "[298-1074]",
+       "a": "47.72158",
+       "b": "0.0057",
+       "c": "-882.996",
+       "d": "1.21466 x 10^-5",
+       "e": ""
+      }
+     ]
+    },
+    "NaCl(l)": {
+     "dH298_J": "-383,060",
+     "S298_J_K": "98.407",
+     "source": "Dumaire et al. [21]",
+     "cp": [
+      {
+       "T_range_K": "[1074-2500]",
+       "a": "47.72158",
+       "b": "0.0057",
+       "c": "-882.996",
+       "d": "1.21466 x 10^-5",
+       "e": ""
+      },
+      {
+       "T_range_K": "[1074-2500]",
+       "a": "68",
+       "b": "",
+       "c": "",
+       "d": "",
+       "e": ""
+      }
+     ],
+     "note": "two Cp rows are printed, both with the range [1074-2500]; the first repeats the NaCl(s) coefficients. The first row presumably belongs to [298-1074] (same pattern as MgI2(l)), but that is not what is printed."
+    },
+    "NaI(s)": {
+     "dH298_J": "-289,630",
+     "S298_J_K": "98.56",
+     "source": "Chase [10] (NIST-JANAF)",
+     "cp": [
+      {
+       "T_range_K": "[298-934]",
+       "a": "41.97056",
+       "b": "0.0251811",
+       "c": "232,099.4",
+       "d": "4.761618 x 10^-9",
+       "e": ""
+      }
+     ],
+     "note": "c is printed positive (no minus sign on the page image)"
+    },
+    "NaI(l)": {
+     "dH298_J": "-271,470",
+     "S298_J_K": "112.518439094993",
+     "source": "Chase [10]",
+     "cp": [
+      {
+       "T_range_K": "[934-3400]",
+       "a": "67",
+       "b": "",
+       "c": "",
+       "d": "",
+       "e": ""
+      }
+     ],
+     "note": "no Cp segment is printed for 298-934 K, so the integration path for the liquid from 298 K is not given (the NaCl(l) and MgI2(l) rows suggest the solid Cp is used below the melting point)"
+    },
+    "MgCl2(s)": {
+     "dH298_J": "-641,616",
+     "S298_J_K": "89.629",
+     "source": "Chase [10]",
+     "cp": [
+      {
+       "T_range_K": "[298-2000]",
+       "a": "54.5843",
+       "b": "0.0214213",
+       "c": "-1,112,119",
+       "d": "-2.3567 x 10^-6",
+       "e": "399.177"
+      }
+     ]
+    },
+    "MgCl2(l)": {
+     "dH298_J": "-601,680.1",
+     "S298_J_K": "129.236",
+     "source": "Chase [10]",
+     "cp": [
+      {
+       "T_range_K": "[298-660]",
+       "a": "193.4089",
+       "b": "-0.3620139",
+       "c": "-3,788,504",
+       "d": "3.199871 x 10^-4",
+       "e": ""
+      },
+      {
+       "T_range_K": "[660-2500]",
+       "a": "92.048",
+       "b": "",
+       "c": "",
+       "d": "",
+       "e": ""
+      }
+     ]
+    },
+    "MgI2(s)": {
+     "dH298_J": "-370,000",
+     "S298_J_K": "134",
+     "source": "Chase [10]",
+     "cp": [
+      {
+       "T_range_K": "[298-906]",
+       "a": "68.94675",
+       "b": "0.01854692",
+       "c": "-237.9452",
+       "d": "1.12469 x 10^-8",
+       "e": ""
+      }
+     ]
+    },
+    "MgI2(l)": {
+     "dH298_J": "-344,000",
+     "S298_J_K": "162.698",
+     "source": "Chase [10]",
+     "cp": [
+      {
+       "T_range_K": "[298-906]",
+       "a": "68.94675",
+       "b": "0.01854692",
+       "c": "-237.9452",
+       "d": "1.12469 x 10^-8",
+       "e": ""
+      },
+      {
+       "T_range_K": "[906-2000]",
+       "a": "100",
+       "b": "",
+       "c": "",
+       "d": "",
+       "e": ""
+      }
+     ]
+    },
+    "NaMgCl3(s)": {
+     "dH298_J": "-1,063,200",
+     "S298_J_K": "155.5",
+     "optimized_bold": [
+      "dH298",
+      "S298"
+     ],
+     "source": "Chartrand and Pelton [24], this work",
+     "cp": [
+      {
+       "T_range_K": "[298-1000]",
+       "a": "90",
+       "b": "0.075",
+       "c": "",
+       "d": "",
+       "e": ""
+      }
+     ]
+    },
+    "Na2MgCl4(s)": {
+     "dH298_J": "-1,486,000",
+     "S298_J_K": "211",
+     "optimized_bold": [
+      "dH298",
+      "S298"
+     ],
+     "source": "Chartrand and Pelton [24], this work",
+     "cp": [
+      {
+       "T_range_K": "[298-773]",
+       "a": "135",
+       "b": "0.1125",
+       "c": "",
+       "d": "",
+       "e": ""
+      }
+     ]
+    },
+    "Na6MgCl8(s)": {
+     "dH298_J": "-3,148,000",
+     "S298_J_K": "481.5",
+     "optimized_bold": [
+      "dH298",
+      "S298"
+     ],
+     "source": "This work",
+     "cp": [
+      {
+       "T_range_K": "[298-6000]",
+       "a": "340.9138",
+       "b": "0.055621",
+       "c": "-1,117,417",
+       "d": "7.05 x 10^-5",
+       "e": "399.177"
+      }
+     ],
+     "note": "Cp equals 6 NaCl(s) + 1 MgCl2(s) (Neumann-Kopp, text 2.2.1), checked by the transcriber"
+    },
+    "Na2Mg3Cl8(s)": {
+     "dH298_J": "-2,766,000",
+     "S298_J_K": "410",
+     "optimized_bold": [
+      "dH298",
+      "S298"
+     ],
+     "source": "This work",
+     "cp": [
+      {
+       "T_range_K": "[298-6000]",
+       "a": "252.3333",
+       "b": "0.059943",
+       "c": "-2,226,887",
+       "d": "3.17 x 10^-5",
+       "e": "798.354"
+      }
+     ],
+     "note": "TRANSCRIBER CHECK: the printed Cp coefficients equal 3 NaCl(s) + 2 MgCl2(s) to every printed digit, not the 2 NaCl + 3 MgCl2 that the formula Na2Mg3Cl8 implies (text says Neumann-Kopp). Transcribed as printed. Figures 14 and S1 captions also name a phase 'Na3Mg2Cl8'."
+    }
+   },
+   "printed_precision": "dH to 1 J/mol (MgCl2(l) 0.1 J/mol); S to 0.001-0.01 J/mol/K (NaI(l) printed to 12 decimals, 112.518439094993); Cp coefficients 2 to 7 significant digits as printed; range limits integer K"
+  },
+  "liquid_coordination_numbers": {
+   "source": "Table 3, 'Coordination Numbers Used in the CALPHAD Model Presented in This Work'; columns A, B, X, Y, Z^A_AB/XY, Z^B_AB/XY, Z^X_AB/XY, Z^Y_AB/XY",
+   "charges": {
+    "Na+": 1,
+    "Mg2+": 2,
+    "Cl-": -1,
+    "I-": -1
+   },
+   "eq3": "q_A/Z^A_{AB/XY} + q_B/Z^B_{AB/XY} = q_X/Z^X_{AB/XY} + q_Y/Z^Y_{AB/XY}",
+   "rows_as_printed": [
+    {
+     "A": "Na",
+     "B": "Na",
+     "X": "Cl",
+     "Y": "Cl",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 6,
+     "ZY": 6
+    },
+    {
+     "A": "Mg",
+     "B": "Mg",
+     "X": "Cl",
+     "Y": "Cl",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 3,
+     "ZY": 3
+    },
+    {
+     "A": "Na",
+     "B": "Na",
+     "X": "I",
+     "Y": "I",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 6,
+     "ZY": 6
+    },
+    {
+     "A": "Mg",
+     "B": "Mg",
+     "X": "I",
+     "Y": "I",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 3,
+     "ZY": 3
+    },
+    {
+     "A": "Na",
+     "B": "Mg",
+     "X": "Cl",
+     "Y": "Cl",
+     "ZA": 3,
+     "ZB": 6,
+     "ZX": 3,
+     "ZY": 3
+    },
+    {
+     "A": "Na",
+     "B": "Mg",
+     "X": "I",
+     "Y": "I",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 4,
+     "ZY": 4
+    },
+    {
+     "A": "Mg",
+     "B": "Mg",
+     "X": "Cl",
+     "Y": "I",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 3,
+     "ZY": 3
+    },
+    {
+     "A": "Na",
+     "B": "Na",
+     "X": "Cl",
+     "Y": "I",
+     "ZA": 6,
+     "ZB": 6,
+     "ZX": 6,
+     "ZY": 6
+    }
+   ],
+   "check": "all eight rows satisfy Eq. 3 (checked by the transcriber)",
+   "cation_cl_vs_i": "Unary and anion-binary quadruplets: Z_Na = 6 and Z_Mg = 6 with both Cl and I. Cation-binary quadruplets differ: NaMg/Cl2 has Z_Na = 3, Z_Mg = 6, Z_Cl = 3; NaMg/I2 has Z_Na = 6, Z_Mg = 6, Z_I = 4. So Na's coordination in the NaMg quadruplet differs between Cl and I (3 vs 6), and so does the anion's (3 vs 4).",
+   "reciprocal_NaMg_ClI": "NOT LISTED in Table 3, and the text gives no value and no rule. Presumably the FactSage default from the unary/binary values (Pelton et al. 2001 [25]); the rule is not printed in this paper.",
+   "zeta": "not printed",
+   "printed_precision": "integers"
+  },
+  "liquid_excess": {
+   "units": "not printed (J/mol of the quadruplet reaction by FactSage convention; T in K)",
+   "eq4": "(A2X2)quad + (B2X2)quad -> 2(ABX2)quad, Dg_{AB/XX}",
+   "eq5": "(A2X2)quad + (A2Y2)quad -> 2(A2XY)quad, Dg_{AA/XY}",
+   "eq6": "(ABX2) + (ABY2) + (A2XY) + (B2XY) -> 4(ABXY), Dg_{AB/XY}",
+   "eq6_note": "printed with coefficient 1 on each reactant and 4(ABXY) (the Lambotte-Chartrand and Pelton form is 1/2(...) = 2[ABXY]); as printed",
+   "eq7": "Dg_{AB/XX} = Dg^0_{AB/XX} + Sum_{i>=1} g^{i0}_{AB/XX} chi^i_{AB/XX} + Sum_{j>=1} g^{0j}_{AB/XX} chi^j_{BA/XX}",
+   "eq8": "Dg_{AA/XY} = Dg^0_{AA/XY} + Sum_{i>=1} g^{i0}_{AA/XY} chi^i_{AA/XY} + Sum_{j>=1} g^{0j}_{AA/XY} chi^j_{AA/YX}",
+   "eq9": "Dg_{AB/XY} = Dg^0_{AB/XY} + Sum_{i>=1}( g^i_{AB/XY(AX)} chi^i_{AA/XX} + g^i_{AB/XY(BX)} chi^j_{BB/XX} + g^i_{AB/XY(AY)} chi^j_{AA/YY} + g^i_{AB/XY(BY)} chi^j_{BB/YY} )   [printed with exponent j on the last three chi although the sum runs over i]",
+   "text_after_eq9": "'In eq 7, the terms Dg^0_AB/XX, g^i0_AB/XX, and g^0j_AB/XX are composition-independent coefficients that may depend on temperature. The composition dependence of the Gibbs energy is apparent through chi_AB/XX as these are defined as per eq 10. In this equation, X_AA is the cation-cation pair fraction or the molar fraction of the quadruplet containing two cations A. For this binary system, {X_AA + X_AB + X_BB} is equal to one.'",
+   "eq10": "chi_{AB/XX} = X_AA / (X_AA + X_AB + X_BB)",
+   "chi_reciprocal_definition": "NOT PRINTED. Eq. 10 is the binary definition only; how chi is evaluated when the liquid holds both anions (and the A2XY, ABXY weights) is not given. The task assumes the post-2011 definition (0.5 weight).",
+   "chi_subscript_convention": "By Eq. 10 the first-written cation pair is the numerator: chi_{NaMg/ClCl} has X_NaNa (Na2Cl2) in the numerator, chi_{MgNa/ClCl} has X_MgMg. For the anion binaries (Eqs. 8, 13, 14) the paper gives no definition; by analogy chi_{NaNa/ICl} and chi_{MgMg/ICl} would have the I2 quadruplet in the numerator and chi_{MgMg/ClI} the Cl2 quadruplet. Subscripts read from page images.",
+   "form": "every binary term is G-code (powers of chi); no Q-code (no Y or X powers) in any binary",
+   "eq11_NaMg_ClCl": "Dg_{NaMg/ClCl} = -10200 - 0.75T + (660.5) chi_{NaMg/ClCl} + (-4650) chi_{MgNa/ClCl}",
+   "eq11_terms": [
+    {
+     "variable": "none",
+     "a": "-10200",
+     "b_per_K": "-0.75"
+    },
+    {
+     "variable": "chi_NaMg/ClCl",
+     "power": 1,
+     "a": "660.5",
+     "b_per_K": "0"
+    },
+    {
+     "variable": "chi_MgNa/ClCl",
+     "power": 1,
+     "a": "-4650",
+     "b_per_K": "0"
+    }
+   ],
+   "eq12_NaMg_II": "Dg_{NaMg/II} = -5500 + 3.5T + (-3000 - 3.5T) chi_{NaMg/II} + (500 + 0.2T) chi_{MgNa/II} + (2T) chi^2_{NaMg/II}",
+   "eq12_terms": [
+    {
+     "variable": "none",
+     "a": "-5500",
+     "b_per_K": "3.5"
+    },
+    {
+     "variable": "chi_NaMg/II",
+     "power": 1,
+     "a": "-3000",
+     "b_per_K": "-3.5"
+    },
+    {
+     "variable": "chi_MgNa/II",
+     "power": 1,
+     "a": "500",
+     "b_per_K": "0.2"
+    },
+    {
+     "variable": "chi_NaMg/II",
+     "power": 2,
+     "a": "0",
+     "b_per_K": "2"
+    }
+   ],
+   "eq13_NaNa_ClI": "Dg_{NaNa/ClI} = 550 + 0.5T + (300 + 1.5T) chi_{NaNa/ICl}",
+   "eq13_terms": [
+    {
+     "variable": "none",
+     "a": "550",
+     "b_per_K": "0.5"
+    },
+    {
+     "variable": "chi_NaNa/ICl",
+     "power": 1,
+     "a": "300",
+     "b_per_K": "1.5"
+    }
+   ],
+   "eq14_MgMg_ClI": "Dg_{MgMg/ClI} = 3000 - T + (-4T) chi_{MgMg/ClI} + (3000 + 3T) chi_{MgMg/ICl} + (1500) chi^2_{MgMg/ClI} + (-1500) chi^2_{MgMg/ICl}",
+   "eq14_terms": [
+    {
+     "variable": "none",
+     "a": "3000",
+     "b_per_K": "-1"
+    },
+    {
+     "variable": "chi_MgMg/ClI",
+     "power": 1,
+     "a": "0",
+     "b_per_K": "-4"
+    },
+    {
+     "variable": "chi_MgMg/ICl",
+     "power": 1,
+     "a": "3000",
+     "b_per_K": "3"
+    },
+    {
+     "variable": "chi_MgMg/ClI",
+     "power": 2,
+     "a": "1500",
+     "b_per_K": "0"
+    },
+    {
+     "variable": "chi_MgMg/ICl",
+     "power": 2,
+     "a": "-1500",
+     "b_per_K": "0"
+    }
+   ],
+   "reciprocal_and_ternary_text": "2.2.2: 'The ternary and reciprocal interaction parameters needed to optimize the pseudobinaries NaI-MgCl2 and NaCl-MgI2, as well as the quaternary field, are given in eqs 15-17.' 3.5.1 and 3.5.2: 'reciprocal terms were added to the CALPHAD model as listed in Section 2.2.2.'",
+   "eq15": "Dg^0_{NaMg/ClI(NaCl)} = -3000",
+   "eq16": "Dg^0_{NaMg/ClI(NaI)} = -3000",
+   "eq15_16_reading": "Reciprocal (NaMg/ClI) terms with a subsystem tag in parentheses, (NaCl) and (NaI), and superscript 0. Eq. 9 names reciprocal coefficients g^i_{AB/XY(AX)} multiplying chi^i_{AA/XX}, with i >= 1; a superscript 0 would make chi^0 = 1, i.e. two constant terms. TRANSCRIBER DOUBT: whether the superscript 0 means power 0 (constant, so the two add to the composition-independent part) or is a label for the first-order term in the chi of the NaCl and NaI subsystems is not stated. Units not printed.",
+   "eq17": "Dg^001_{NaMg/ClCl(I)} = -3000",
+   "eq17_reading": "Ternary term on the NaMg/Cl2 binary quadruplet with I as the third component (on the anion sublattice), exponents 001. The composition variable carrying the third exponent (Y_I, or an I-containing quadruplet fraction or chi) is not printed; nor is the Kohler/Toop assignment for this anion-side ternary.",
+   "terms_absent": "No term is printed for the NaMg/I2 quadruplet with Cl as third component, none on the anion binaries with a third cation, and no Dg^0_{NaMg/ClI} beyond Eqs. 15-16.",
+   "printed_precision": "constants to 1 J/mol (660.5 to 0.1 J/mol); T coefficients printed as 0.2, 0.5, 0.75, 1, 1.5, 2, 3, 3.5, 4 J/mol/K"
+  },
+  "solid_solution_excess": "see phases.solid_solutions (Eqs. 21-23); printed_precision: constants to 1 J/mol, T coefficients to 0.5 J/mol/K"
+ },
+ "references_cited_for_the_model": {
+  "[10]": "M.W. Chase Jr., NIST-JANAF thermochemical tables, J. Phys. Chem. Ref. Data Monograph 9 (1998) 1-1951",
+  "[18]": "Centre for Research in Computational Thermochemistry, FactSage 7.2 [computer software]",
+  "[19]": "G. van Oudenaren, J.A. Ocadiz-Flores, A.L. Smith, J. Mol. Liq. 342 (2021) 117470",
+  "[21]": "T. Dumaire, J.A. Ocadiz-Flores, R.J.M. Konings, A.L. Smith, Calphad 79 (2022) 102496",
+  "[24]": "P. Chartrand, A.D. Pelton, Can. Metall. Q. 40 (2001) 13-32",
+  "[25]": "A.D. Pelton, P. Chartrand, G. Eriksson, Metall. Mater. Trans. A 32 (2001) 1409-1416 (MQM Part IV)",
+  "[26]": "O. Benes, Thermodynamic database on molten salt reactor systems (Technical Report), 2021"
+ },
+ "printed_precision_summary": {
+  "Table 2": "dH to 1 J/mol (0.1 for MgCl2(l)); S to 0.001-0.01 J/mol/K; Cp 2-7 significant digits",
+  "Table 3": "integers",
+  "liquid excess (Eqs. 11-17)": "1 J/mol or 0.1 J/mol; T coefficients to 0.01-1 J/mol/K",
+  "solid excess (Eqs. 21-23)": "1 J/mol; T coefficients 0.5 J/mol/K",
+  "Tables 4-7 calculated values": "T to 1 K; compositions 1-3 decimals",
+  "Table 8 calculated values": "T to 1 K; equivalent fractions to 0.01",
+  "Figure 15 corner labels": "T to 1 K"
+ },
+ "targets": [
+  {
+   "id": "A01",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaCl, x(MgCl2) = 0; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, NaCl = L",
+   "source": "Table 4, column 'modeling (T (K)) this work', row x(MgCl2) = 0",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only (Table 2 NaCl(s), NaCl(l); see the NaCl(l) Cp note)"
+  },
+  {
+   "id": "A02",
+   "quantity": "peritectic temperature, T",
+   "conditions": "NaCl-MgCl2 binary; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "peritectic, Na6MgCl8 = NaCl + L'",
+   "source": "Table 4, column 'modeling (T (K)) this work', row 'peritectic Na6MgCl8 = NaCl + L''",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "the row's x(MgCl2) is the compound composition, not a calculated liquid composition; only T is sealed"
+  },
+  {
+   "id": "A03",
+   "quantity": "peritectic temperature, T",
+   "conditions": "NaCl-MgCl2 binary; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "peritectic, Na2MgCl4 = Na6MgCl8 + L'",
+   "source": "Table 4, column 'modeling (T (K)) this work', row 'peritectic Na2MgCl4 = Na6MgCl8 + L''",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "the row's x(MgCl2) is the compound composition, not a calculated liquid composition; only T is sealed"
+  },
+  {
+   "id": "A04",
+   "quantity": "eutectic temperature T and liquid composition",
+   "conditions": "NaCl-MgCl2 binary, composition as mole fraction MgCl2 x(MgCl2); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "eutectic, Na2MgCl4 + NaMgCl3 = L",
+   "source": "Table 4, column 'modeling (T (K)) this work', row 'eutectic' (x from the shared x(MgCl2) column)",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 1 K, x 0.001",
+   "computable_from_printed_data": true,
+   "composition_basis": "x(MgCl2), mole fraction",
+   "note": "the x column is shared by the model and experimental columns; taken as the calculated eutectic liquid composition (not stated)"
+  },
+  {
+   "id": "A05",
+   "quantity": "peritectic temperature, T",
+   "conditions": "NaCl-MgCl2 binary; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "peritectic, NaMgCl3 = Na2Mg3Cl8 + L'",
+   "source": "Table 4, column 'modeling (T (K)) this work', row 'peritectic NaMgCl3 = Na2Mg3Cl8 + L''",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "the row's x(MgCl2) is the compound composition, not a calculated liquid composition; only T is sealed"
+  },
+  {
+   "id": "A06",
+   "quantity": "peritectic temperature, T",
+   "conditions": "NaCl-MgCl2 binary; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "peritectic, Na2Mg3Cl8 = MgCl2 + L'",
+   "source": "Table 4, column 'modeling (T (K)) this work', row 'peritectic Na2Mg3Cl8 = MgCl2 + L''",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "the row's x(MgCl2) is the compound composition, not a calculated liquid composition; only T is sealed; Na2Mg3Cl8 Cp transcription check applies"
+  },
+  {
+   "id": "A07",
+   "quantity": "melting temperature, T",
+   "conditions": "pure MgCl2, x(MgCl2) = 1; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, MgCl2 = L",
+   "source": "Table 4, column 'modeling (T (K)) this work', row x(MgCl2) = 1",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A08",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaI; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, NaI = L",
+   "source": "Table 5, column 'T (K) CALPHAD', row 0",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A09",
+   "quantity": "eutectic temperature T and liquid composition",
+   "conditions": "NaI-MgI2 binary; composition column printed 'x(MgCl2)' in Table 5 (a typo for x(MgI2), the table is the NaI-MgI2 system); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "eutectic, printed 'Na1-xMgxCl1+x + NayMg1-yCl2-y = L' (Cl presumably a typo for I)",
+   "source": "Table 5, column 'T (K) CALPHAD', eutectic row",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 1 K, x 0.1",
+   "computable_from_printed_data": false,
+   "composition_basis": "printed column x(MgCl2), meaning x(MgI2), mole fraction",
+   "note": "needs the NaI-MgI2 solid solutions (Eq. 22) and the Gibbs energies of the dissolved end members, not printed. The x column is shared with the experimental columns; whether it is the calculated liquid composition is not stated."
+  },
+  {
+   "id": "A10",
+   "quantity": "melting temperature, T",
+   "conditions": "pure MgI2; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, MgI2 = L",
+   "source": "Table 5, column 'T (K) CALPHAD', row 1",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A11",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaCl; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, NaCl = L",
+   "source": "Table 6, column 'T (K) CALPHAD', row x(NaI) = 0",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A12",
+   "quantity": "eutectic temperature T and liquid composition",
+   "conditions": "NaCl-NaI binary, x(NaI) mole fraction; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "eutectic, NaCl + NaI = L",
+   "source": "Table 6, column 'T (K) CALPHAD', eutectic row",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 1 K, x 0.001",
+   "computable_from_printed_data": true,
+   "composition_basis": "x(NaI), mole fraction",
+   "note": "computable if the solid is pure NaCl and NaI, or the single Na(Cl,I) solution of Eq. 21 with end members NaCl(s), NaI(s); the paper contradicts itself on solid solubility (see phases.solid_solutions.contradiction_NaCl_NaI)"
+  },
+  {
+   "id": "A13",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaI; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, NaI = L",
+   "source": "Table 6, column 'T (K) CALPHAD', row x(NaI) = 1",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A14",
+   "quantity": "melting temperature, T",
+   "conditions": "pure MgCl2; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, MgCl2 = L",
+   "source": "Table 7, column 'T (K) CALPHAD', row x(MgI2) = 0",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A15",
+   "quantity": "eutectic temperature T and liquid composition",
+   "conditions": "MgCl2-MgI2 binary, x(MgI2) mole fraction; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "eutectic, MgCl2-2xI2x + MgI2-2yCl2y = L",
+   "source": "Table 7, column 'T (K) CALPHAD', eutectic row",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "T 1 K, x 0.001",
+   "computable_from_printed_data": false,
+   "composition_basis": "x(MgI2), mole fraction",
+   "note": "needs the Mg(Cl,I)2 solid solutions (Eq. 23): one phase with end members MgCl2(s), MgI2(s) would be computable from printed data; two phases need unprinted end-member data. Not stated which."
+  },
+  {
+   "id": "A16",
+   "quantity": "melting temperature, T",
+   "conditions": "pure MgI2; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "congruent melting, MgI2 = L",
+   "source": "Table 7, column 'T (K) CALPHAD', row x(MgI2) = 1",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "unary data only"
+  },
+  {
+   "id": "A17",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + NaCl, Na6MgCl8, Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 1 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A18",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + Na2MgCl4, Na6MgCl8, Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 2 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A19",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + MgI2-2yCl2y, Na2Mg3Cl8, Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 3 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A20",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + Na2Mg3Cl8, NaMgCl (printed without subscript 3, presumably NaMgCl3), Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 4 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A21",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + Na2MgCl4, NaMgCl3, Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 5 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A22",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + MgI2-2yCl2y, MgCl2-2xI2x, Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 6 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A23",
+   "quantity": "invariant temperature T and liquid composition (two equivalent fractions)",
+   "conditions": "liquid composition at a four-phase invariant of the reciprocal system (liquid + three solids), given as equivalent fractions 2Mg/(Na + 2Mg) and I/(Cl + I) (Table 8 headers 'fraction 2Mg/(Na + 2Mg)' and 'fraction I/(Cl + I)'; Figure 15 axes 'Equivalent fraction 2Mg/(Na+2Mg)' and 'Equivalent fraction I/(Cl+I)'); gas phase not mentioned anywhere in the paper; P not stated",
+   "reaction_or_phases": "liquid + MgI2-2yCl2y, Mg1-yNayI2-y, Na1-xMgxI1+x (solids as printed in the 'invariant reaction' column)",
+   "source": "Table 8, row 7 (in printed order)",
+   "digitized": false,
+   "reciprocal_interior": true,
+   "precision": "T 1 K, fractions 0.01",
+   "computable_from_printed_data": false,
+   "composition_basis": "[2Mg/(Na + 2Mg), I/(Cl + I)] equivalent fractions",
+   "note": "Table 8 does not say whether each reaction is a eutectic or a peritectic (column 'invariant reaction' lists the three solids only). Needs the solid-solution models across the reciprocal composition space (which ions each solution dissolves, end-member Gibbs energies of the dissolved components), none of which is printed."
+  },
+  {
+   "id": "A24",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaI; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "NaI = L",
+   "source": "Figure 15, printed label in parentheses under the (NaI)2 corner, top left",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "printed with a degree sign; the Figure 15 colour bar is 'T(K)' and the values are in the kelvin range, so read as K. Unary data only."
+  },
+  {
+   "id": "A25",
+   "quantity": "melting temperature, T",
+   "conditions": "pure MgI2; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "MgI2 = L",
+   "source": "Figure 15, printed label in parentheses under the MgI2 corner, top right",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "printed with a degree sign; the Figure 15 colour bar is 'T(K)' and the values are in the kelvin range, so read as K. Unary data only."
+  },
+  {
+   "id": "A26",
+   "quantity": "melting temperature, T",
+   "conditions": "pure NaCl; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "NaCl = L",
+   "source": "Figure 15, printed label in parentheses under the (NaCl)2 corner, bottom left",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "printed with a degree sign; the Figure 15 colour bar is 'T(K)' and the values are in the kelvin range, so read as K. Unary data only."
+  },
+  {
+   "id": "A27",
+   "quantity": "melting temperature, T",
+   "conditions": "pure MgCl2; condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "MgCl2 = L",
+   "source": "Figure 15, printed label in parentheses under the MgCl2 corner, bottom right",
+   "digitized": false,
+   "reciprocal_interior": false,
+   "precision": "1 K",
+   "computable_from_printed_data": true,
+   "note": "printed with a degree sign; the Figure 15 colour bar is 'T(K)' and the values are in the kelvin range, so read as K. Unary data only."
+  },
+  {
+   "id": "A28",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.05 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; NaCl-rich branch from NaCl melting; primary phase not labelled above the liquidus (rock-salt NaCl, possibly the Na(Cl,I) solution)",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A29",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.15 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; NaCl-rich branch; primary phase as A28",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 3,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A30",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.40 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; middle branch; primary phase not labelled",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A31",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.45 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; middle branch, close to where other boundaries meet it; primary phase not labelled",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 3,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A32",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.60 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgI2-rich branch; primary phase not labelled in the figure (SI Table S2 assigns the experimental liquidus at x(MgI2) = 0.68, 0.731, 0.93 to MgI2-2yCl2y)",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A33",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.65 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgI2-rich branch; as A32",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 3,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A34",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.80 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgI2-rich branch; as A32",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A35",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.85 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgI2-rich branch; as A32",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A36",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaCl-MgI2 section, x(MgI2) = 0.90 (x MgI2 + (1-x) NaCl, formula units, axis 'x(MgI2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgI2-rich branch; as A32",
+   "source": "FIGURE 11 (NaCl-MgI2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A37",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.10 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; NaI-rich branch from NaI melting; primary phase not labelled (SI Table S3 assigns the experimental liquidus at x(MgCl2) = 0.2, 0.299 to 'Na1-xMgxCl1+x')",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A38",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.25 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; NaI-rich branch; as A37",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A39",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.35 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; NaI-rich branch; as A37",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A40",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.40 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; NaI-rich branch; as A37",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A41",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.55 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgCl2-rich branch; primary phase not labelled (SI Table S3 assigns the experimental liquidus at 0.5 and 0.749 to 'MgI2-2yCl2y')",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A42",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.65 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgCl2-rich branch; as A41",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A43",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.85 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgCl2-rich branch; as A41",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  },
+  {
+   "id": "A44",
+   "quantity": "liquidus temperature, T",
+   "conditions": "NaI-MgCl2 section, x(MgCl2) = 0.90 (x MgCl2 + (1-x) NaI, formula units, axis 'x(MgCl2)'); condensed phases only (gas phase not mentioned in the paper); P not stated",
+   "reaction_or_phases": "liquid / liquid + primary solid boundary; MgCl2-rich branch; as A41",
+   "source": "FIGURE 13 (NaI-MgCl2 section), calculated liquidus (uppermost curve)",
+   "digitized": true,
+   "reciprocal_interior": true,
+   "read_uncertainty_K": 2,
+   "computable_from_printed_data": false,
+   "note": "read from the embedded raster (1250 x 878 / 1250 x 877 px); axes calibrated on the tick marks (x ticks every 0.2 = 224 px; T ticks every 100 K = about 101 px, about 1 K per px); value is the centre of the uppermost dark run in a 3 px column at the stated composition, avoiding data symbols and text. Primary solid is a solid solution or a phase of uncertain model (see phases.solid_solutions), so a recomputation needs an assumption about it; for A28-A29 pure NaCl or the Eq. 21 Na(Cl,I) phase would suffice."
+  }
+ ],
+ "excluded": [
+  "Experimental values in Tables 1, 4-7 and SI Tables S1-S4, and all experimental points in the figures (not targets).",
+  "The 'Chartrand' modeling column of Table 4 (values from the Chartrand and Pelton 2001 model, not this one).",
+  "Text 3.5.2: amount of Na2Mg3Cl8 predicted at room temperature at x(MgCl2) = 0.3 in NaI-MgCl2 (a subsolidus quantity; no liquid involved, temperature not stated).",
+  "Text 3.5.1: phases 'expected ... at equilibrium from the thermodynamic model' at x(MgI2) = 0.1 (qualitative, subsolidus).",
+  "Mixing-enthalpy curves (Figures 2, 5, 7, 10) and binary diagrams (Figures 1, 3, 6, 8): binary edges are already covered by Tables 4-7; not digitized.",
+  "Figure 15 isotherms (25 K contours on a dense colour map) and the yellow invariant markers: Table 8 already tabulates the invariants; not digitized.",
+  "Text 3.2 and Summary values for eutectic compositions and solubility limits (Tammann-diagram, experimental)."
+ ]
+}

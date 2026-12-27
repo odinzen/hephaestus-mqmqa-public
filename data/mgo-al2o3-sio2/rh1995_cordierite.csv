@@ -1,0 +1,20 @@
+# Robie & Hemingway 1995, USGS Bull. 2131 (public domain), high-T table of cordierite Mg2Al4Si5O18
+# (p. 334). Read twice independently from the page images (2026-11-26); every value agrees between
+# the two readings, and every row passes -(G-H298)/T = S - (H-H298)/T to 0.010 J/K. dfH298 kJ/mol.
+formula,phase,page,T_K,Cp,S,HT_minus_H298_over_T,dfH298_kJ
+Mg2Al4Si5O18,cordierite,334,298.15,443.28,407.20,0.00,-9161.5
+Mg2Al4Si5O18,cordierite,334,300,445.39,409.95,2.74,-9161.5
+Mg2Al4Si5O18,cordierite,334,400,528.32,550.66,124.83,-9161.5
+Mg2Al4Si5O18,cordierite,334,500,577.52,674.23,210.80,-9161.5
+Mg2Al4Si5O18,cordierite,334,600,611.37,782.68,274.89,-9161.5
+Mg2Al4Si5O18,cordierite,334,700,636.90,878.92,324.86,-9161.5
+Mg2Al4Si5O18,cordierite,334,800,657.37,965.35,365.18,-9161.5
+Mg2Al4Si5O18,cordierite,334,900,674.50,1043.79,398.63,-9161.5
+Mg2Al4Si5O18,cordierite,334,1000,689.32,1115.64,426.97,-9161.5
+Mg2Al4Si5O18,cordierite,334,1100,702.43,1181.97,451.43,-9161.5
+Mg2Al4Si5O18,cordierite,334,1200,714.27,1243.60,472.84,-9161.5
+Mg2Al4Si5O18,cordierite,334,1300,725.11,1301.21,491.84,-9161.5
+Mg2Al4Si5O18,cordierite,334,1400,735.16,1355.32,508.86,-9161.5
+Mg2Al4Si5O18,cordierite,334,1500,744.56,1406.36,524.27,-9161.5
+Mg2Al4Si5O18,cordierite,334,1600,753.44,1454.70,538.31,-9161.5
+Mg2Al4Si5O18,cordierite,334,1700,761.87,1500.63,551.22,-9161.5

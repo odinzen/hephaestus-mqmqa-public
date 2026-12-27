@@ -1,8 +1,8 @@
 # Supplementary Material S1. A primer for the experimentalist
 
-## Hephaestus without programming: what a thermodynamic database is, and your first calculations
+## hephaestus-mqmqa without programming: what a thermodynamic database is, and your first calculations
 
-This supplement accompanies "Hephaestus: an open-source Gibbs energy minimizer with MQMQA, in the browser, with open databases for slags, molten salts, and alloys." It is written for the scientist who measures, synthesizes, or operates, and who has never used a computational thermodynamics tool. Nothing here requires programming, installing software, or editing a file. Every walkthrough starts from a button that is already on the page, with the data already behind it; you will never be asked to type species names into empty fields or to prepare an input file. If a step in this document does not work as written, that is a bug, and we would like to hear about it (info@odinzen.io).
+This supplement accompanies "hephaestus-mqmqa: an open-source Gibbs energy minimizer with MQMQA, in the browser, with open databases for slags, molten salts, and alloys." It is written for the scientist who measures, synthesizes, or operates, and who has never used a computational thermodynamics tool. Nothing here requires programming, installing software, or editing a file. Every walkthrough starts from a button that is already on the page, with the data already behind it; you will never be asked to type species names into empty fields or to prepare an input file. If a step in this document does not work as written, that is a bug, and we would like to hear about it (info@odinzen.io).
 
 The calculator lives at:
 
@@ -14,13 +14,13 @@ It runs entirely inside your web browser. Nothing you do on the page is transmit
 
 A thermodynamic database is a plain text file. You could open one in Notepad and see ordinary printable characters. The file format is not the valuable part; the text that goes into it is. Those numbers are fitted Gibbs energy functions, the distilled result of decades of measurements (calorimetry, vapor pressure, phase diagram determinations) evaluated and compressed into a form a computer can evaluate at any temperature and composition. When people in this field say "an assessment," they mean the expert work of choosing those numbers so that one set of functions reproduces all the reliable measurements at once.
 
-Once such a file exists, a calculation engine can answer questions no single experiment answered directly: the full phase diagram, the equilibrium phases at any composition and temperature, activities, mixing enthalpies. The database is the science; the engine is the arithmetic. Hephaestus supplies both, openly, and the browser page is where they meet.
+Once such a file exists, a calculation engine can answer questions no single experiment answered directly: the full phase diagram, the equilibrium phases at any composition and temperature, activities, mixing enthalpies. The database is the science; the engine is the arithmetic. hephaestus-mqmqa supplies both, openly, and the browser page is where they meet.
 
 You never need to open or edit a database file to use this calculator. The open databases are behind one-click buttons, and if a colleague sends you a file, you load it with a file-picker like attaching a document to an email.
 
 ### 2. The file names you will meet
 
-Different software families historically wrote their databases in different text layouts, so a file from one program is unreadable to another even when the science inside is the same. Hephaestus reads the two major layouts, a unified extension of them, and the field's emerging XML successor:
+Different software families historically wrote their databases in different text layouts, so a file from one program is unreadable to another even when the science inside is the same. hephaestus-mqmqa reads the two major layouts, a unified extension of them, and the field's emerging XML successor:
 
 | File ending | Where it comes from | What it carries here |
 |---|---|---|
@@ -119,5 +119,5 @@ A tool that is easy to start and a tool you can grow with are different things, 
 - **Tie-line / tie-triangle.** The line (binary) or triangle (ternary) connecting the compositions of phases in equilibrium with each other.
 - **TDB / .dat / .utdb / .xtdb.** Database file layouts; see Section 2. The container is ordinary text (or, for .xtdb, XML); the contents are years of measurement.
 - **Third generation.** A modern form of CALPHAD data whose heat-capacity model stays physically valid from high temperature down to absolute zero (0 K), instead of being fitted only above room temperature; carried by .xtdb files here.
-- **XTDB.** The emerging open XML successor to the TDB layout, from the OpenCalphad and NIST circle; it carries both the MQMQA model and third-generation data, and Hephaestus reads it in a dedicated card.
+- **XTDB.** The emerging open XML successor to the TDB layout, from the OpenCalphad and NIST circle; it carries both the MQMQA model and third-generation data, and hephaestus-mqmqa reads it in a dedicated card.
 - **WebAssembly.** The browser's way of running compiled programs at near-native speed; it is why the full engine runs on the page with nothing installed.

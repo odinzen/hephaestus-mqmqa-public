@@ -145,3 +145,10 @@ The first result is `score_round1.*`, unchanged; nothing below alters a rule, a 
    magnesiowustite); its SiO2 rows equal the frozen ones exactly. Only the activity rows were
    recomputed (`predictions_round1_corrected.json`, scored in `score_round1_corrected.*`); the
    correction reads nothing the conditions file did not already hold.
+3. A re-run after the databases changed (Michael's go, 1 December 2026), written beside the frozen
+   files and not in place of them: `predict.py round1 18 --out=round1_2026-12-01` and
+   `score.py ... round1_2026-12-01`. `--out` names the output and `score.py` reads the conditions of
+   the round before the first underscore; neither changes how a point is computed or scored. The
+   solid mapping gained akermanite (2CaO.MgO.2SiO2) and monticellite (monticellite ss), which the
+   CaO-FeO-MgO-SiO2 file has carried since that day; 5CaO.2MgO.6SiO2 stays unmapped. Not blind:
+   the values had been open since 16 November. Results in RESULTS.md, "Re-run of 1 December".

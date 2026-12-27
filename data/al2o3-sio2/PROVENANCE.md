@@ -2,8 +2,9 @@
 
 Third slag binary and the opening brick of the CaO-Al2O3-SiO2 ternary campaign. MQMQA
 liquid (Si+4, Al+3 / O-2; components SiO2 and AlO1.5) + cristobalite, corundum, and
-mullite. Built 2026-08-26 from the gathered set (Rankin & Wright 1915; Robie & Hemingway
-1995) plus the endmembers already shipped with the family. No value derives from any
+mullite. Built 2026-08-26 as v0.1 on Rankin & Wright (1915) and refitted as v0.2 to Bowen &
+Greig (1924), below, with mullite from Robie & Hemingway (1995) and the endmembers already
+shipped with the family. No value derives from any
 prior assessment or commercial database.
 
 ## v0.2 (2026-09-30): refit to Bowen & Greig 1924

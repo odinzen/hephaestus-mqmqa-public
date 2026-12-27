@@ -48,6 +48,12 @@ for _nm, _f, _nca, _nsi in [("WOLLASTONITE", "CaSiO3", 1, 1), ("RANKINITE", "Ca3
     STOICH.append((_nm, _cao, _sil.intervals(_f),
                    [float(_nca), 0.0, 0.0, float(_nsi), float(_nca + 2 * _nsi)]))
 
+# the basic Ca-Mg silicates (ca_mg_silicates.py, Robie & Hemingway 1995), since 2026-12-01
+_cms = _load("ca_mg_silicates", "cao-feo-mgo-sio2/ca_mg_silicates.py")
+for _f, (_nm, _nca, _nmg, _nsi) in _cms.PHASES.items():
+    STOICH.append((_nm, _cao, _cms.INTERVALS[_f],
+                   [float(_nca), 0.0, float(_nmg), float(_nsi), float(_nca + _nmg + 2 * _nsi)]))
+
 
 def _stoich_block(name, mod, ox, elems):
     """ox is an oxide dict or a list of (T_upper, dict) intervals."""
@@ -70,7 +76,7 @@ def text():
 
     out = [
         " System CaO-FeO-MgO-SiO2 combined liquid + ol/opx/cpx + oxide solids"
-        " (multiphase melting; provenance data/cao-feo-mgo-sio2/PROVENANCE.md)",
+        " (multiphase melting; provenance data/cao-feo-mgo-sio2/PROVENANCE_combined.md)",
         f"    5    5    4    2    4    2    2    {len(STOICH)}",  # 5 el, 5 soln (liquid 4, ol 2, opx 4, cpx 2, mw 2), stoich
         liq[2], liq[3], liq[4], liq[5],        # elements / masses / gibbs idx / excess idx
     ]

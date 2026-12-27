@@ -1,0 +1,528 @@
+{
+ "engine_commit": "c6af4f7",
+ "files_dirty": true,
+ "rows": [
+  {
+   "id": "L19",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1189.3388034611935,
+   "engine": 1189.3388316068301,
+   "published": 1189.3,
+   "error": null
+  },
+  {
+   "id": "L19",
+   "weight": 0.5,
+   "quantity": "x",
+   "paper_model": 0.45038650002589736,
+   "engine": 0.45038646764048595,
+   "published": 0.4504,
+   "error": null
+  },
+  {
+   "id": "L19",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1259.687818751435,
+   "engine": 1259.6878262150663,
+   "published": 1189.3,
+   "error": null
+  },
+  {
+   "id": "L19",
+   "weight": 1.0,
+   "quantity": "x",
+   "paper_model": 0.3164214145861313,
+   "engine": 0.3164211666195107,
+   "published": 0.4504,
+   "error": null
+  },
+  {
+   "id": "L20",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1072.8487668507876,
+   "engine": 1072.8487631794878,
+   "published": 1072.9,
+   "error": null
+  },
+  {
+   "id": "L20",
+   "weight": 0.5,
+   "quantity": "x",
+   "paper_model": 0.7075334935014673,
+   "engine": 0.7075333000563431,
+   "published": 0.7075,
+   "error": null
+  },
+  {
+   "id": "L20",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1085.3949911748798,
+   "engine": 1085.395050393621,
+   "published": 1072.9,
+   "error": null
+  },
+  {
+   "id": "L20",
+   "weight": 1.0,
+   "quantity": "x",
+   "paper_model": 0.7534830999753882,
+   "engine": 0.7534828999882874,
+   "published": 0.7075,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1052.5891393626514,
+   "engine": 1052.5891555116634,
+   "published": 1052.6,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 0.5,
+   "quantity": "x_Na2O",
+   "paper_model": 0.32965774524388936,
+   "engine": 0.32965774524388936,
+   "published": 0.3297,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 0.5,
+   "quantity": "x_NaF",
+   "paper_model": 0.12021078895925705,
+   "engine": 0.12021078895925705,
+   "published": 0.1202,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 0.5,
+   "quantity": "x_SiO2",
+   "paper_model": 0.5501314657968536,
+   "engine": 0.5501314657968536,
+   "published": 0.5501,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1076.0182116594417,
+   "engine": 1076.0187097814746,
+   "published": 1052.6,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 1.0,
+   "quantity": "x_Na2O",
+   "paper_model": 0.3289789207972048,
+   "engine": 0.3289789981902327,
+   "published": 0.3297,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 1.0,
+   "quantity": "x_NaF",
+   "paper_model": 0.08576844629004929,
+   "engine": 0.08576856286705042,
+   "published": 0.1202,
+   "error": null
+  },
+  {
+   "id": "L21",
+   "weight": 1.0,
+   "quantity": "x_SiO2",
+   "paper_model": 0.5852526329127459,
+   "engine": 0.585252438942717,
+   "published": 0.5501,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1022.7229313066907,
+   "engine": 1022.7231088826996,
+   "published": 1027.8,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 0.5,
+   "quantity": "x_Na2O",
+   "paper_model": 0.23658211123373152,
+   "engine": 0.23658211123373152,
+   "published": 0.1987,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 0.5,
+   "quantity": "x_NaF",
+   "paper_model": 0.07701386976840978,
+   "engine": 0.07701386976840978,
+   "published": 0.0685,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 0.5,
+   "quantity": "x_SiO2",
+   "paper_model": 0.6864040189978587,
+   "engine": 0.6864040189978587,
+   "published": 0.5801,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1015.2234697657688,
+   "engine": 1015.2237593908878,
+   "published": 1027.8,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 1.0,
+   "quantity": "x_Na2O",
+   "paper_model": 0.22514552401268006,
+   "engine": 0.22514552730009396,
+   "published": 0.1987,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 1.0,
+   "quantity": "x_NaF",
+   "paper_model": 0.08927084746329411,
+   "engine": 0.08927082912847455,
+   "published": 0.0685,
+   "error": null
+  },
+  {
+   "id": "L22",
+   "weight": 1.0,
+   "quantity": "x_SiO2",
+   "paper_model": 0.6855836285240258,
+   "engine": 0.6855836435714315,
+   "published": 0.5801,
+   "error": null
+  },
+  {
+   "id": "L30",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1299.0922119731501,
+   "engine": 1299.092361628418,
+   "published": 1298.5,
+   "error": null
+  },
+  {
+   "id": "L30",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1304.9809298284995,
+   "engine": 1304.9809457903132,
+   "published": 1298.5,
+   "error": null
+  },
+  {
+   "id": "L31",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1353.1518059506886,
+   "engine": 1353.1518514274846,
+   "published": 1352.8,
+   "error": null
+  },
+  {
+   "id": "L31",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1353.414711670583,
+   "engine": 1353.4146591350711,
+   "published": 1352.8,
+   "error": null
+  },
+  {
+   "id": "L32",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1232.739436913311,
+   "engine": 1232.7394295979948,
+   "published": 1232.8,
+   "error": null
+  },
+  {
+   "id": "L32",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1260.6415030228059,
+   "engine": 1260.6415031878448,
+   "published": 1232.8,
+   "error": null
+  },
+  {
+   "id": "L33",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1238.2605316029064,
+   "engine": 1238.2605382505305,
+   "published": 1238.7,
+   "error": null
+  },
+  {
+   "id": "L33",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1280.5333838559402,
+   "engine": 1280.53338285718,
+   "published": 1238.7,
+   "error": null
+  },
+  {
+   "id": "L34",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1309.5850838515255,
+   "engine": 1309.585084230987,
+   "published": 1309.5,
+   "error": null
+  },
+  {
+   "id": "L34",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1317.9727357164086,
+   "engine": 1317.9727363775482,
+   "published": 1309.5,
+   "error": null
+  },
+  {
+   "id": "L35",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1237.1413569287108,
+   "engine": 1237.141356940671,
+   "published": 1236.9,
+   "error": null
+  },
+  {
+   "id": "L35",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1268.5992894766107,
+   "engine": 1268.5992894671092,
+   "published": 1236.9,
+   "error": null
+  },
+  {
+   "id": "L36",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1190.2453416366398,
+   "engine": 1190.2453416374778,
+   "published": 1190.0,
+   "error": null
+  },
+  {
+   "id": "L36",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1255.5310271779608,
+   "engine": 1255.5310271826172,
+   "published": 1190.0,
+   "error": null
+  },
+  {
+   "id": "L37",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1174.780938409648,
+   "engine": 1174.7809389794786,
+   "published": 1175.3,
+   "error": null
+  },
+  {
+   "id": "L37",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1195.2902544921571,
+   "engine": 1195.2902545404215,
+   "published": 1175.3,
+   "error": null
+  },
+  {
+   "id": "L38",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1239.4561531997438,
+   "engine": 1239.4561531669976,
+   "published": 1239.5,
+   "error": null
+  },
+  {
+   "id": "L38",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1268.9923575935504,
+   "engine": 1268.9923640406298,
+   "published": 1239.5,
+   "error": null
+  },
+  {
+   "id": "L39",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1217.4927959104484,
+   "engine": 1217.4927958961214,
+   "published": 1217.8,
+   "error": null
+  },
+  {
+   "id": "L39",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1260.4825564477844,
+   "engine": 1260.482556440769,
+   "published": 1217.8,
+   "error": null
+  },
+  {
+   "id": "L40",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1133.3420570545227,
+   "engine": 1133.3420762202436,
+   "published": 1133.9,
+   "error": null
+  },
+  {
+   "id": "L40",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1133.804794816916,
+   "engine": 1133.8047948227643,
+   "published": 1133.9,
+   "error": null
+  },
+  {
+   "id": "L41",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1220.75441072412,
+   "engine": 1220.7544107157962,
+   "published": 1220.7,
+   "error": null
+  },
+  {
+   "id": "L41",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1258.7501545865935,
+   "engine": 1258.750154574064,
+   "published": 1220.7,
+   "error": null
+  },
+  {
+   "id": "L42",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1158.6707041181567,
+   "engine": 1158.6707041177729,
+   "published": 1158.3,
+   "error": null
+  },
+  {
+   "id": "L42",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1194.917424461023,
+   "engine": 1194.9174216268777,
+   "published": 1158.3,
+   "error": null
+  },
+  {
+   "id": "L43",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1101.5545166541774,
+   "engine": 1101.554516661079,
+   "published": 1101.5,
+   "error": null
+  },
+  {
+   "id": "L43",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1106.1629324969133,
+   "engine": 1106.162932504593,
+   "published": 1101.5,
+   "error": null
+  },
+  {
+   "id": "L44",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1245.3132660436352,
+   "engine": 1245.3132660859083,
+   "published": 1245.6,
+   "error": null
+  },
+  {
+   "id": "L44",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1256.5947821924894,
+   "engine": 1256.5947648522858,
+   "published": 1245.6,
+   "error": null
+  },
+  {
+   "id": "L45",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1360.9213908177219,
+   "engine": 1360.9213908265015,
+   "published": 1360.9,
+   "error": null
+  },
+  {
+   "id": "L45",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1345.5380217106383,
+   "engine": 1345.5380208679587,
+   "published": 1360.9,
+   "error": null
+  },
+  {
+   "id": "L46",
+   "weight": 0.5,
+   "quantity": "T_K",
+   "paper_model": 1501.3876352132254,
+   "engine": 1501.3876317171362,
+   "published": 1501.1,
+   "error": null
+  },
+  {
+   "id": "L46",
+   "weight": 1.0,
+   "quantity": "T_K",
+   "paper_model": 1517.8728992583021,
+   "engine": 1517.8728989269614,
+   "published": 1501.1,
+   "error": null
+  }
+ ]
+}

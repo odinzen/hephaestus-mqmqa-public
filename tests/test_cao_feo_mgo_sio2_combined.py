@@ -37,8 +37,9 @@ def test_all_phases(combined):
     dummies = {s for i, s in enumerate(db.stoich) if db.stoich_dummy(i)}
     assert dummies == {"CA", "FE", "MG", "SI", "O"}
     assert sorted(set(pdb.phases) - dummies) == [
-        "CAO-FEO-MGO-SIO2-LIQUID", "CLINOPYROXENE", "CRISTOBALITE", "HATRURITE", "LARNITE",
-        "LIME", "MAGNESIOWUSTITE", "OLIVINE", "ORTHOPYROXENE", "RANKINITE", "WOLLASTONITE"]
+        "AKERMANITE", "CAO-FEO-MGO-SIO2-LIQUID", "CLINOPYROXENE", "CRISTOBALITE", "HATRURITE",
+        "LARNITE", "LIME", "MAGNESIOWUSTITE", "MERWINITE", "MONTICELLITE", "OLIVINE",
+        "ORTHOPYROXENE", "RANKINITE", "WOLLASTONITE"]
 
 
 def test_splice_is_faithful(combined):
@@ -128,3 +129,18 @@ def test_diopside_melts_near_1670(combined):
                          v.X("MG"): el["MG"] / tot, v.X("SI"): el["SI"] / tot})
         return float(r.GM.values.ravel()[0]) * 10.0 - cpxem.gibbs("diopside", T)
     assert gap(1650.0) > 0 and gap(1690.0) < 0     # solid stable below, liquid above 1670
+
+
+@pytest.mark.parametrize("ca,mg,si,T,phases", [
+    (2, 1, 2, 1700.0, ["AKERMANITE"]),          # melts congruently at 1766 K here (R&H: 1731 K)
+    (2, 1, 2, 1800.0, [LIQ]),
+    (1, 1, 1, 1600.0, ["MONTICELLITE"]),
+    (3, 1, 2, 1600.0, ["MERWINITE"]),
+    (3, 1, 2, 1400.0, ["LARNITE", "MONTICELLITE"]),   # R&H's data put merwinite above this pair
+])
+def test_ca_mg_silicates(combined, ca, mg, si, T, phases):
+    """The Robie-Hemingway Ca-Mg silicates at their own compositions (PROVENANCE_combined.md)."""
+    import mqmqa.gem as gem
+    _, db, _ = combined
+    r = gem.equilibrium(db, T, {"CA": ca, "MG": mg, "SI": si, "O": ca + mg + 2 * si})
+    assert sorted(p for p in r.phases()) == sorted(phases)

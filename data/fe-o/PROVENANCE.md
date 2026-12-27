@@ -300,7 +300,7 @@ the Fe3+/Si4+ data anyway.
 
 ## Code provenance
 
-Written 2026-11-18 in a Claude Code session against this repository's own engine and data
+Written 2026-11-18 with AI assistance against this repository's own engine and data
 modules (`src/cs_dat.c` read for the .dat layouts, `data/feo-sio2`, `data/gas`, `python/mqmqa`).
 No other thermodynamic code's source was opened. The JANAF web tables in Juno were read with
 Juno's own `mine_janaf2.py` to look at them; nothing from them is used.

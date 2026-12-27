@@ -70,5 +70,5 @@ equals the fit tool's to four digits (printed by `assess.py`).
 
 ## Code provenance
 
-Written 2026-11-26 in a Claude Code session from this repository's own modules (dbbuild, gem,
+Written 2026-11-26 with AI assistance from this repository's own modules (dbbuild, gem,
 data/cao-feo/lime_wustite.py as the pattern). No other thermodynamic code's source was opened.

@@ -1,5 +1,5 @@
- System CaO-FeO-MgO-SiO2 combined liquid + ol/opx/cpx + oxide solids (multiphase melting; provenance data/cao-feo-mgo-sio2/PROVENANCE.md)
-    5    6    0   10    2    4    2    2   11
+ System CaO-FeO-MgO-SiO2 combined liquid + ol/opx/cpx + oxide solids (multiphase melting; provenance data/cao-feo-mgo-sio2/PROVENANCE_combined.md)
+    5    6    0   10    2    4    2    2   14
  Ca                       Fe                       Mg                      
  Si                       O                       
    40.078   55.845   24.305
@@ -198,6 +198,18 @@
    0   0   0   0   0   0
    1   0   -3864.883793416   0   0   0
    0   0
+   3
+ Q   1   2   5   5   0   0   1   0
+   0   0   0   0   0   0
+   0   0   0   0   0   0
+   4   0   -197274.7   0   0   0
+   0   0
+   3
+ Q   1   4   5   5   0   0   1   0
+   0   0   0   0   0   0
+   0   0   0   0   0   0
+   2   0   35261.8   0   0   0
+   0   0
    0
  OLIVINE
  SUBL
@@ -369,6 +381,18 @@
    1   1   3   0   0   1   5
    6000   -3025644.767481   1399.10590193   -227.368087412   -0.01060346886334
    0   3676279.524664
+ AKERMANITE
+   1   1   2   0   1   2   7
+   6000   -3965363.516166   1543.823259922   -255.317643984   -0.02349376419913
+   0   3792508.469667
+ MERWINITE
+   1   1   3   0   1   2   8
+   6000   -4648900.050872   1839.589650354   -305.3146227202   -0.02462152452816
+   0   2860829.86527
+ MONTICELLITE
+   1   1   1   0   1   1   4
+   6000   -2311578.284366   965.9455449159   -156.0026510741   -0.01281772505846
+   0   1937855.220996
  CA                      #
    1   1   1   0   0   0   0
    6000   0   0   0   0

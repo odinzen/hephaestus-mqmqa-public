@@ -4,7 +4,7 @@ The three ferromagnesian silicate solid solutions of the Ca-Fe-Mg-Si-O system in
 ChemSage SUBL .dat, so their Fe-Mg partitioning can be computed. Built 2026-08-26.
 
     OLIVINE        (Mg,Fe)2 (Si)1 (O)4          forsterite / fayalite
-    ORTHOPYROXENE  (Mg,Fe)2 (Si)2 (O)6          enstatite / ferrosilite
+    ORTHOPYROXENE  (Mg,Fe)[M1] (Mg,Fe)[M2] (Si)2 (O)6   enstatite / ferrosilite, two sites
     CLINOPYROXENE  (Ca)1 (Mg,Fe)1 (Si)2 (O)6    diopside / hedenbergite
 
 ## Assembly (nothing refit)
@@ -14,9 +14,13 @@ single-phase databases:
 
 - **Olivine**: Robie-Hemingway forsterite/fayalite; Wood & Kleppa 1981 subregular excess
   (L0 = 12552, L1 = 4184 J/mol). From data/olivine.
-- **Orthopyroxene**: Robie-Hemingway enstatite/ferrosilite (per M2Si2O6), including the
-  assessed enstatite high-T Gibbs interval (break at the 1360 K ortho->proto transition);
-  Chatillon-Colinet 1983 symmetric excess (L = 7949.6 J/mol). From data/olivine-opx.
+- **Orthopyroxene**: the two-site model assessed 2026-09-30 in data/olivine-opx. Robie-Hemingway
+  enstatite/ferrosilite (per M2Si2O6), enstatite above 800 K from Thieblot, Tequi & Richet
+  (1999), and the assessed enstatite step above the 1360 K ortho to proto transition, so the
+  Mg-bearing end members break at 800 K and 1360 K. Site interactions W(M1) = 6582.9 J and
+  W(M2) = 5216.4 J, with the exchange and reciprocal terms of data/olivine-opx/PROVENANCE.md.
+  (Until 2026-09-30 this was one (Mg,Fe) site with the Chatillon-Colinet 1983 symmetric
+  excess, L = 7949.6 J/mol.)
 - **Clinopyroxene**: Robie-Hemingway diopside/hedenbergite; ideal (Fe,Mg) M1 mixing (the
   MLIP-triangulated excess was dropped 2026-08-27, see data/clinopyroxene). From
   data/clinopyroxene.

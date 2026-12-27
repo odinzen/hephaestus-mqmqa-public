@@ -69,7 +69,7 @@ def main():
             yy.append(math.log10(max(g.X[g.species_index("O2")], 1e-30)))
         axA.scatter(rr, yy, s=34, facecolors="none", edgecolors="0.35",
                     linewidths=1.3, zorder=4, label="Cantera")
-        axA.plot([], [], color="black", lw=1.8, label="Hephaestus")
+        axA.plot([], [], color="black", lw=1.8, label="hephaestus-mqmqa")
         axA.legend(frameon=False, fontsize=9, loc="lower left",
                    bbox_to_anchor=(0.0, 0.0), handletextpad=0.5)
     axA.set_xscale("log")

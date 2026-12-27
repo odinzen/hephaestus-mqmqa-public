@@ -60,8 +60,8 @@ def text():
     cef_blocks = opx[6:]  # OLIVINE + ORTHOPYROXENE SUBL blocks
 
     out = [
-        " System FeO-MgO-SiO2 combined liquid+olivine+opx+oxides"
-        " (validation .dat for pycalphad end-to-end; provenance PROVENANCE.md)",
+        " System FeO-MgO-SiO2 combined liquid + olivine + opx + magnesiowustite + cristobalite"
+        " (iron saturated; provenance data/feo-mgo-sio2/PROVENANCE.md)",
         f"    4    4    3    2    4    2    {len(STOICH)}",  # 4 el, 4 soln (liquid 3, ol 2, opx 4, mw 2), stoich
         liq[2],  # elements  Fe Mg Si O
         liq[3],  # masses

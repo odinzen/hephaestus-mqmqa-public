@@ -1,6 +1,9 @@
 """Predict every point of a sealed literature round from its conditions file alone.
 
-    python validation/literature/predict.py [round] [workers]
+    python validation/literature/predict.py [round] [workers] [--out=NAME]
+
+--out writes predictions_NAME.json instead, for a re-run after unsealing that must leave the
+frozen file as it is.
 
 Reads conditions_<round>.csv (no measured values), computes each point with the shipped
 database the rules name, once as shipped and once with the liquid's ternary terms removed (the
@@ -49,7 +52,8 @@ SOLID = {
     "tridymite": ("SiO2", "CRISTOBALITE"),
     "Ca-Fe olivine": ("Fe2SiO4", "OLIVINE"), "forsterite": ("Mg2SiO4", "OLIVINE"),
     "periclase": ("MgO", "MAGNESIOWUSTITE"), "diopside": ("CaMgSi2O6", "CLINOPYROXENE"),
-    "2CaO.MgO.2SiO2": (None, None), "monticellite ss": (None, None),
+    # akermanite and monticellite are in the CaO-FeO-MgO-SiO2 file since 2026-12-01
+    "2CaO.MgO.2SiO2": ("Ca2MgSi2O7", "AKERMANITE"), "monticellite ss": ("CaMgSiO4", "MONTICELLITE"),
     "5CaO.2MgO.6SiO2": (None, None), "5CaO.2MgO.6SiO2 ss": (None, None),
     "a-5CaO.2MgO.6SiO2 ss": (None, None), "CaFeSiO4": (None, None),
 }
@@ -368,9 +372,11 @@ def corrected(rnd, workers):
 
 
 def main():
-    rnd = sys.argv[1] if len(sys.argv) > 1 else "round1"
-    workers = int(sys.argv[2]) if len(sys.argv) > 2 else 8
-    if len(sys.argv) > 3 and sys.argv[3] == "corrected":
+    name = next((a[6:] for a in sys.argv if a.startswith("--out=")), None)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    rnd = args[0] if args else "round1"
+    workers = int(args[1]) if len(args) > 1 else 8
+    if len(args) > 2 and args[2] == "corrected":
         return corrected(rnd, workers)
     rows = list(csv.DictReader(open(HERE / f"conditions_{rnd}.csv", encoding="utf-8-sig")))
     jobs = [(r, b) for r in rows for b in (False, True)]
@@ -382,10 +388,10 @@ def main():
             res[rid]["baseline" if base else "hephaestus"] = out
             if n % 40 == 0:
                 print(f"{n}/{len(jobs)}  {time.time() - t0:.0f} s", flush=True)
-    out = {"round": rnd, "engine_commit": git("rev-parse", "--short", "HEAD"),
+    out = {"round": rnd, "name": name or rnd, "engine_commit": git("rev-parse", "--short", "HEAD"),
            "engine_dirty": bool(git("status", "--porcelain", "--", "src", "python")),
            "databases": DB_FOR, "predictions": res}
-    (HERE / f"predictions_{rnd}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (HERE / f"predictions_{name or rnd}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"done {len(jobs)} predictions in {time.time() - t0:.0f} s")
 
 

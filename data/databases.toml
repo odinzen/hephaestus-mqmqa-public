@@ -203,9 +203,32 @@ title = "CaO-MgO slag edge"
 kind = "slag"
 blurb = "CaO-MgO: oxide liquid and the lime-periclase solid solution with its miscibility gap."
 
-# The five-oxide slag (data/slag5) is not shipped: with the 2026-11-28 CaO-MgO-Al2O3 terms its
-# liquid splits in two in basic melts at 1873 K, which no measurement supports, until those terms
-# are refitted under a rule that forbids it (Michael, 2026-11-29; data/slag5/PROVENANCE.md).
+# The four- and five-oxide slags (Michael, 2026-12-26: every worked-out slag database ships). The
+# five-oxide liquid still splits in two in parts of the basic region where no measurement shows a
+# split (data/slag5/PROVENANCE.md, SPLIT_STAGE1_RESULT.md); the calculator says so when a result
+# holds two liquids. Four or more components take minutes per solve, so both come with a
+# precomputed grid in web/precomputed/ (scripts/precompute_melt.py).
+[[database]]
+file = "CaO-FeO-MgO-SiO2-combined.dat"
+source = "data/cao-feo-mgo-sio2/CaO-FeO-MgO-SiO2-combined.dat"
+format = "dat"
+card = "load"
+button = "example-cao-feo-mgo-sio2"
+label = "Load CaO-FeO-MgO-SiO2"
+title = "CaO-FeO-MgO-SiO2 slag"
+kind = "slag"
+blurb = "CaO-FeO-MgO-SiO2: the iron-bearing basic slag with olivine, pyroxenes, magnesiowustite and the calcium silicates."
+
+[[database]]
+file = "CaO-FeO-MgO-Al2O3-SiO2.dat"
+source = "data/slag5/CaO-FeO-MgO-Al2O3-SiO2.dat"
+format = "dat"
+card = "load"
+button = "example-slag5"
+label = "Load CaO-FeO-MgO-Al2O3-SiO2 (iron saturated)"
+title = "Five-oxide iron-saturated slag"
+kind = "slag"
+blurb = "CaO-FeO-MgO-Al2O3-SiO2 at iron saturation: the blast-furnace and steelmaking slag family, with spinel, melilite and the aluminosilicates. Its liquid still splits in parts of the basic region."
 
 # The chloride salt family beyond LiCl-KCl: the three binaries of the MgCl2-KCl-NaCl
 # heat-transfer salt and the ternary assembled from them.

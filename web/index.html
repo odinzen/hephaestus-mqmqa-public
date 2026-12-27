@@ -1727,7 +1727,9 @@ function phaseSentence(phases, unit, T){
   const list=ph.map(x=>phaseNice(x.name)+' '+pct(x.f)+' '+unit).join('  +  ');
   return 'At '+window.tTok(T)+': '+(ph.length===1&&nLiq ? 'fully liquid.'
     : !nLiq ? 'fully solid, '+list+'.' : list+'.')
-    +(nLiq>1 ? ' The liquid has split into '+nLiq+' liquids.' : '');
+    +(nLiq>1 ? ' The liquid has split into '+nLiq+' liquids.'
+      +(window._dbName==='CaO-FeO-MgO-Al2O3-SiO2.dat' ? ' No measurement supports this split; it is a known'
+        +' defect of this database in part of the basic region, so treat the result here with caution.' : '') : '');
 }
 
 // Four or more components. The general solver (src/gem.c) takes minutes per point, so the

@@ -5,7 +5,7 @@
  * this browser; a first visit follows the browser's own language when there is a table for it.
  * Numbers are never localized: data and exports keep the decimal point in every language.
  * Loaded in the page head, before the tables, so the page stays hidden until it is translated.
- * Another language is one more table: copy fr.js, translate every value (engine messages too),
+ * Another language is one more table: copy fr.js, translate every value (engine messages and library catalogue text too),
  * and load it beside the others in index.html and library.html; tests/test_web_i18n.py checks it. */
 (function () {
   const KEY = 'hmqmqa-lang', tables = {}, order = [];

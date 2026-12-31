@@ -2,7 +2,7 @@
  * Network first, saved copy when offline: a visitor online always gets the current files,
  * and every successful fetch refreshes the saved copy. CORE is saved on install so the whole
  * calculator works offline after one visit; the ORCHID shelf is saved as files are opened. */
-const CACHE = 'hephaestus-52fb262c95b4';
+const CACHE = 'hephaestus-c30994d06ddc';
 const CORE = [
   "AlC.xtdb",
   "AlZn-LiClKCl.utdb",
@@ -42,6 +42,7 @@ const CORE = [
   "gem_worker.js",
   "hephaestus.js",
   "i18n.js",
+  "i18n/catalog.js",
   "i18n/de.js",
   "i18n/en.js",
   "i18n/engine.js",

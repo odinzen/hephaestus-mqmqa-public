@@ -150,12 +150,15 @@
 <script src="./i18n/en.js"></script>
 <script src="./i18n/fr.js"></script>
 <script src="./i18n/de.js"></script>
+<script src="./i18n/catalog.js"></script>
 <script>HI18N.apply();</script>
 <script src="./references.js"></script>
 <script src="./refs.js"></script>
 <script>
 (function(){
   const t = HI18N.t, tn = HI18N.tn;
+  // catalogue text (titles, blurbs, ORCHID cautions) is kept in English and shown translated
+  const cat = s => window.catalogMsg ? window.catalogMsg(s) : s;
   const KIND_LABEL = Object.fromEntries(['slag', 'salt', 'alloy', 'oxide', 'reference'].map(k => [k, t('lib.kind.' + k)]));
   // shelf key -> its title and description in the tables, lib.shelf.<key> and lib.shelf.<key>.what
   const SHELVES = ['available', 'in_progress', 'reference', 'planned', 'orchid']
@@ -201,7 +204,8 @@
   function matches(item){
     if (kind !== 'all' && item.kind !== kind) return false;
     if (!query) return true;
-    const hay = (item.title + ' ' + item.blurb + ' ' + (item.file || '') + ' ' + (item.id || '')).toLowerCase();
+    const own = item.entry ? [] : [cat(item.title), cat(item.blurb)];   // ORCHID titles are system and author
+    const hay = [item.title, item.blurb, ...own, item.file || '', item.id || ''].join(' ').toLowerCase();
     // on the SGTE shelf a one- or two-letter word is an element of the system, not any substring
     const els = item.entry ? item.entry.system.toLowerCase().split('-') : null;
     return query.split(/\s+/).every(w => els && w.length <= 2 ? els.includes(w) : hay.includes(w));
@@ -213,8 +217,8 @@
     call.appendChild(el('span', null, KIND_LABEL[item.kind] || item.kind));
     call.appendChild(el('span', null, shelf === 'available' ? item.file.split('.').pop() : ''));
     b.appendChild(call);
-    b.appendChild(chem('h3', null, item.title));
-    b.appendChild(chem('p', null, item.blurb));
+    b.appendChild(chem('h3', null, cat(item.title)));
+    b.appendChild(chem('p', null, cat(item.blurb)));
     if (shelf === 'orchid') {
       const e = item.entry;
       if (e.assessment.doi) {
@@ -231,7 +235,7 @@
         b.appendChild(el('div', 'counts', parts.join(' · ')));
       } else {
         b.appendChild(el('div', 'verdict warn', t('lib.checkFirst')));
-        e.caution.forEach(c => b.appendChild(el('div', 'counts', c)));
+        e.caution.forEach(c => b.appendChild(el('div', 'counts', cat(c))));
       }
       if (e.pycalphad_max_diff !== null && e.pycalphad_max_diff <= 0.1)
         b.appendChild(el('div', 'counts', t('lib.matchesPyc', { d: Math.max(e.pycalphad_max_diff, 0.01).toFixed(2), T: Math.round(e.valid_to_K) })));

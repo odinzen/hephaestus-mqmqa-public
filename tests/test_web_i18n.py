@@ -1,8 +1,8 @@
 """The interface language tables (web/i18n/) must cover every string the page shows.
 
 en.js is the source text. Every other table has exactly its keys plus the engine messages
-(eng.*, catalogued in web/i18n/engine.js from src/*.c), with the same placeholders, markup and
-entities, so a translation can never drop a value or break a link. Text written in the page
+(eng.*, catalogued in web/i18n/engine.js from src/*.c) and the library catalogue text (cat.*,
+in web/i18n/catalog.js), with the same placeholders, markup and entities, so a translation can never drop a value or break a link. Text written in the page
 markup must equal its en.js entry, and every key the scripts ask for must exist.
 """
 import html
@@ -27,11 +27,19 @@ def table(path):
     return m.group(1), m.group(2), json.loads(m.group(3))
 
 
-TABLES = {p.stem: table(p) for p in sorted((WEB / "i18n").glob("*.js")) if p.stem != "engine"}
+GENERATED = {"engine.js": "build_engine_msgs.py", "catalog.js": "build_catalog_msgs.py"}
+
+
+def generated(name):
+    return {k: t for k, t, _ in (json.loads(l.strip().rstrip(","))
+            for l in (WEB / "i18n" / name).read_text(encoding="utf-8").splitlines()
+            if re.match(r'\s*\["(eng|cat)\.', l))}
+
+
+TABLES = {p.stem: table(p) for p in sorted((WEB / "i18n").glob("*.js")) if p.name not in GENERATED}
 EN = TABLES["en"][2]
-ENGINE = {k: t for k, t, _ in (json.loads(l.strip().rstrip(","))
-          for l in (WEB / "i18n" / "engine.js").read_text(encoding="utf-8").splitlines()
-          if l.strip().startswith('["eng.'))}
+ENGINE = generated("engine.js")
+CATALOG = generated("catalog.js")
 
 
 def placeholders(s):
@@ -86,17 +94,18 @@ def scripts():
 @pytest.mark.parametrize("code", [c for c in TABLES if c != "en"])
 def test_translation_has_every_key_with_the_same_placeholders_and_markup(code):
     strings = TABLES[code][2]
-    want = dict(EN, **ENGINE)
+    want = dict(EN, **ENGINE, **CATALOG)
     assert sorted(set(want) - set(strings)) == [], f"{code} is missing keys"
-    assert sorted(set(strings) - set(want)) == [], f"{code} has keys en.js and the engine do not"
+    assert sorted(set(strings) - set(want)) == [], f"{code} has keys en.js, the engine and the catalogue do not"
     for key, en in want.items():
         assert placeholders(strings[key]) == placeholders(en), f"{code} {key}: placeholders differ"
         assert markup(strings[key]) == markup(en), f"{code} {key}: markup or entities differ"
 
 
-def test_english_table_has_no_engine_keys():
-    # the engine's English is the message itself; only translations carry eng.* keys
-    assert not [k for k in EN if k.startswith("eng.")]
+def test_english_table_has_no_engine_or_catalogue_keys():
+    # their English is the message or catalogue text itself; only translations carry these keys
+    assert not [k for k in EN if k.startswith(("eng.", "cat."))]
+    assert ENGINE and CATALOG
 
 
 def test_markup_text_equals_its_english_entry():
@@ -125,20 +134,22 @@ def test_every_english_entry_is_used():
 
 
 def test_both_pages_load_every_table_before_translating():
-    tables = sorted(p.name for p in (WEB / "i18n").glob("*.js") if p.stem != "engine")
+    tables = sorted(p.name for p in (WEB / "i18n").glob("*.js") if p.name not in GENERATED)
     for page in PAGES:
         src = (WEB / page).read_text(encoding="utf-8")
         assert src.index('src="./i18n.js"') < src.index("</head>"), f"{page}: i18n.js belongs in the head"
         loaded = re.findall(r'<script src="\./i18n/(\w+\.js)"></script>', src)
-        assert sorted(set(loaded) - {"engine.js"}) == tables, f"{page}: load every table in web/i18n"
+        assert sorted(set(loaded) - set(GENERATED)) == tables, f"{page}: load every table in web/i18n"
+        assert "catalog.js" in loaded, f"{page}: shows catalogue text, so it needs catalog.js"
         assert loaded[0] == "en.js"
         apply = src.index("HI18N.apply()")
         assert all(src.index(f'src="./i18n/{t}"') < apply for t in loaded)
         assert apply < src.index('src="./refs.js"'), f"{page}: translate before citations are numbered"
 
 
-def test_engine_message_catalogue_is_current():
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_engine_msgs.py"), "--check"],
+@pytest.mark.parametrize("script", sorted(GENERATED.values()))
+def test_generated_catalogues_are_current(script):
+    r = subprocess.run([sys.executable, str(ROOT / "scripts" / script), "--check"],
                        cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
 

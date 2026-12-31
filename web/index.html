@@ -980,6 +980,7 @@ if (window.__TAURI__ || /[?&]desktop=1(&|$)/.test(location.search)) document.doc
 <script src="./i18n/fr.js"></script>
 <script src="./i18n/de.js"></script>
 <script src="./i18n/engine.js"></script>
+<script src="./i18n/catalog.js"></script>
 <script>HI18N.apply();</script>
 <script src="./tips.js"></script>
 <script src="./references.js"></script>
@@ -1252,7 +1253,7 @@ async function loadOrchid(file) {
     if (db) msg.textContent += ' ' + i18n('orchid.from')
       + (entry.assessment.citation ? i18n('orchid.assessment', {cit: entry.assessment.citation}) : '')
       + (entry.assessment.doi ? ', doi:' + entry.assessment.doi : '') + '.'
-      + (entry.checked ? '' : ' ' + i18n('orchid.checkBefore', {list: entry.caution.join('; ')}))
+      + (entry.checked ? '' : ' ' + i18n('orchid.checkBefore', {list: entry.caution.map(window.catalogMsg).join('; ')}))
       + (checked ? '' : ' ' + i18n('orchid.noSha'));
   } catch (err) {
     msg.textContent = i18n('orchid.fail', {file});

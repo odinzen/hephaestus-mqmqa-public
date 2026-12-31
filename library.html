@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Database library</title>
+<title data-i18n="lib.title">Database library</title>
 <meta name="description" content="What the hephaestus-mqmqa calculator ships today, what is being assessed, and what is on the list.">
 <link rel="canonical" href="https://odinzen.github.io/hephaestus-mqmqa-public/library.html">
+<script src="./i18n.js"></script>
 <script>var _t; try{ _t=localStorage.getItem('hmqmqa-theme'); }catch(e){}
   document.documentElement.dataset.theme = _t || 'dark';</script>
 <style>
@@ -121,53 +122,49 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Database library</h1>
-      <p class="sub">What the calculator ships today, what is being assessed from the published
+      <h1 data-i18n="lib.h1">Database library</h1>
+      <p data-i18n-html="lib.sub" class="sub">What the calculator ships today, what is being assessed from the published
         literature, and what is on the list. <span id="asof"></span></p>
     </div>
-    <button class="ctl" id="theme" type="button" aria-label="Toggle light and dark background"
+    <button data-i18n-attr="aria-label:hdr.theme;title:hdr.theme.title" class="ctl" id="theme" type="button" aria-label="Toggle light and dark background"
             title="Toggle light / dark"></button>
   </header>
 
-  <div class="toolbar" role="toolbar" aria-label="Filter the library">
+  <div data-i18n-attr="aria-label:lib.filter" class="toolbar" role="toolbar" aria-label="Filter the library">
     <div id="kinds" class="toolbar" style="margin:0"></div>
-    <input id="q" type="search" placeholder="Search a system, e.g. NaCl or silicate" aria-label="Search">
+    <input data-i18n-attr="placeholder:lib.search.ph;aria-label:lib.search" id="q" type="search" placeholder="Search a system, e.g. NaCl or silicate" aria-label="Search">
   </div>
 
-  <div id="shelves"><p class="msg">Loading the catalogue…</p></div>
+  <div id="shelves"><p data-i18n="lib.loading" class="msg">Loading the catalogue…</p></div>
 
-  <p class="note">Progress is read from the assessment records each time this catalogue is
+  <p data-i18n="lib.note" class="note">Progress is read from the assessment records each time this catalogue is
     rebuilt. Counts are published papers and measured values extracted with their source table and
     page. A database moves to the first shelf when it ships in the calculator.</p>
 
   <section class="refs">
-    <h2>References</h2>
+    <h2 data-i18n="refs.h2">References</h2>
     <ol class="reflist" id="reflist"></ol>
   </section>
 </div>
 
+<script src="./i18n/en.js"></script>
+<script src="./i18n/fr.js"></script>
+<script src="./i18n/de.js"></script>
+<script>HI18N.apply();</script>
 <script src="./references.js"></script>
 <script src="./refs.js"></script>
 <script>
 (function(){
-  const KIND_LABEL = { slag:'Slags', salt:'Salts', alloy:'Alloys', oxide:'Oxides', reference:'Reference data' };
-  const SHELVES = [
-    { key:'available',   title:'On the shelf',   what:'Ships with the calculator. Open one to start calculating.' },
-    { key:'in_progress', title:'Being assessed', what:'Measured data is being extracted and fitted into a database.' },
-    { key:'reference',   title:'Reference data', what:'Pure-compound data sets that the assessed databases are built from.' },
-    { key:'planned',     title:'On the list',    what:'Accepted for the open collection; assessment starts after the current work.' },
-    { key:'orchid',      title:'From the SGTE collection',
-      what:'Binary datasets compiled by B. Hallstedt <span class="cite" data-ref="hallstedt2025"></span> and distributed by ORCHID <span class="cite" data-ref="arroyave2026"></span>, '
-         + 'CC BY 4.0, every one the calculator reads. "Checked" means every phase agrees with pycalphad <span class="cite" data-ref="otis2017"></span> and '
-         + 'the assessment and every parameter trace to a verified publication or a stated rule; the rest are '
-         + 'marked "Check before use" with what could not be traced. Checked datasets come first.' },
-  ];
+  const t = HI18N.t, tn = HI18N.tn;
+  const KIND_LABEL = Object.fromEntries(['slag', 'salt', 'alloy', 'oxide', 'reference'].map(k => [k, t('lib.kind.' + k)]));
+  // shelf key -> its title and description in the tables, lib.shelf.<key> and lib.shelf.<key>.what
+  const SHELVES = ['available', 'in_progress', 'reference', 'planned', 'orchid']
+    .map(key => ({ key, title: t('lib.shelf.' + key), what: t('lib.shelf.' + key + '.what') }));
   const ORCHID_SHOWN = 48;     // the shelf holds well over a thousand; a search narrows it
   let data = null, orchid = [], kind = 'all', query = '';
 
   const el = (tag, cls, text) => { const n = document.createElement(tag);
     if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   // Stoichiometric digits become true subscripts (Na2O -> Na<sub>2</sub>O) and an ionic charge a
   // superscript (Fe2+ -> Fe<sup>2+</sup>; a sign before a letter is a hyphen, as in Al2O3-SiO2),
   // built as DOM nodes so catalogue text is never parsed as HTML.
@@ -227,48 +224,50 @@
       }
       const k = e.parameters, n = Object.values(k).reduce((s, x) => s + x, 0);
       if (e.checked) {
-        b.appendChild(el('div', 'verdict ok', 'Checked'));
-        const parts = [plural(n, 'binary parameter', 'binary parameters') + ' traced'];
-        if (k.convention) parts.push(k.convention + ' by a stated rule');
-        if (e.other_sources.length) parts.push(plural(e.other_sources.length, 'other paper', 'other papers'));
+        b.appendChild(el('div', 'verdict ok', t('lib.checked')));
+        const parts = [tn('lib.traced', n)];
+        if (k.convention) parts.push(t('lib.byRule', { n: k.convention }));
+        if (e.other_sources.length) parts.push(tn('lib.otherPapers', e.other_sources.length));
         b.appendChild(el('div', 'counts', parts.join(' · ')));
       } else {
-        b.appendChild(el('div', 'verdict warn', 'Check before use'));
+        b.appendChild(el('div', 'verdict warn', t('lib.checkFirst')));
         e.caution.forEach(c => b.appendChild(el('div', 'counts', c)));
       }
       if (e.pycalphad_max_diff !== null && e.pycalphad_max_diff <= 0.1)
-        b.appendChild(el('div', 'counts', 'matches pycalphad within ' + Math.max(e.pycalphad_max_diff, 0.01).toFixed(2)
-          + ' J/mol up to ' + Math.round(e.valid_to_K) + ' K'));
+        b.appendChild(el('div', 'counts', t('lib.matchesPyc', { d: Math.max(e.pycalphad_max_diff, 0.01).toFixed(2), T: Math.round(e.valid_to_K) })));
       if (e.notes.length) {
         const nt = el('div', 'stage', e.notes.filter(s => !/^Dataset created|^\d{4}\.\d\d\.\d\d:/.test(s)).join(' ') || '');
         if (nt.textContent) b.appendChild(nt);
       }
-      const go = el('button', 'open', 'Open in calculator'); go.type = 'button';
+      const go = el('button', 'open', t('lib.open')); go.type = 'button';
       go.addEventListener('click', () => openOrchid(e.file));
       b.appendChild(go);
       return b;
     }
     if (shelf === 'available') {
-      const go = el('button', 'open', 'Open in calculator'); go.type = 'button';
+      const go = el('button', 'open', t('lib.open')); go.type = 'button';
       go.addEventListener('click', () => openInCalculator(item.button));
       b.appendChild(go);
     } else {
       const lad = el('div', 'ladder');
       lad.setAttribute('role', 'img');
-      lad.setAttribute('aria-label', 'Stage ' + (item.stage + 1) + ' of ' + data.stages.length + ': ' + item.stage_label);
-      data.stages.forEach((s, i) => { const seg = el('i', i <= item.stage ? 'on' : ''); seg.title = s; lad.appendChild(seg); });
+      // the standard stage names are translated; a stage label written by hand is shown as written
+      const stageName = i => t('lib.stage.' + i);
+      const label = item.stage_label === data.stages[item.stage] ? stageName(item.stage) : item.stage_label;
+      lad.setAttribute('aria-label', t('lib.stageOf', { i: item.stage + 1, n: data.stages.length, label }));
+      data.stages.forEach((s, i) => { const seg = el('i', i <= item.stage ? 'on' : ''); seg.title = stageName(i); lad.appendChild(seg); });
       b.appendChild(lad);
-      const st = el('div', 'stage', item.stage_label);
+      const st = el('div', 'stage', label);
       if (item.stage_source === 'hand') {
-        const h = el('span', 'hand', ' · reported by the author');
-        h.title = 'Assessed outside the records this catalogue reads, so its stage is entered by hand.';
+        const h = el('span', 'hand', ' · ' + t('lib.byAuthor'));
+        h.title = t('lib.byAuthor.tip');
         st.appendChild(h);
       }
       b.appendChild(st);
       const c = [];
-      if (item.papers) c.push(plural(item.papers, 'paper', 'papers'));
-      if (item.measurements) c.push(plural(item.measurements, 'measured value', 'measured values'));
-      if (item.phase_equilibria) c.push(plural(item.phase_equilibria, 'phase-diagram point', 'phase-diagram points'));
+      if (item.papers) c.push(tn('lib.papers', item.papers));
+      if (item.measurements) c.push(tn('lib.measured', item.measurements));
+      if (item.phase_equilibria) c.push(tn('lib.pdPoints', item.phase_equilibria));
       if (c.length) b.appendChild(el('div', 'counts', c.join(' · ')));
     }
     return b;
@@ -276,14 +275,14 @@
 
   function requestCard(){
     const b = el('article', 'book request'); b.dataset.kind = 'request';
-    b.appendChild(el('div', 'call', 'Not here yet?'));
-    b.appendChild(el('h3', null, 'Request a database'));
+    b.appendChild(el('div', 'call', t('lib.req.call')));
+    b.appendChild(el('h3', null, t('lib.req.h3')));
     const p = el('p');
-    p.append('Send the published papers for your system and it can be assessed and added. ');
+    p.append(t('lib.req.p') + ' ');
     const a = el('a', null, 'info@odinzen.io'); a.href = 'mailto:info@odinzen.io';
     p.append(a, '.');
     b.appendChild(p);
-    const go = el('button', 'open', 'How requests work'); go.type = 'button';
+    const go = el('button', 'open', t('lib.req.how')); go.type = 'button';
     go.addEventListener('click', showRequestCard);
     b.appendChild(go);
     return b;
@@ -293,7 +292,7 @@
     const box = document.getElementById('kinds'); box.textContent = '';
     const all = data.available.concat(data.systems, orchid);
     const counts = all.reduce((m, x) => (m[x.kind] = (m[x.kind] || 0) + 1, m), {});
-    [['all', 'All', all.length], ...Object.keys(KIND_LABEL).filter(k => counts[k]).map(k => [k, KIND_LABEL[k], counts[k]])]
+    [['all', t('lib.kind.all'), all.length], ...Object.keys(KIND_LABEL).filter(k => counts[k]).map(k => [k, KIND_LABEL[k], counts[k]])]
       .forEach(([k, label, n]) => {
         const c = el('button', 'chip', label); c.type = 'button';
         c.setAttribute('aria-pressed', k === kind);
@@ -323,11 +322,10 @@
       const shown = s.key === 'orchid' ? items.slice(0, ORCHID_SHOWN) : items;
       shown.forEach(it => books.appendChild(book(it, s.key)));
       if (shown.length < items.length)
-        sec.appendChild(el('p', 'what', 'Showing ' + shown.length + ' of ' + items.length
-          + '. Search two elements, for example "Fe Ni", to find a system.'));
+        sec.appendChild(el('p', 'what', t('lib.showing', { a: shown.length, b: items.length })));
       if (s === last) books.appendChild(requestCard());
       if (books.children.length) sec.appendChild(books);
-      else sec.appendChild(el('div', 'empty', 'Nothing on this shelf matches the filter.'));
+      else sec.appendChild(el('div', 'empty', t('lib.noMatch')));
       root.appendChild(sec);
     });
   }
@@ -356,10 +354,10 @@
     if (oc) orchid = oc.datasets.map(e => ({ kind: e.kind,
                                              title: e.system + ', ' + (who(e.assessment.citation) || e.file.replace(/\.tdb$/i, '')),
                                              file: e.file, id: e.file, blurb: e.assessment.citation, entry: e }));
-    document.getElementById('asof').textContent = 'Catalogue as of ' + j.as_of + '.';
+    document.getElementById('asof').textContent = t('lib.asOf', { date: j.as_of });
     renderKinds(); render();
   }).catch(() => {
-    document.getElementById('shelves').innerHTML = '<p class="msg">The catalogue could not be loaded next to this page.</p>';
+    document.getElementById('shelves').innerHTML = '<p class="msg">' + t('lib.loadFail') + '</p>';
   });
 })();
 </script>

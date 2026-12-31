@@ -9,6 +9,7 @@ const card = document.getElementById('vis3dcard');
 if (card) init();
 
 function init() {
+  const tr = window.HI18N.t, trN = window.HI18N.tn;
   const $ = id => document.getElementById(id);
   const wrap = $('v3-wrap'), status = $('v3-status'), read = $('v3-read'), legend = $('v3-legend');
   const sysSel = $('v3-sys'), tIn = $('v3-t'), tOut = $('v3-tval'), startBtn = $('v3-go');
@@ -17,7 +18,7 @@ function init() {
   const tLab = T => (typeof window.tLabel === 'function') ? window.tLabel(T) : T.toFixed(0) + ' K';
   const tSym = () => (typeof window.tSym === 'function') ? window.tSym() : 'K';
   const kToU = K => (typeof window.kToU === 'function') ? window.kToU(K) : K;
-  const pretty = s => s.split('+').map(p => p.startsWith('FEO') || p.startsWith('CAO-') ? 'Liquid'
+  const pretty = s => s.split('+').map(p => p.startsWith('FEO') || p.startsWith('CAO-') ? tr('phase.liquid')
     : p.charAt(0) + p.slice(1).toLowerCase().replace(/_/g, ' ')).join(' + ');
 
   const SYSTEMS = {
@@ -38,9 +39,9 @@ function init() {
         const r = ev.data, p = pending.get(r.id);
         if (!p) return;
         pending.delete(r.id);
-        r.ok ? p.resolve(r) : p.reject(new Error(r.error));
+        r.ok ? p.resolve(r) : p.reject(new Error(window.engineMsg(r.error)));
       };
-      w.onerror = e => { for (const p of pending.values()) p.reject(new Error(e.message || 'worker failed')); pending.clear(); };
+      w.onerror = e => { for (const p of pending.values()) p.reject(new Error(e.message || tr('v3.workerFail'))); pending.clear(); };
       workers[which] = w;
     }
     return workers[which];
@@ -70,9 +71,9 @@ function init() {
       try {
         res = await fetch(path);
       } catch (e) {
-        throw new Error('could not reach the local web server for ' + path.slice(2) + '; is it still running?');
+        throw new Error(tr('v3.noServer', { file: path.slice(2) }));
       }
-      if (!res.ok) throw new Error(path.slice(2) + ': server answered ' + res.status);
+      if (!res.ok) throw new Error(tr('v3.httpErr', { file: path.slice(2), status: res.status }));
       datText[path] = await res.text();
     }
     return datText[path];
@@ -147,8 +148,7 @@ function init() {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (e) {
-    wrap.innerHTML = '<p class="tern-note">This browser cannot draw WebGL, so the 3D view is off. ' +
-      'The 2D diagrams above show the same results.</p>';
+    wrap.innerHTML = '<p class="tern-note">' + tr('v3.noWebgl') + '</p>';
     startBtn.disabled = true;
     return;
   }
@@ -183,7 +183,7 @@ function init() {
   const overlay = cls => { const d = document.createElement('div'); d.className = cls; wrap.appendChild(d); return d; };
   const cornerDivs = [0, 1, 2].map(() => overlay('v3-corner'));
   const zoomHint = overlay('v3-hint');
-  zoomHint.textContent = 'Hold Ctrl and scroll to zoom (pinch on a trackpad)';
+  zoomHint.textContent = tr('v3.zoomHint');
   const CORNERS = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(1, 0, 0), new THREE.Vector3(0.5, Math.sqrt(3) / 2, 0)];
 
   // ---- temperature axis: round values in the page's unit, labelled on whichever vertical
@@ -218,7 +218,7 @@ function init() {
     tickDivs.forEach(d => d.remove());
     tickDivs = ticks.map(({ v }) => { const d = overlay('v3-axis'); d.textContent = Math.round(v); return d; });
     tickZ = ticks.map(t => t.z);
-    axisTitle.textContent = 'Temperature (' + tSym() + ')';
+    axisTitle.textContent = tr('w.axisT', { unit: tSym() });
   }
 
   function resize() {
@@ -318,7 +318,7 @@ function init() {
       const s = document.createElement('span');
       s.className = 'v3-chip' + (hidden.has(lab) ? ' off' : '');
       s.innerHTML = '<i style="background:' + colourOf(lab) + '"></i>' + pretty(lab);
-      s.title = 'Show or hide this field';
+      s.title = tr('v3.toggleField');
       s.onclick = () => {
         hidden.has(lab) ? hidden.delete(lab) : hidden.add(lab);
         [liquidus, section].forEach(o => o && o.userData.mesh.material.forEach(m => { if (m.userData.label === lab) m.visible = !hidden.has(lab); }));
@@ -366,7 +366,7 @@ function init() {
     marker.renderOrder = 10;
     marker.position.copy(q.pos);
     world.add(marker);
-    const pin = { n: pins.length + 1, q, pos: q.pos.clone(), marker, label: overlay('v3-pin'), txt: comp(q) + '  |  queued' };
+    const pin = { n: pins.length + 1, q, pos: q.pos.clone(), marker, label: overlay('v3-pin'), txt: comp(q) + '  |  ' + tr('v3.queuedShort') };
     pin.label.textContent = pin.n;
     pins.push(pin);
     renderPins(); render();
@@ -416,8 +416,8 @@ function init() {
     // jobs of a few seconds show the time run so far; a countdown would sit at '1 s'
     const tick = () => {
       const run = (Date.now() - t0) / 1000, left = est - run;
-      say(which, text + ': ' + (est >= 5 && left > 1 ? 'about ' + fmt(left) + ' left'
-        : fmt(run) + (run > est + 2 ? ', longer than usual' : '')));
+      say(which, text + ': ' + (est >= 5 && left > 1 ? tr('v3.left', { time: fmt(left) })
+        : fmt(run) + (run > est + 2 ? ', ' + tr('v3.slow') : '')));
     };
     tick();
     timers[which] = setInterval(tick, 1000);
@@ -434,9 +434,9 @@ function init() {
   const comp = q => sys.corners.map((c, k) => c + ' ' + [q.x1, q.x2, q.x3][k].toFixed(3)).join(', ');
   function showWaiting() {
     const w = [];
-    if (want.section !== null) w.push('section at ' + tLab(want.section));
-    if (clicks.length) w.push(clicks.length + (clicks.length > 1 ? ' clicks' : ' click'));
-    lane.quick.next = w.length ? 'queued: ' + w.join(', then ') : '';
+    if (want.section !== null) w.push(tr('v3.wSection', { T: tLab(want.section) }));
+    if (clicks.length) w.push(trN('v3.clicks', clicks.length));
+    lane.quick.next = w.length ? tr('v3.queued', { list: w.join(', ' + tr('v3.then') + ' ') }) : '';
     renderStatus();
   }
   function wantQuick(kind, payload) {
@@ -457,7 +457,7 @@ function init() {
         try {
           await (kind === 'section' ? computeSection(payload, gen) : computePoint(payload, gen));
         } catch (e) {
-          if (e.message !== SUPERSEDED && gen === generation) sayDone('quick', 'Stopped: ' + e.message);
+          if (e.message !== SUPERSEDED && gen === generation) sayDone('quick', tr('v3.stopped', { why: e.message }));
         }
       }
     } finally {
@@ -468,10 +468,10 @@ function init() {
   let lastSectionNote = '';
   async function computeSection(T, gen) {
     const args = { T, latticeN: 40, zPerKelvin: zpk };
-    let r = await shippedGet('section', args), from = r ? 'precomputed' : '';
-    if (!r) { r = await cacheGet(cacheKey('section', args)); from = r ? 'saved' : ''; }
+    let r = await shippedGet('section', args), from = r ? tr('v3.precomputed') : '';
+    if (!r) { r = await cacheGet(cacheKey('section', args)); from = r ? tr('v3.saved') : ''; }
     if (!r) {
-      sayTimed('quick', 'Section at ' + tLab(T), 'section');
+      sayTimed('quick', tr('v3.section', { T: tLab(T) }), 'section');
       r = await ask('section', args);
       if (gen !== generation) return;
       remember('section', r.seconds);
@@ -484,35 +484,35 @@ function init() {
     world.add(section);
     markStale();
     setLegend(); render();
-    lastSectionNote = 'Section at ' + tLab(T) + ' ready (' + (from || fmt(r.seconds)) + ')';
+    lastSectionNote = tr('v3.sectionReady', { T: tLab(T), how: from || fmt(r.seconds) });
     sayDone('quick', lastSectionNote);
   }
 
   async function computePoint(pin, gen) {
     const q = pin.q, job = q.onSection ? 'pointOnSection' : 'point';
-    sayTimed('quick', 'Reading point ' + pin.n, job);
+    sayTimed('quick', tr('v3.reading', { n: pin.n }), job);
     const t0 = Date.now(), lines = [comp(q)];
     try {
       if (!q.onSection) {
         const lp = await ask('liquidusPoint', { x2: q.x2, x3: q.x3, tLo: sys.tLo, tHi: sys.tHi, tTol: 0.1 });
         if (gen !== generation) return;
-        lines.push('liquidus ' + tLab(lp.T) + ', first to crystallize: ' + pretty(lp.primary));
+        lines.push(tr('v3.liqFirst', { T: tLab(lp.T), ph: pretty(lp.primary) }));
       }
       // a click on the plane is read at the plane's temperature when it was clicked; a click on
       // the surface at the temperature of the section drawn in the plane
       const T = q.onPlane ? q.T : isNaN(sectionT) ? +tIn.value : sectionT;
       const a = await ask('assemblage', { T, x2: q.x2, x3: q.x3 });
       if (gen !== generation) return;
-      lines.push('at ' + tLab(T) + ': ' + a.phases.map(p => pretty(p.phase) + ' ' + (100 * p.amount).toFixed(1) + '%').join(' + '));
+      lines.push(tr('v3.at', { T: tLab(T) }) + ': ' + a.phases.map(p => pretty(p.phase) + ' ' + (100 * p.amount).toFixed(1) + '%').join(' + '));
     } catch (e) {
       if (e.message !== SUPERSEDED) { pin.txt = comp(q) + '  |  ' + e.message; renderPins(); }
       throw e;
     }
     pin.txt = lines.join('  |  ');
-    read.textContent = 'Point ' + pin.n + ': ' + pin.txt;
+    read.textContent = tr('v3.point', { n: pin.n }) + ': ' + pin.txt;
     renderPins();
     remember(job, (Date.now() - t0) / 1000);
-    sayDone('quick', lastSectionNote || 'Point read');
+    sayDone('quick', lastSectionNote || tr('v3.pointRead'));
   }
 
   // -- the surface engine: coarse, then refined; the finest result already saved is shown first
@@ -526,19 +526,19 @@ function init() {
       liquidus = meshFrom(r.mesh, 0.9, clipBox.checked);
       world.add(liquidus);
       setLegend(); render();
-      return 'Surface ready, ' + s.label + ' (' + (from || fmt(r.seconds)) + ')';
+      return tr('v3.surfReady', { step: tr('v3.' + s.label), how: from || fmt(r.seconds) });
     };
     let first = 0;
     for (let i = steps.length - 1; i >= 0; i--) {
-      let hit = await shippedGet('liquidus', argsOf(steps[i])), from = 'precomputed';
-      if (!hit) { hit = await cacheGet(cacheKey('liquidus', argsOf(steps[i]))); from = 'saved'; }
+      let hit = await shippedGet('liquidus', argsOf(steps[i])), from = tr('v3.precomputed');
+      if (!hit) { hit = await cacheGet(cacheKey('liquidus', argsOf(steps[i]))); from = tr('v3.saved'); }
       if (gen !== generation) return;
       if (hit) { sayDone('surface', show(hit, steps[i], from)); first = i + 1; break; }
     }
     for (let i = first; i < steps.length; i++) {
       const s = steps[i];
-      lane.surface.next = steps.slice(i + 1).map(n => n.label + ' next (about ' + fmt(estimate(n.label)) + ')').join(', ');
-      sayTimed('surface', 'Surface step ' + (i + 1) + ' of ' + steps.length, s.label);
+      lane.surface.next = steps.slice(i + 1).map(n => tr('v3.next', { step: tr('v3.' + n.label), time: fmt(estimate(n.label)) })).join(', ');
+      sayTimed('surface', tr('v3.surfStep', { i: i + 1, n: steps.length }), s.label);
       const r = await ask('liquidus', argsOf(s), 'slow');
       if (gen !== generation) return;
       remember(s.label, r.seconds);
@@ -565,14 +565,14 @@ function init() {
     drawFrame(); setPlane(sys.tDef); setLegend();
     read.textContent = '';
     try {
-      say('quick', 'Loading the database…');
+      say('quick', tr('v3.loading'));
       const text = await loadText(sys.dat);
       [datHash, shippedHash] = await Promise.all([digest(text), digest(text.replace(/\r\n/g, '\n')), engineVersion()]);
       await Promise.all([ask('load', { text }, 'quick'), ask('load', { text }, 'slow')]);
       if (gen !== generation) return;
       await Promise.all([wantQuick('section', sys.tDef), computeLiquidus(gen)]);
     } catch (e) {
-      if (gen === generation) { stopTimers(); lane.quick = { now: '', next: '' }; say('surface', 'Stopped: ' + e.message); }
+      if (gen === generation) { stopTimers(); lane.quick = { now: '', next: '' }; say('surface', tr('v3.stopped', { why: e.message })); }
     }
   }
 
@@ -627,15 +627,14 @@ function init() {
   renderer.domElement.addEventListener('pointermove', ev => {
     if (ev.buttons) { dragged = true; return; }
     const q = hit(ev);
-    if (q) read.textContent = comp(q) + (q.onPlane ? '  |  plane at ' + tLab(q.T) + ' (click for the phases there)'
-      : '  |  surface ' + tLab(q.T) + ' (from the mesh; click for the engine)');
+    if (q) read.textContent = comp(q) + '  |  ' + tr(q.onPlane ? 'v3.hoverPlane' : 'v3.hoverSurf', { T: tLab(q.T) });
   });
   renderer.domElement.addEventListener('click', ev => {
     if (dragged || !started()) return;
     const q = hit(ev);
     if (!q) return;
     const pin = addPin(q);
-    read.textContent = 'Point ' + pin.n + ' queued for the engine: ' + comp(q);
+    read.textContent = tr('v3.pinQueued', { n: pin.n, comp: comp(q) });
     wantQuick('point', pin);
   });
 

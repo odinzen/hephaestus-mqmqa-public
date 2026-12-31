@@ -1,0 +1,75 @@
+/* Website layout, loaded after the page's own styles. Same colours, logo and wordmark; the page
+ * reads as one document set in sections rather than a stack of boxed widgets. The desktop app
+ * (html.desktop, desktop.css) keeps its own program-window layout, so every rule here is
+ * scoped to the website. */
+
+html:not(.desktop) {
+  --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+html:not(.desktop) .wrap { max-width:72rem; padding:2.2rem 2rem 4rem; }
+
+/* header: wordmark and summary on the left, settings as quiet text controls on the right */
+html:not(.desktop) header.hero { align-items:center; padding:0 0 1.8rem; gap:.2rem;
+  border-bottom:1px solid var(--rule); }
+html:not(.desktop) .hero .tag { max-width:44rem; font-size:var(--fs-md); margin-top:.7rem; }
+html:not(.desktop) .theme-toggle { border-color:transparent; color:var(--muted);
+  width:2.1rem; height:2.1rem; }
+html:not(.desktop) .theme-toggle:hover,
+html:not(.desktop) .theme-toggle:focus-visible { border-color:transparent; color:var(--ink);
+  background:color-mix(in srgb, var(--ink) 7%, transparent); }
+html:not(.desktop) #guide-toggle.on,
+html:not(.desktop) .gasr .theme-toggle.forced { border-color:transparent; color:var(--brand); }
+
+/* sections: no boxes, a rule above each, the heading set in the text face */
+html:not(.desktop) .card { background:transparent; border:0; border-top:1px solid var(--rule);
+  box-shadow:none; margin:0; padding:2.6rem 0 2.2rem; }
+html:not(.desktop) .wrap > .card:first-of-type,
+html:not(.desktop) header.hero + .card { border-top:0; }
+html:not(.desktop) .card h2 { font-family:var(--font-ui); font-weight:600; font-size:1.42rem;
+  line-height:1.25; letter-spacing:-.012em; margin:0 0 1rem; }
+html:not(.desktop) .card h2 sub { font-size:.7em; }
+
+/* the label beside a heading (assessed, live engine) is a plain note, not a pill */
+html:not(.desktop) .tern-badge { border:0; padding:0; margin-left:.8rem; vertical-align:3px;
+  font-family:var(--font-mono); font-size:.68rem; font-weight:500; letter-spacing:.08em;
+  color:var(--muted); }
+html:not(.desktop) .tern-badge::before { content:""; display:inline-block; width:.42rem;
+  height:.42rem; margin-right:.4rem; vertical-align:1px; background:var(--brand); }
+
+/* first-time notes: a margin note with a rule, not a dashed panel */
+html:not(.desktop) .guide-steps { border:0; border-left:2px solid var(--brand);
+  background:transparent; padding:.15rem 0 .15rem 1rem; margin:0 0 1.5rem; }
+html:not(.desktop) .guide-steps .guide-title { color:var(--ink); }
+
+/* the shipped databases: an index of names in columns instead of a wall of outlined buttons */
+html:not(.desktop) #loadcard > .row:not(.saveas):not([hidden]) { display:grid; gap:0 2rem; align-items:stretch;
+  grid-template-columns:repeat(auto-fill, minmax(17rem, 1fr)); }
+html:not(.desktop) #loadcard > .row > label.filebtn { grid-column:1 / -1; justify-self:start;
+  margin-bottom:1rem; padding:.55rem 1rem; border:1px solid var(--rule); }
+html:not(.desktop) #loadcard > .row:not(.saveas) .filebtn.ghost { display:block; width:100%; text-align:left;
+  background:transparent; border:0; border-bottom:1px solid var(--rule); color:var(--ink);
+  padding:.55rem 0 .55rem 1.1rem; position:relative; font-size:var(--fs-sm); font-weight:400; }
+html:not(.desktop) #loadcard > .row:not(.saveas) .filebtn.ghost::before { content:""; position:absolute; left:0;
+  top:50%; width:.42rem; height:.42rem; margin-top:-.21rem; background:var(--brand); }
+html:not(.desktop) #loadcard > .row:not(.saveas) .filebtn.ghost:hover { background:transparent; color:var(--brand); }
+html:not(.desktop) #loadcard .filebtn.ghost.more { color:var(--muted); }
+html:not(.desktop) #loadcard .filebtn.ghost.more::before { background:var(--muted); }
+html:not(.desktop) #loadmsg { grid-column:1 / -1; margin-top:1rem; }
+html:not(.desktop) #loadcard .saveas { border-top-color:var(--rule) !important; }
+
+/* other outlined buttons keep their outline but drop the tinted fill */
+html:not(.desktop) .filebtn { border-color:var(--rule); }
+html:not(.desktop) .filebtn.ghost { border-color:color-mix(in srgb, var(--brand) 55%, transparent); }
+
+/* panels inside a section (plots, viewers) sit on a faint ground instead of a heavy frame */
+html:not(.desktop) .v3-wrap { border-color:var(--rule); }
+html:not(.desktop) #pdcanvas { border-color:var(--rule); }
+
+html:not(.desktop) footer { border-top:1px solid var(--rule); margin-top:0; padding-top:1.6rem; }
+
+@media (max-width: 600px) {
+  html:not(.desktop) .wrap { padding:1.4rem 1.1rem 3rem; }
+  html:not(.desktop) .card { padding:2rem 0 1.6rem; }
+  html:not(.desktop) .card h2 { font-size:1.22rem; }
+  html:not(.desktop) .tern-badge { display:block; margin:.35rem 0 0; }
+}

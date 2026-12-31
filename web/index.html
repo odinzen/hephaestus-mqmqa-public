@@ -1056,10 +1056,10 @@ function rOption(cls, label, tip){
   const btn = document.getElementById('lang-toggle'), menu = document.getElementById('lang-menu');
   btn.textContent = HI18N.lang.toUpperCase();
   const open = headerMenu(box, btn, menu);
-  HI18N.languages().forEach(({code, name}) => {
+  HI18N.languages().forEach(({code, name, tag}) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'gasr-opt' + (code === HI18N.lang ? ' on' : '');
-    b.lang = code; b.textContent = name; b.setAttribute('role', 'menuitem');
+    b.lang = tag; b.textContent = name; b.setAttribute('role', 'menuitem');
     b.addEventListener('click', () => { open(false); HI18N.set(code); });
     menu.appendChild(b);
   });

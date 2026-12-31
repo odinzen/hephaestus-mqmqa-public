@@ -6,7 +6,9 @@
  * Numbers are never localized: data and exports keep the decimal point in every language.
  * Loaded in the page head, before the tables, so the page stays hidden until it is translated.
  * Another language is one more table: copy fr.js, translate every value (engine messages and library catalogue text too),
- * and load it beside the others in index.html and library.html; tests/test_web_i18n.py checks it. */
+ * and load it beside the others in index.html and library.html; tests/test_web_i18n.py checks it.
+ * A table may name a regional variant for the page's lang attribute (fr is written for Canada and
+ * marks the page fr-CA) while its code stays the plain language, so any fr-* browser finds it. */
 (function () {
   const KEY = 'hmqmqa-lang', tables = {}, order = [];
   // plural category of a count; French counts 0 and 1 as singular
@@ -37,9 +39,9 @@
   }
 
   window.HI18N = {
-    add(code, name, strings) { if (!tables[code]) order.push(code); tables[code] = { name, strings }; },
+    add(code, name, strings, tag) { if (!tables[code]) order.push(code); tables[code] = { name, strings, tag: tag || code }; },
     get lang() { return resolve(); },
-    languages: () => order.map(code => ({ code, name: tables[code].name })),
+    languages: () => order.map(code => ({ code, name: tables[code].name, tag: tables[code].tag })),
     // whether the current language has its own text for key (engine messages have no English entry)
     has: key => !!(tables[resolve()] && key in tables[lang].strings),
     t,
@@ -50,7 +52,7 @@
     apply(node) {
       node = node || document;
       resolve();
-      root.lang = lang;
+      root.lang = tables[lang] ? tables[lang].tag : lang;
       node.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
       node.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
       node.querySelectorAll('[data-i18n-attr]').forEach(el => el.dataset.i18nAttr.split(';').forEach(p => {

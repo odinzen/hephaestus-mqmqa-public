@@ -22,7 +22,8 @@ DYNAMIC = ("guide.", "tip.", "lib.kind.", "lib.shelf.", "lib.stage.", "meas.kind
 
 
 def table(path):
-    m = re.search(r"HI18N\.add\('(\w+)', '([^']+)', (\{.*\})\);\s*$", path.read_text(encoding="utf-8"), re.S)
+    m = re.search(r"HI18N\.add\('(\w+)', '([^']+)', (\{.*\})(?:, '[a-z]{2}-[A-Z]{2}')?\);\s*$",
+                  path.read_text(encoding="utf-8"), re.S)
     assert m, f"{path.name} does not register a table"
     return m.group(1), m.group(2), json.loads(m.group(3))
 

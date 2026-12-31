@@ -242,13 +242,14 @@
       if (cv.dataset.svgButton) return;
       cv.dataset.svgButton = '1';
       const card = cv.closest('.card'), title = card && card.querySelector('h2');
-      const name = 'hephaestus-' + ((title ? title.textContent : cv.id).toLowerCase()
+      const name = 'hephaestus-' + ((title ? title.textContent : cv.id).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
         .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || cv.id);
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'svg-save'; b.textContent = 'Save SVG';
-      b.title = 'Save this figure as a vector image (SVG) for papers and slides';
+      const save = HI18N.t('svg.save');
+      b.type = 'button'; b.className = 'svg-save'; b.textContent = save;
+      b.title = HI18N.t('svg.save.tip');
       b.addEventListener('click', () => {
-        if (!(records.get(cv) || []).length) { b.textContent = 'Nothing drawn yet'; setTimeout(() => { b.textContent = 'Save SVG'; }, 1500); return; }
+        if (!(records.get(cv) || []).length) { b.textContent = HI18N.t('svg.empty'); setTimeout(() => { b.textContent = save; }, 1500); return; }
         exportCanvas(cv, name);
       });
       cv.insertAdjacentElement('afterend', b);

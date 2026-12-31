@@ -8,25 +8,26 @@
   const $ = id => document.getElementById(id);
   const make = (tag, id, cls) => { const e = document.createElement(tag); if (id) e.id = id; if (cls) e.className = cls; return e; };
 
+  const t = HI18N.t;
   const VIEWS = [
-    { group: 'Database' },
-    { key: 'db', label: 'Load a database', cards: ['loadcard', 'syscard', 'pairscard'] },
-    { group: 'Calculate' },
-    { key: 'eq', label: 'Equilibrium', cards: ['meltcard'], needsDb: true },
-    { key: 'pd', label: 'Binary diagram', cards: ['pdcard'], needsDb: true },
-    { key: 'live', label: 'Live ternary', cards: ['livecard'] },
-    { key: 'v3', label: '3D phase space', cards: ['vis3dcard'] },
-    { key: 'gas', label: 'Gas equilibrium', cards: ['gascard'] },
-    { key: 'sg', label: 'Melt and gas', cards: ['slaggascard'] },
-    { group: 'Assessed maps' },
-    { key: 'maps', label: 'Ternary maps', cards: ['terncard', 'crystcard'] },
-    { group: 'Your data' },
-    { key: 'bld', label: 'Diagram builder', cards: ['buildercard'] },
-    { key: 'xtdb', label: 'XTDB diagrams', cards: ['xtdbcard'] },
-    { key: 'req', label: 'Request a database', cards: ['litcard'] },
+    { group: t('dk.g.db') },
+    { key: 'db', label: t('dk.db'), cards: ['loadcard', 'syscard', 'pairscard'] },
+    { group: t('dk.g.calc') },
+    { key: 'eq', label: t('dk.eq'), cards: ['meltcard'], needsDb: true },
+    { key: 'pd', label: t('dk.pd'), cards: ['pdcard'], needsDb: true },
+    { key: 'live', label: t('dk.live'), cards: ['livecard'] },
+    { key: 'v3', label: t('dk.v3'), cards: ['vis3dcard'] },
+    { key: 'gas', label: t('dk.gas'), cards: ['gascard'] },
+    { key: 'sg', label: t('dk.sg'), cards: ['slaggascard'] },
+    { group: t('dk.g.maps') },
+    { key: 'maps', label: t('dk.maps'), cards: ['terncard', 'crystcard'] },
+    { group: t('dk.g.yours') },
+    { key: 'bld', label: t('dk.bld'), cards: ['buildercard'] },
+    { key: 'xtdb', label: t('dk.xtdb'), cards: ['xtdbcard'] },
+    { key: 'req', label: t('dk.req'), cards: ['litcard'] },
     { spacer: true },
-    { key: 'refs', label: 'References', cards: ['refcard'] },
-    { key: 'about', label: 'About', cards: [], footer: true },
+    { key: 'refs', label: t('dk.refs'), cards: ['refcard'] },
+    { key: 'about', label: t('dk.about'), cards: [], footer: true },
   ];
   const views = VIEWS.filter(v => v.key);
 
@@ -40,8 +41,8 @@
   const footer = main.querySelector(':scope > footer');
 
   const empty = make('div', 'dk-empty', 'card');
-  empty.innerHTML = '<p style="margin:0 0 .8rem">This tool works on a loaded database.</p>'
-    + '<button type="button" class="seg-btn on" style="padding:.35rem .8rem">Load a database</button>';
+  empty.innerHTML = '<p style="margin:0 0 .8rem">' + t('dk.needsDb') + '</p>'
+    + '<button type="button" class="seg-btn on" style="padding:.35rem .8rem">' + t('dk.db') + '</button>';
   empty.hidden = true;
   main.prepend(empty);
   empty.classList.add('dk-on');
@@ -57,7 +58,7 @@
     v.cards.forEach(id => { const c = $(id); if (c) c.querySelectorAll(HELP_SEL).forEach(n => sec.appendChild(n)); });
     if (sec.children.length === 1) {
       const p = make('p'); p.className = 'muted';
-      p.textContent = 'No notes for this tool. Hover a control to see what it does.';
+      p.textContent = t('dk.noNotes');
       sec.appendChild(p);
     }
     help.appendChild(sec); helpOf[v.key] = sec;

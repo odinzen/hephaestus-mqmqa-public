@@ -1,0 +1,184 @@
+"""Write web/i18n/engine.js, the catalogue that lets the page show engine messages in the
+interface language.
+
+The C engine reports errors and notes in English. Rather than thread a language through
+the engine, the page matches each message against the engine's own message texts, read
+here from the string literals in src/*.c, and looks the match up in the language tables
+under eng.<id>. A printf conversion becomes a placeholder {1}, {2}, ... in the table text,
+and a %s argument that is itself an engine phrase is translated as well. A message with no
+match is shown as the engine wrote it, so a new C message only shows in English until its
+translation is added; tests/test_web_i18n.py fails until every table has every id.
+
+    python scripts/build_engine_msgs.py          # rewrite web/i18n/engine.js
+    python scripts/build_engine_msgs.py --check  # exit 1 if it is stale (the test runs this)
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "web" / "i18n" / "engine.js"
+
+# Messages assembled in pieces, which no single literal spells out.
+EXTRA = ["its constants disagree (%s)", "R = %.10g, %s%s%s"]
+# Text the writers put into converted files (and the reader looks for), never shown as a message.
+FILE_TEXT = {"Converted to ChemSage .dat by Hephaestus",
+             "Converting a database does not change its license; the license of the source data applies."}
+
+SPEC = re.compile(r"%[-+ #0]*(?:\*|\d+)?(?:\.(?:\*|\d+))?(?:hh|h|ll|l|z|j|t|L)?([diouxXeEfgGcsp%])")
+NUM = r"(-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?|-?inf|nan)"
+TYPED = {"d": r"(-?\d+)", "i": r"(-?\d+)", "u": r"(\d+)", "c": r"(.)"}
+
+
+def literals(src):
+    """String literals outside comments, with adjacent literals joined as C joins them."""
+    out, cur, last_end, i, n = [], None, -1, 0, len(src)
+    while i < n:
+        if src.startswith("/*", i):
+            i = src.index("*/", i) + 2
+            continue
+        if src.startswith("//", i):
+            i = src.index("\n", i)
+            continue
+        c = src[i]
+        if c == "'":
+            j = i + 1
+            while src[j] != "'":
+                j += 2 if src[j] == "\\" else 1
+            i = j + 1
+            continue
+        if c == '"':
+            j, buf = i + 1, []
+            while src[j] != '"':
+                step = 2 if src[j] == "\\" else 1
+                buf.append(src[j:j + step])
+                j += step
+            text = "".join(buf)
+            if cur is not None and not src[last_end:i].strip():
+                cur += text
+            else:
+                if cur is not None:
+                    out.append(cur)
+                cur = text
+            last_end = i = j + 1
+            continue
+        i += 1
+    if cur is not None:
+        out.append(cur)
+    return out
+
+
+def unescape(s):
+    return s.replace('\\"', '"').replace("\\\\", "\\")
+
+
+def is_message(s):
+    """Words a person reads, not file text the writers emit or a bare format."""
+    if "\\n" in s or "\\t" in s or s[:1] in "$< " or "*" in s or re.match(r"[A-Z]+\(", s):
+        return False
+    words = re.sub(SPEC, "", s)
+    return bool(re.search(r"[a-z]{2,} [a-z]+|[a-z]+ [a-z]{2,}", s) or (SPEC.search(s) and re.search(r"[a-z]{2,}", words)))
+
+
+def template(fmt):
+    """English text with {1}, {2}... and the regular expression that matches the message."""
+    parts, rx, k, pos, prev_spec_end = [], ["^"], 0, 0, None
+    for m in SPEC.finditer(fmt):
+        lit = fmt[pos:m.start()]
+        conv = m.group(1)
+        if conv == "%":
+            parts.append(lit + "%")
+            rx.append(re.escape(lit + "%"))
+            pos = m.end()
+            continue
+        if not lit and prev_spec_end == m.start() and k:
+            pos = prev_spec_end = m.end()   # %s%s runs read as one argument
+            rx[-1] = r"([\s\S]*?)"
+            continue
+        k += 1
+        parts.append(lit + "{%d}" % k)
+        rx.append(re.escape(lit))
+        rx.append(TYPED.get(conv, NUM if conv in "eEfgG" else r"([\s\S]*?)"))
+        pos = prev_spec_end = m.end()
+    parts.append(fmt[pos:])
+    rx.append(re.escape(fmt[pos:]) + "$")
+    return "".join(parts), "".join(rx), k
+
+
+def catalogue():
+    seen = {}
+    for f in sorted((ROOT / "src").glob("*.c")):
+        for s in literals(f.read_text(encoding="utf-8")):
+            s = unescape(s)
+            if is_message(s) and s not in FILE_TEXT:
+                seen.setdefault(s, None)
+    for s in EXTRA:
+        seen.setdefault(s, None)
+    rows = []
+    for fmt in seen:
+        text, rx, n = template(fmt)
+        key = "eng." + hashlib.sha1(text.encode()).hexdigest()[:10]
+        rows.append((key, text, rx, n))
+    # longest literal text first: a specific message wins over a looser one it also matches
+    rows.sort(key=lambda r: (-len(re.sub(r"\{\d+\}", "", r[1])), r[0]))
+    return rows
+
+
+HEAD = """\
+/* Engine messages in the interface language. Generated by scripts/build_engine_msgs.py from the
+ * message texts in src/*.c; do not edit. Each entry is [table key, English text, pattern].
+ * engineMsg(s) finds the pattern a message matches, translates its arguments that are engine
+ * phrases themselves, and fills the table text for the chosen language; a message with no
+ * match, or with no translation yet, is returned as the engine wrote it. */
+"""
+
+BODY = """\
+(function () {
+  const MSGS = __MSGS__.map(([key, en, rx]) => [key, en, new RegExp(rx)]);
+  const EN = Object.fromEntries(MSGS.map(([key, en]) => [key, en]));
+  function engineMsg(s) {
+    if (s == null || HI18N.lang === 'en') return s;
+    s = String(s);
+    for (const [key, , rx] of MSGS) {
+      const m = rx.exec(s);
+      if (!m || !HI18N.has(key)) continue;
+      const vars = {};
+      for (let k = 1; k < m.length; k++) vars[k] = engineMsg(m[k]);
+      return HI18N.t(key, vars);
+    }
+    // notes joined with "; " are translated part by part
+    if (s.includes('; ')) {
+      const parts = s.split('; '), done = parts.map(engineMsg);
+      if (done.some((p, k) => p !== parts[k])) return done.join('; ');
+    }
+    return s;
+  }
+  window.engineMsg = engineMsg;
+  window.engineMsg.english = EN;
+})();
+"""
+
+
+def render():
+    rows = catalogue()
+    msgs = ",\n".join("  " + json.dumps([k, t, rx], ensure_ascii=False) for k, t, rx, _ in rows)
+    return HEAD + BODY.replace("__MSGS__", "[\n" + msgs + "\n  ]")
+
+
+def main():
+    text = render()
+    if "--check" in sys.argv:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+            print("web/i18n/engine.js is out of date; run python scripts/build_engine_msgs.py")
+            sys.exit(1)
+        print("web/i18n/engine.js is current")
+        return
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    print("wrote", OUT.relative_to(ROOT), "with", text.count("\n  [\"eng."), "messages")
+
+
+if __name__ == "__main__":
+    main()

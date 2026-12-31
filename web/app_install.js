@@ -24,24 +24,16 @@
 
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const installHelp = ios
-    ? 'On iPhone and iPad: open this page in Safari, tap the Share button, then Add to Home Screen.'
-    : 'Open the browser menu and choose Install app (or Add to Home screen). If the browser offers '
-      + 'neither, it does not support installing pages; the calculator still works here.';
+  const t = HI18N.t;
+  const installHelp = t(ios ? 'app.help.ios' : 'app.help');
 
   const menu = document.getElementById('getapp-menu');
   const open = headerMenu(box, document.getElementById('getapp-toggle'), menu);
   const items = [
-    ['Desktop app for Windows',
-     'A small installer for Windows 10 and 11. The same calculator in its own window: works offline, '
-     + 'and opens .dat, .tdb, .utdb and .xtdb files with a double-click. Installs for your user only, '
-     + 'no administrator rights needed. Until the installer is signed, Windows may say the publisher '
-     + 'is unknown; choose More info, then Run anyway.',
+    [t('app.win'), t('app.win.tip'),
      () => { window.location.href = DESKTOP_URL; }],
   ];
-  if (!installed) items.push(['Install on this device',
-     'Puts the calculator on your home screen or desktop with its own icon. After one visit it '
-     + 'works without a connection; nothing you calculate leaves the device.',
+  if (!installed) items.push([t('app.pwa'), t('app.pwa.tip'),
      async () => {
        if (promptEvent) { promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null; }
        else alert(installHelp);
@@ -58,7 +50,7 @@
   async function openStartupFile() {
     let file;
     try { file = await window.__TAURI__.core.invoke('startup_file'); }
-    catch (err) { document.getElementById('loadmsg').textContent = 'Could not open the file: ' + err; return; }
+    catch (err) { document.getElementById('loadmsg').textContent = HI18N.t('app.openFail', {why: err}); return; }
     if (!file) return;
     for (let i = 0; i < 200 && !api; i++) await new Promise(r => setTimeout(r, 100));
     const input = document.getElementById('file'), dt = new DataTransfer();

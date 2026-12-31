@@ -110,7 +110,7 @@ def render_block(entries: list[Entry], card: str, eol: str = "\n") -> str:
     attr = CARDS[card]
     return eol.join(
         f'{BUTTON_INDENT}<button class="filebtn ghost" id="{html.escape(e.button)}" type="button" '
-        f'{attr}="{html.escape(e.file)}">{html.escape(e.label)}</button>'
+        f'{attr}="{html.escape(e.file)}" data-i18n="ship.{html.escape(e.button)}">{html.escape(e.label)}</button>'
         for e in entries if e.card == card)
 
 

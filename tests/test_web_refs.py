@@ -6,6 +6,9 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 PAGES = ["index.html", "library.html"]
+# text built in script carries its citations in the language tables; every table cites the same
+# keys as en.js (tests/test_web_i18n.py), so the English one stands for all
+SOURCES = PAGES + ["i18n/en.js"]
 
 
 def _references():
@@ -21,7 +24,7 @@ def _cited(page):
 
 def test_every_citation_has_an_entry_and_every_entry_is_cited():
     refs = _references()
-    cited = {k for page in PAGES for k in _cited(page)}
+    cited = {k for page in SOURCES for k in _cited(page)}
     assert cited - set(refs) == set(), "cited but not in web/references.js"
     assert set(refs) - cited == set(), "in web/references.js but cited nowhere"
     for key, r in refs.items():

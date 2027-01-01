@@ -6,9 +6,9 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 PAGES = ["index.html", "library.html"]
-# text built in script carries its citations in the language tables; every table cites the same
-# keys as en.js (tests/test_web_i18n.py), so the English one stands for all
-SOURCES = PAGES + ["i18n/en.js"]
+# text built in script carries its citations in the language files; every file cites the same
+# keys as en.ftl (tests/test_web_i18n.py), so the English one stands for all
+SOURCES = PAGES + ["i18n/en.ftl"]
 
 
 def _references():

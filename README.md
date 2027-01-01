@@ -77,7 +77,7 @@ same model written in TDB notation. The test suite runs it, so it always matches
 | `paper/` | the JORS manuscript, its figures and the S1 primer |
 | `notebooks/` | teaching notebooks, run by the test suite so they stay current |
 | `validation/` | the sealed cross-checks against Thermochimica, published FactSage results and measured data, and the checks behind the ORCHID shelf (`validation/orchid/`) |
-| `LICENSE`, `NOTICE` | the licence, and the third-party notices (pycalphad) |
+| `LICENSE`, `NOTICE` | the licence, and the third-party notices (pycalphad, Fluent) |
 
 ## Scope and honest positioning
 
@@ -358,7 +358,9 @@ live; a third-generation Al-C database and a classic Pb-Sn assessment ship as ex
 phase, the eutectic valleys as lines) with a movable temperature plane that shows the
 exact isothermal section; it computes in Web Workers (`web/vis3d_worker.js`) with
 Three.js bundled under `web/vendor/three` (MIT), and a click asks the engine for the
-liquidus and equilibrium at that point. Everything runs in
+liquidus and equilibrium at that point. The interface reads in English, Canadian French and
+German; its text is kept in Project Fluent files (`web/i18n/*.ftl`), formatted by Fluent's
+`@fluent/bundle` bundled under `web/vendor/fluent` (Apache-2.0). Everything runs in
 the page: a loaded database never leaves the visitor's machine, the CSP blocks every
 third-party request, and the fonts are self-hosted. Serve it from any static host, or
 locally:

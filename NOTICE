@@ -54,6 +54,17 @@ THE SOFTWARE.
 
 ------------------------------------------------------------------------------
 
+Fluent (https://projectfluent.org, https://github.com/projectfluent/fluent.js)
+Bundled, unmodified: @fluent/bundle 0.19.1 -> web/vendor/fluent/fluent-bundle.js
+-------------------------------------------------------------------------------
+
+@fluent/bundle, by Mozilla <l10n-drivers@mozilla.org>, is licensed under the Apache License,
+Version 2.0. The full licence text is in web/vendor/fluent/LICENSE; the version, source and
+SHA-256 of the bundled file are in web/vendor/fluent/README.md. It is used as a library to
+format the interface text in its languages; no other code from it is included.
+
+------------------------------------------------------------------------------
+
 web/orchid/sgte-binary/ redistributes, unchanged, binary datasets of
 
     B. Hallstedt, "The SGTE collection of binary datasets",

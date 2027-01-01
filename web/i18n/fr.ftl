@@ -1,0 +1,1071 @@
+### Hephaestus interface text in Canadian French (fr-CA), translating en.ftl id for id.
+###
+### Written to OQLF usage (courriel, téléverser) and typography: no space before ? ! ;, a
+### non-breaking space before : and inside « », and before % and a unit after a number.
+### Keep every variable, HTML tag and entity of the English; formulas, element symbols, units and
+### file names stay as in English. French counts 0 and 1 as singular ([one]).
+### After editing, run python scripts/build_i18n.py.
+
+meta__name = Français (Canada)
+meta__tag = fr-CA
+
+## Interface
+
+page__title = hephaestus-mqmqa : minimisation de l'énergie de Gibbs pour laitiers, sels fondus et alliages
+hero__tag = Un calculateur gratuit pour les laitiers, les sels et les alliages. Chargez une base de données, puis demandez ce qui est présent à votre composition et à votre température, ou cliquez sur un diagramme de phases pour lire les phases et la quantité de chacune. Aucun code à écrire, rien à installer. Tout s'exécute dans votre navigateur et rien n'est téléversé. Lit les fichiers ChemSage .dat, Thermo-Calc .tdb, .utdb et .xtdb.
+hdr__guide = Guide pour les nouveaux utilisateurs
+hdr__tunit = Changer d'unité de température
+hdr__tunit__title = Unité de température
+hdr__gasr = Constante des gaz parfaits R
+hdr__chiw = Pondération du liquide mixte
+hdr__dbmenu = Menu des bases de données
+hdr__lang = Langue de l'interface
+hdr__getapp = Obtenir l'application
+hdr__theme = Basculer entre fond clair et fond sombre
+hdr__theme__title = Clair / sombre
+load__h2 = 1 · Charger une base de données thermodynamiques
+load__choose = Choisir un fichier .dat, .tdb, .utdb ou .xtdb
+ship__example = Charger la base de données ouverte des laitiers
+ship__example-salt = Charger la base de données ouverte des sels
+ship__example-alloy = Charger la TDB ouverte des alliages
+ship__example-fec = Charger la TDB ouverte de l'acier (Fe-C)
+ship__example-unified = Démonstration : recyclage de l'Al (alliage + flux salin, .utdb)
+ship__example-alzn-licl = Démonstration : Al-Zn + LiCl-KCl (alliage + sel, .utdb)
+ship__example-steel = Démonstration : aciérie (acier + laitier, .utdb)
+ship__example-cas = Charger CaO-Al2O3-SiO2
+ship__example-feo-al2o3 = Charger FeO-Al2O3 (saturé en fer)
+ship__example-mgo-al2o3 = Charger MgO-Al2O3
+ship__example-cao-feo = Charger CaO-FeO (saturé en fer)
+ship__example-fe-o = Charger Fe-O (avec fer ferrique)
+ship__example-cao-mgo = Charger CaO-MgO
+ship__example-cao-feo-mgo-sio2 = Charger CaO-FeO-MgO-SiO2
+ship__example-slag5 = Charger CaO-FeO-MgO-Al2O3-SiO2 (saturé en fer)
+ship__example-nacl-kcl = Charger NaCl-KCl
+ship__example-kcl-mgcl2 = Charger KCl-MgCl2
+ship__example-nacl-mgcl2 = Charger NaCl-MgCl2
+ship__example-nacl-kcl-mgcl2 = Charger NaCl-KCl-MgCl2
+load__more = Plus…
+load__more__tip = Ouvrir la bibliothèque de bases de données : ce qui est fourni, ce qui est en cours d'évaluation et ce qui est prévu
+load__none = Aucune base de données chargée pour l'instant.
+rnote__summary = Constante des gaz parfaits utilisée pour ce fichier (avancé : ouvrir pour vérifier ou modifier)
+load__saveas = Enregistrer cette base de données en
+load__saveasMsg = Écrit dans votre navigateur. Convertir une base de données ne change pas sa licence; ne convertissez que des données que vous avez le droit d'utiliser.
+load__dialects = Deux dialectes, un seul moteur de calcul. <b>ChemSage .dat</b> <span class="cite" data-ref="eriksson1990"></span> (la famille FactSage, ChemApp et Thermochimica <span class="cite" data-ref="piro2013"></span>) est le seul format qui porte le modèle MQMQA du bain liquide; les laitiers et les sels y sont donc décrits. <b>Thermo-Calc .tdb</b> (la famille Thermo-Calc, OpenCalphad et pycalphad <span class="cite" data-ref="andersson2002,sundman2015,otis2017"></span>) couvre les systèmes d'alliages en solution solide. Le dialecte unifié <b>.utdb</b>, une extension ouverte et documentée du TDB (<a href="https://github.com/odinzen/hephaestus-mqmqa-public/blob/main/docs/UNIFIED_TDB_SPEC.md">spécification ouverte</a>), réunit les deux, de sorte qu'un seul fichier peut contenir à la fois un alliage, un laitier et un sel (voir les démonstrations de recyclage et d'aciérie). Le format XML ouvert <b>.xtdb</b> <span class="cite" data-ref="sundman2025"></span> se charge aussi ici et s'ouvre dans la section troisième génération ci-dessous. Les sources, les choix de modélisation et les limites connues de chaque système fourni figurent dans son fichier PROVENANCE, dans le <a href="https://github.com/odinzen/hephaestus-mqmqa-public/tree/main/data">répertoire de données ouvert</a>, et le code et les bases de données se trouvent dans le <a href="https://github.com/odinzen/hephaestus-mqmqa-public">dépôt GitHub</a>. Chaque fichier que vous chargez reste disponible sous forme de bouton de rechargement, coloré selon le dialecte (.dat violet, .tdb bleu canard, .utdb bleu).
+load__tempNote = Les bases de données chargées sont temporaires. Jusqu'à trois à la fois restent dans cet onglet, et elles disparaissent quand vous actualisez la page.
+load__shareNote = Pour en conserver une, versez-la dans la collection ouverte (gratuite, partagée) en écrivant par courriel à <a href="mailto:info@odinzen.io">info@odinzen.io</a>. L'enregistrement privé de bases de données arrive bientôt avec un compte gratuit.
+sys__h2 = Système
+sys__elements = Éléments
+sys__solution = Phase solution
+sys__cations = Cations
+sys__anions = Anions
+sys__solids = Composés solides
+pairs__h2 = Énergies des paires en fonction de la température
+w__temperature = Température
+pairs__pair = Paire
+pairs__g = Énergie de Gibbs (J/mol)
+pairs__note = Les énergies de Gibbs des paires (pôles purs) de la base de données chargée, telles que le moteur de calcul les évalue.
+melt__h2 = Que contient mon bain liquide?
+melt__intro = Les constituants sont les pôles purs oxydes ou sels de la base de données. La réponse indique ce qui est présent à l'équilibre : quelles phases, en quelle quantité, et si le bain liquide est entièrement fondu.
+melt__enterAs = Saisir les quantités en
+w__moleFraction = fraction molaire
+melt__solve = Calculer l'équilibre
+melt__exactRun = Calculer cette composition exacte (plusieurs minutes)
+w__stop = Arrêter
+melt__liquidH3 = Le liquide seul
+melt__liquidNote = L'énergie de Gibbs et l'ordre à courte distance d'un liquide de cette composition globale, d'après le modèle MQMQA. Si des solides sont présents ci-dessus, ceci décrit le liquide seul, et non le mélange à l'équilibre.
+melt__gm = Énergie de Gibbs molaire
+melt__cerr = Erreur de composition
+melt__quad = Quadruplet
+melt__frac = Fraction
+pd__h2 = Diagramme de phases
+pd__intro = Un joint binaire entre deux pôles purs de la base de données chargée. Le moteur de calcul calcule l'énergie de Gibbs du liquide le long du joint et prend l'enveloppe convexe inférieure avec les composés stœchiométriques de la base de données, ce qui détermine le liquidus et les invariants de fusion point par point dans votre navigateur.
+pd__twoChem = Ce fichier contient deux chimies. Afficher :
+pd__melt = Bain liquide (MQMQA)
+pd__alloy = Alliage (CEF)
+pd__endA = Pôle pur A
+pd__endB = Pôle pur B
+pd__shared = Ion commun
+w__to = à
+pd__xwin = Fenêtre de composition (mol% B)
+pd__generate = Générer le diagramme
+pd__meas__tip = Un fichier MOLTSA .exp, ou un CSV avec une colonne par pôle pur (fractions molaires, avec sa formule en en-tête), T ou T_K ou T_C, et des colonnes facultatives type (liquidus, solidus, invariant) et reference. Lu dans ce navigateur uniquement.
+pd__meas = Superposer des points mesurés (MOLTSA <span class="cite" data-ref="wilson2026"></span> .exp ou .csv)
+pd__measClear = Effacer les points mesurés
+pd__tap = Touchez le diagramme pour lire une composition et l'épingler.
+scheil__intro = <b>Solidification de Scheil.</b> Une cinétique de solidification rudimentaire sur ce joint. Le bain liquide refroidit depuis le liquidus, chaque incrément de solide conserve sa composition (pas de rétrodiffusion dans le solide, mélange complet dans le liquide), et le liquide résiduel se solidifie à l'invariant. Le chemin d'équilibre (règle des leviers) est tracé à côté.
+scheil__comp = Composition (mol% du pôle pur de droite)
+scheil__run = Lancer Scheil
+tern__h2 = Diagramme de phases ternaire &middot; FeO&ndash;MgO&ndash;SiO<sub>2</sub><span class="tern-badge">évalué</span>
+tern__note = Projection du liquidus de la base de données ouverte des laitiers FeO&ndash;MgO&ndash;SiO<sub>2</sub>, avec la phase primaire de chaque champ et les isothermes du liquidus. Elle est calculée sur l'enveloppe d'équilibre affinée de la vue 3D, vérifiée avec pycalphad <span class="cite" data-ref="otis2017"></span>, et reproduit la topologie de Bowen et Schairer (1935) <span class="cite" data-ref="bowen1935"></span>. La carte est calculée à l'avance pour cette base de données intégrée uniquement. Les autres systèmes, y compris ceux que vous chargez, sont calculés par le diagramme ternaire en direct ci-dessous.
+tern__proj = Projection du liquidus
+tern__iso = Section isotherme
+tern__live = <b>Calculateur de bain liquide en direct.</b> Un clic calcule l'équilibre dans votre navigateur à cette composition et à la température de la section. Il donne les phases présentes et la quantité de chacune, puis l'énergie de Gibbs du liquide et ses espèces dominantes. Chaque clic est numéroté sur le diagramme et listé ci-dessous, afin de pouvoir comparer les points.
+cryst__h2 = Cristallisation des laitiers d'aciérie &middot; CaO&ndash;MgO&ndash;SiO<sub>2</sub> à 5 mol% de FeO<span class="tern-badge">évalué</span>
+cryst__note = Quel silicate cristallise en premier à partir du bain liquide de laitier calibré CaO&ndash;FeO&ndash;MgO&ndash;SiO<sub>2</sub>, et à quelle température. Le liquide, les solutions solides d'olivine, d'orthopyroxène et de clinopyroxène et les oxydes solides partagent une même échelle calibrée. Dans le modèle, le diopside fond à <span data-k="1673">1673&nbsp;K</span> et la forstérite à <span data-k="2080">2080&nbsp;K</span>, soit <span data-dk="83">83&nbsp;K</span> sous la valeur mesurée. Les bains liquides mafiques cristallisent de l'olivine, et les bains liquides riches en calcium du clinopyroxène. La carte est calculée à l'avance avec le solveur d'équilibre général du moteur de calcul, et chaque côté du triangle (un oxyde absent) montre la composition intérieure voisine. Comme la projection ci-dessus, elle ne couvre que la base de données de laitiers intégrée.
+live__h2 = Diagramme de phases ternaire en direct<span class="tern-badge">moteur en direct</span>
+live__note = L'assemblage de phases complet, calculé en direct dans votre navigateur à la température choisie au lieu d'être lu dans une table. Le moteur de calcul calcule le liquide à l'équilibre sur tout le domaine de composition avec le solveur MQMQA, le réunit aux solutions solides et aux composés stœchiométriques du système, et prend l'enveloppe convexe inférieure pour trouver les phases qui coexistent. Une base de données à trois cations chargée ci-dessus apparaît ici et remplace les démonstrations intégrées. Le laitier intégré FeO&ndash;MgO&ndash;SiO<sub>2</sub> reproduit la section évaluée ci-dessus (vérifiée avec pycalphad <span class="cite" data-ref="otis2017"></span>), et la démonstration CaO&ndash;Al<sub>2</sub>O<sub>3</sub>&ndash;SiO<sub>2</sub> est ancrée sur 45 activités de la silice publiées (effusion de Knudsen <span class="cite" data-ref="zaitsev1997"></span> et équilibre gazeux <span class="cite" data-ref="kay1960"></span>).
+w__system = Système
+live__go = Calculer à cette température
+live__press = Appuyez sur Calculer pour résoudre le diagramme à la température choisie.
+live__reading = <b>Lecture de ce diagramme.</b> Le liquide provient du solveur MQMQA et les solides de leurs modèles en énergie des composés. La position des limites dépend du pas de composition de l'échantillonnage; une section en direct est donc un peu plus grossière aux limites des champs que celle calculée à l'avance ci-dessus. Pour d'autres systèmes, ou si un résultat semble anormal, écrivez à <a href="mailto:info@odinzen.io">info@odinzen.io</a>.
+v3__h2 = Espace des phases 3D<span class="tern-badge">moteur en direct</span>
+v3__note = La surface du liquidus au-dessus du triangle des compositions, la température en hauteur. Chaque champ coloré est le domaine où un solide cristallise en premier, et les lignes sombres entre les champs sont les vallées eutectiques. Le plan vert marque une température, et la section isotherme exacte à cette température y est tracée dès que le moteur de calcul l'a résolue, ce qui prend 5-30 s pour une nouvelle température. Un clic lit ce qui est au premier plan : sur le plan, les phases à cette composition et à la température du plan; sur la surface, le liquidus en ce point et le premier solide à cristalliser. Cochez <b>Couper la surface au plan</b> pour atteindre le plan sous la surface. Le survol ne lit que le maillage tracé. Une nouvelle section est calculée avant les clics encore en attente, et <b>effacer</b> dans la liste des points annule ces clics. Une entrée de la légende masque ou affiche son champ. Tout est calculé en arrière-plan dans votre navigateur, et la page reste réactive.
+v3__relate = <b>Lien avec les diagrammes 2D.</b> Vue de dessus, la surface est la projection du liquidus : chaque champ est le champ de phase primaire d'un solide, et sa hauteur est la température du liquidus. Le plan à une température est la section isotherme à cette température, le diagramme que trace le ternaire en direct. L'intersection du plan et de la surface est l'isotherme du liquidus, qui est à la fois la limite du champ liquide dans la section et l'une des isothermes de la projection. Un clic sur le plan donne la même réponse que <b>Que contient mon bain liquide?</b> à cette composition et à cette température.
+v3__clip = Couper la surface au plan
+v3__go = Lancer la vue 3D
+v3__status = Appuyez sur Lancer. Le calcul en cours, son temps restant et la file d'attente s'affichent ici.
+bld__h2 = Constructeur de diagrammes de phases &middot; construire &amp; ajuster le vôtre<span class="tern-badge">vos données</span>
+bld__note = À partir de la température de fusion et de l'enthalpie de fusion de chaque constituant, et d'une énergie d'interaction du liquide W, le moteur de calcul calcule l'eutectique en direct par la thermodynamique des solutions régulières multiconstituées, jusqu'à <b>quatre constituants</b>. Partez d'un préréglage ou saisissez un nouveau système. Les curseurs sont le moyen le plus rapide de voir comment chaque valeur déplace le diagramme et l'eutectique.
+bld__components = Constituants
+bld__preset = Préréglage
+bld__p__saltA = Sel fondu · NaCl-KCl-MgCl2
+bld__p__saltB = Sel fondu · +CaCl2 (4 constituants)
+bld__p__ternary = Générique à trois constituants
+bld__p__quaternary = Générique à quatre constituants
+bld__p__eutectic = Eutectique binaire simple
+bld__p__ideal = Binaire idéal (W = 0)
+bld__p__oxide = Binaire de type oxyde (eutectique profond)
+bld__wa = Interaction du liquide W (kJ/mol)
+bld__wb = Terme en température de W (J/mol·K)
+bld__hint = Un seul W symétrique s'applique à chaque paire, en première approximation. Avec W < 0, les constituants s'attirent et l'eutectique s'approfondit (le régime des solvants eutectiques profonds), et un W fortement négatif conduit à la formation de composés. Avec W > 0, ils se repoussent, et l'eutectique devient moins profond et remonte vers l'immiscibilité liquide à mesure que W croît.
+bld__save = Enregistrer cet eutectique
+bld__caution = <b>Si vous construisez avec vos propres données, lisez ceci.</b> Un modèle de solution régulière avec une seule interaction symétrique est une approximation, et son diagramme ne vaut que ce que valent les températures de fusion, les enthalpies de fusion et le W que vous saisissez. Considérez le résultat comme une hypothèse de départ à tester avec vos propres données et votre jugement, et non comme une évaluation thermodynamique. Pour trois constituants ou plus, l'eutectique est une estimation numérique sur le simplexe des compositions, et un W symétrique unique ne peut pas reproduire un système réel fortement ordonné (il faut pour cela des interactions par paire et des composés, comme dans les bases de données évaluées). Un diagramme inattendu provient généralement des données d'entrée ou d'une faute de frappe, et non du moteur de calcul. Si vous êtes bloqué ou pensez que quelque chose cloche, écrivez à <a href="mailto:info@odinzen.io">info@odinzen.io</a> et nous vous aiderons.
+gas__h2 = Équilibre gazeux &middot; polynômes NASA<span class="tern-badge">moteur gaz</span>
+gas__note = L'équilibre d'un gaz parfait d'espèces de C, H, O et N à une température et une pression choisies, calculé dans votre navigateur à partir d'une base de données ouverte de polynômes NASA (le format de la communauté de la combustion, utilisé par NASA CEA <span class="cite" data-ref="mcbride2002"></span> et GRI-Mech <span class="cite" data-ref="smith1999"></span>). À partir des moles de chaque élément au départ, le moteur de calcul obtient le gaz à l'équilibre, en accord avec Cantera <span class="cite" data-ref="goodwin2025"></span> à un millionième près. Avec <b>coupler à la phase condensée</b> coché, le même calcul maintient le gaz et une phase condensée d'aciérie (graphite, wüstite FeO, fer) à un même potentiel d'oxygène. Un gaz réducteur réduit alors FeO en fer et un gaz oxydant le conserve sous forme de FeO, en accord avec l'équilibre multiphasé de Cantera lui-même.
+w__calculate = Calculer
+gas__real = gaz réel (Peng-Robinson <span class="cite" data-ref="peng1976"></span>)
+gas__couple = coupler à la phase condensée (Fe/FeO/C)
+gas__presets = Préréglages :
+gas__steel = acier : Fe + gaz réducteur (couplé)
+sg__title__oxide = Laitier &harr; gaz du four &middot; saturé en fer<span class="tern-badge">couplé</span>
+sg__note__oxide = L'atmosphère du four et le bain liquide s'équilibrent à un même potentiel d'oxygène. Pour le laitier évalué FeO-SiO<sub>2</sub> maintenu à saturation en fer, le moteur de calcul donne l'activité de FeO, et le moteur de calcul des gaz la convertit en rapport CO&#8322;/CO du gaz au-dessus du bain liquide. L'ajout de silice abaisse l'activité de FeO, si bien qu'un gaz plus réducteur est nécessaire pour empêcher l'oxydation du fer, comme dans les mesures d'équilibrage laitier-gaz. La limite FeO pur est le tampon fer-wüstite, à 1 % près de Cantera <span class="cite" data-ref="goodwin2025"></span>.
+sg__slabel__oxide = Teneur en SiO₂ x(SiO₂)
+xtdb__h2 = Diagramme de troisième génération &middot; XTDB<span class="tern-badge">3e gén.</span>
+xtdb__note = Un lecteur distinct pour le format XML ouvert <b>XTDB</b> <span class="cite" data-ref="sundman2025"></span>, sur lequel la communauté CALPHAD est en train de se normaliser. Il assemble des énergies de Gibbs de <b>troisième génération</b> valables jusqu'au zéro absolu, avec un terme de capacité calorifique d'Einstein à la place de l'ancien polynôme et une description à deux états du liquide, de sorte qu'une seule fonction couvre des températures cryogéniques jusqu'au liquide surchauffé. C'est un moteur de calcul distinct du calculateur .dat et .tdb ci-dessus; il calcule en direct dans votre navigateur le diagramme de phases binaire d'un fichier XTDB par la construction de la tangente commune.
+xtdb__choose = Choisir un fichier .xtdb
+ship__xtdb-alc = Exemple Al–C (3e gén., .xtdb)
+ship__xtdb-pbsn = Exemple Pb–Sn (classique, .xtdb)
+xtdb__msg = Al&ndash;C est l'évaluation thermodynamique de troisième génération de He et&nbsp;al. (2021) <span class="cite" data-ref="he2021"></span>. Pb&ndash;Sn est une évaluation classique <span class="cite" data-ref="ngai1981"></span> écrite au format XTDB.
+xtdb__saveas = Enregistrer cette base de données XTDB en
+lit__h2 = Demander une base de données pour votre système<span class="tern-badge">sur mesure</span>
+lit__p1 = Vous disposez d'une pile d'articles publiés sur un système que la base de données ouverte ne couvre pas encore, vos propres travaux ou la littérature que vous avez réunie (études de diagrammes de phases, calorimétrie, mesures d'activité)? Une base de données évaluée se construit précisément à partir de cela, comme la base de données ouverte des laitiers ci-dessus. Les valeurs mesurées sont extraites avec leurs sources, un modèle d'excès est ajusté avec ce même moteur de calcul, et le résultat est un fichier de base de données valide. Ce fichier est un ChemSage .dat lorsque le système nécessite le modèle MQMQA du bain liquide (laitiers, sels), ou un Thermo-Calc .tdb pour les systèmes d'alliages en solution solide, et cette page lit et calcule les deux.
+lit__p2 = <b>Des données publiées, rendues ouvertes.</b> Aucune programmation n'intervient à aucun moment. Vous envoyez des articles, et vous recevez en retour un bouton fonctionnel sur cette page ou une proposition chiffrée. Si un système constitue un ajout limité et naturel à la base de données ouverte, nous pouvons l'évaluer gratuitement, l'ajouter ici comme nouvelle base de données ouverte et vous envoyer un fichier de départ dans le dialecte que vous utilisez. Les sources sont citées au nom de leurs auteurs d'origine, et la contribution est attribuée à la personne qui l'a apportée. Les ajouts ouverts sont acceptés quelques-uns à la fois, selon nos capacités; il ne s'agit donc pas d'un service gratuit sans condition. Une évaluation importante ou de longue durée, ou une maintenance continue lourde, est un travail rémunéré, car faire vivre la science ouverte exige une contrepartie de notre côté dès que le périmètre dépasse celui d'un petit système.
+lit__p3 = <b>Les données propriétaires ou confidentielles</b> sont évaluées en privé dans le cadre d'un service payant, et le fichier vous appartient. Dans les deux cas, indiquez à cette section votre dossier d'articles pour en dresser la liste, puis envoyez la liste à <a href="mailto:info@odinzen.io">info@odinzen.io</a>. <b>Vos fichiers sont listés dans votre navigateur et ne sont jamais téléversés.</b> Aucun serveur ne se trouve derrière cette page.
+lit__dir = Sélectionner votre dossier de PDF
+lit__pdfs = ou choisir des PDF individuels
+lit__none = Aucun article sélectionné pour l'instant.
+refs__h2 = Références
+foot__p1 = Moteur de calcul AGPL-3.0, bases de données CC BY-SA 4.0. Un modèle quasi-chimique modifié ouvert pour les laitiers et les sels, entièrement exécuté dans votre navigateur. Les équilibres, les diagrammes de phases binaires et ternaires et le liquidus 3D sont tous calculés sur votre propre ordinateur.
+foot__p2 = Des questions, des erreurs, ou besoin d'aide avec vos propres données? Écrivez à <a href="mailto:info@odinzen.io">info@odinzen.io</a>.
+lib__title = Bibliothèque de bases de données
+lib__h1 = Bibliothèque de bases de données
+lib__sub = Ce que le calculateur fournit aujourd'hui, ce qui est en cours d'évaluation à partir de la littérature publiée, et ce qui est prévu. <span id="asof"></span>
+lib__filter = Filtrer la bibliothèque
+lib__search__ph = Rechercher un système, p. ex. NaCl ou silicate
+lib__search = Rechercher
+lib__loading = Chargement du catalogue…
+lib__note = L'avancement est lu dans les dossiers d'évaluation à chaque reconstruction de ce catalogue. Les comptes portent sur les articles publiés et les valeurs mesurées extraites avec leur tableau source et leur page. Une base de données passe dans le premier rayon lorsqu'elle est fournie avec le calculateur.
+r__assessed = Tel qu'évalué
+r__assessed__tip = Chaque base de données utilise la valeur avec laquelle ses données ont été établies, lue dans le fichier lorsqu'elle y est indiquée : 8.3145 pour les bases de données de laitiers, de sels et d'alliages (.dat, .tdb, .utdb), 8.31451 pour les données XTDB de troisième génération, et 8.314462618 pour les données gaz NASA. Recommandé.
+r__calphad = 8.3145 (CALPHAD)
+r__calphad__tip = La convention de Thermo-Calc, pycalphad et OpenCalphad. Impose cette valeur partout, y compris pour la phase gazeuse.
+r__sgte = 8.31451 (SGTE)
+r__sgte__tip = La valeur des données unaires SGTE { $cite } et de XTDB. Impose cette valeur partout.
+r__si = 8.314462618 (SI exact)
+r__si__tip = La valeur SI exacte (CODATA 2018 { $cite }), utilisée par les données gaz de NASA et de Cantera. Impose cette valeur partout.
+chi__head = Ne compte que pour un liquide où les cations et les anions se mélangent tous deux (un liquide réciproque). Fixe le poids des groupes mixtes d'ions voisins dans les termes d'interaction qui varient avec la composition. Survolez un choix pour plus de détails.
+chi__pub = Publié (0.5)
+chi__pub__tip = Compte chaque groupe mixte avec un demi-poids, comme l'ont publié les auteurs du modèle (Lambotte et Chartrand 2011 { $cite }, la forme qu'utilise FactSage). Recommandé. Ne modifie les résultats que pour un liquide où cations et anions se mélangent tous deux et où un terme d'interaction dépend de la composition. Toutes les bases de données fournies ici donnent les mêmes valeurs dans les deux cas.
+chi__pyc = pycalphad (1.0)
+chi__pyc__tip = Compte chaque groupe mixte avec un poids entier, comme le fait pycalphad et comme le faisait ce calculateur jusqu'à la version v0.8.1. Choisissez-le pour comparer les résultats ligne à ligne avec pycalphad. Il modifie les mêmes liquides que le choix publié, et rien d'autre.
+rdecl__0 = Utiliser ce que donne ce fichier : la valeur déduite de ses constantes, ou la convention de son format.
+rdecl__1 = La convention de Thermo-Calc, pycalphad et OpenCalphad. Déclare que cette base de données a été évaluée avec 8.3145; l'enregistrer consigne la valeur.
+rdecl__2 = La valeur des données unaires SGTE { $cite } et de XTDB. Déclare que cette base de données a été évaluée avec 8.31451; l'enregistrer consigne la valeur.
+rdecl__3 = La valeur SI exacte (CODATA 2018 { $cite }), utilisée par les données gaz de NASA et de Cantera. Déclare que cette base de données a été évaluée avec 8.314462618; l'enregistrer consigne la valeur.
+rdecl__lab = Déclarer le R utilisé pour son évaluation :
+pd__trange = Domaine de température ({ $unit })
+load__uploaded__tip = { $fmt } - recharger cette base de données chargée (cette session uniquement)
+fmt__utdb = .utdb unifié
+msg__engineLoading = Moteur de calcul en cours de chargement, veuillez réessayer dans un instant.
+load__isXtdb = { $file } est un fichier XTDB, ouvert dans la section troisième génération ci-dessous.
+load__loadingOpen = Chargement de la base de données ouverte…
+load__notFound = Base de données introuvable dans le répertoire de cette page.
+load__loadingFile = Chargement de { $file }…
+orchid__notOnShelf = { $file } ne figure pas dans le rayon ORCHID.
+orchid__badSha = { $file } ne correspond pas à son empreinte enregistrée; il n'a donc pas été chargé.
+orchid__from = Issu de la collection binaire SGTE (Hallstedt 2025, CC BY 4.0) via ORCHID
+orchid__assessment = ; évaluation : { $cit }
+orchid__checkBefore = À vérifier avant usage : { $list }.
+orchid__noSha = Son empreinte n'a pas pu être vérifiée sur cette connexion.
+orchid__fail = Impossible de charger { $file } depuis le rayon ORCHID.
+save__not = Non converti : { $why }
+save__done = { $file } enregistré. Convertir une base de données ne change pas sa licence; la licence des données sources s'applique.
+load__tooLarge = Ce fichier est trop volumineux pour être une base de données thermodynamiques ({ $mb } MB). Veuillez choisir un fichier ChemSage .dat ou Thermo-Calc .tdb.
+load__cannotRead = Impossible de lire ce fichier : { $why }
+load__loaded = { $name } chargé.
+msg__notCalculated = Non calculé : { $why }.
+sys__active = ({ $kind }, actif)
+sys__alloyNoIons = — (alliage : pas de sous-réseaux ioniques)
+melt__total = Total { $v }
+melt__wtNeedsAw = Le wt% nécessite la masse atomique de chaque élément présent; utilisez des fractions molaires.
+melt__basisJoin = d'unités { $a } et { $b }
+melt__basisCations = des cations
+melt__basisSample = de l'échantillon entier
+melt__ph__notCalc = Phases présentes : non calculées pour cette sélection.
+melt__ph__failed = Le calcul des phases a échoué ({ $err }).
+melt__ph__oneAnion = Les quantités de phases sont calculées pour un bain liquide à un seul anion. Pour les autres sélections, utilisez les sections de diagrammes de phases ci-dessous.
+melt__amountsNote = Quantités en { $unit } { $basis }, par la règle des leviers sur la même enveloppe convexe inférieure que celle des diagrammes de phases.
+melt__at = À { $T } :
+melt__fullyLiquid = entièrement liquide.
+melt__fullySolid = entièrement solide, { $list }.
+melt__split = Le liquide s'est séparé en { $n } liquides.
+melt__splitDefect = Aucune mesure n'étaye cette séparation; c'est un défaut connu de cette base de données dans une partie du domaine basique, considérez donc ce résultat avec prudence.
+melt__ph__lookup = Phases présentes : consultation de la table précalculée…
+melt__ph__preFailed = Phases présentes : le calcul précalculé a échoué au point de grille le plus proche.
+melt__nearest = Point précalculé le plus proche ({ $comp }, { $T }).
+melt__approx = Le solveur n'a pas pu affiner exactement ces quantités; considérez-les comme approximatives.
+melt__preNote__exact = Quantités en mol% d'atomes, issues du solveur d'équilibre général exécuté à l'avance sur une grille de pas { $step } pour chaque fraction d'oxyde et tous les 100 K; il s'agit donc exactement de votre saisie.
+melt__preNote__nearest = Quantités en mol% d'atomes, issues du solveur d'équilibre général exécuté à l'avance sur une grille de pas { $step } pour chaque fraction d'oxyde et tous les 100 K; il s'agit donc du point de grille le plus proche, et non de votre saisie exacte.
+melt__ph__noPre = Phases présentes : aucune réponse précalculée pour cette saisie.
+w__fromTo = { $a } à { $b }
+melt__preCovers = La table couvre { $ranges } (fractions molaires), de { $from } à { $to }, avec les réglages par défaut de la constante des gaz parfaits et du mélange. Cette saisie est en dehors.
+melt__preOnlyFor = Des réponses précalculées ne sont fournies que pour les fichiers ouverts de laitiers à cinq oxydes et CaO-FeO-MgO-SiO2.
+melt__exactInfo = Le calcul exact prend plusieurs minutes pour quatre constituants ou plus et s'exécute en arrière-plan, un à la fois; la page reste utilisable pendant ce temps.
+melt__exactRunning = Calcul exact en cours pour { $comp } à { $T } : { $time } écoulé. Avec cinq oxydes, cela peut prendre plusieurs minutes. Un seul calcul exact s'exécute à la fois.
+melt__exactStopped = Calcul exact arrêté.
+melt__exactFailed = Le calcul exact a échoué : { $why }
+msg__workerError = erreur du processus de calcul en arrière-plan
+melt__exactDone = Calcul exact pour { $comp } ({ $time }).
+melt__molAtoms = Quantités en mol% d'atomes.
+msg__loadFirst = Chargez d'abord une base de données.
+melt__nonzero = Saisissez une quantité non nulle pour au moins un constituant.
+melt__aboveZero = Saisissez une température supérieure au zéro absolu.
+msg__solving = Calcul en cours…
+melt__noConverge = Le solveur n'a pas convergé à { $T }. Essayez une autre température ou une autre composition.
+melt__below298 = En dessous de { $T }, les bases de données sont extrapolées; considérez ce résultat avec prudence.
+phase__liquid = Liquide
+phase__solid = solide
+phase__liquidAdj = liquide
+ph__only = { $ph } uniquement
+ph__amountAt = { $ph } { $pct } % (à { $x } mol% { $b })
+pd__noJoin = Ce système n'a aucun joint à deux constituants à tracer.
+pd__pickElems = Choisissez deux éléments différents.
+pd__tRange = La température max doit dépasser la min.
+pd__noPhase = Aucune phase de solution ne couvre ce joint dans le fichier chargé.
+msg__calculating = Calcul en cours { $pct } %
+scheil__genFirst = Générez d'abord le diagramme de phases.
+scheil__solidifying = Solidification…
+scheil__ev__freeze = le liquide résiduel ({ $pct } %) se solidifie à { $T } en { $ph }
+scheil__ev__first = premier solide { $ph } à { $T }
+scheil__ax__fs = fraction solide (%)
+scheil__firstAppears = apparition du premier solide ({ $T })
+scheil__lastFreezes = solidification du dernier liquide ({ $T })
+scheil__plateau = palier eutectique : les { $pct } % restants se solidifient ici
+scheil__ax__T = température ({ $unit })
+scheil__read = Scheil : { $events }   (trait plein : Scheil; tirets : équilibre, règle des leviers)
+scheil__none = Aucune solidification dans le domaine de température du diagramme.
+scheil__failed = Échec de Scheil : { $why }
+pd__pickEnds = Choisissez deux pôles purs différents.
+pd__r__liq = liquide
+pd__r__two = liquide + solide
+pd__r__sub = subsolidus
+pd__liquidusAt = liquidus { $T }
+pd__liquidusBelow = liquidus sous le domaine
+pd__ax__x = Composition (mol% { $b })
+w__axisT = Température ({ $unit })
+pd__title = Diagramme de phases { $a } - { $b }
+pd__lg__liquidus = liquidus
+pd__lg__melt = invariant de fusion
+meas__noTcol = aucune colonne T, T_K ou T_C
+meas__kind__liquidus = liquidus
+meas__kind__solidus = solidus
+meas__kind__invariant = invariant
+meas__notOnJoin = hors de ce joint ({ $list })
+meas__points =
+    { $n ->
+        [one] { $n } point
+       *[other] { $n } points
+    }
+meas__stats = liquidus calculé moins mesuré : moyenne { $mean } K, RMS { $rms } K
+meas__inside = ({ $n } dans le domaine de température)
+meas__read =
+    { $n ->
+        [one] { $n } jeu de données lu
+       *[other] { $n } jeux de données lus
+    }
+meas__skipped = { $n } ignoré(s) (températures autres que liquidus, solidus ou invariant)
+meas__cantRead = impossible de lire { $list }
+meas__local = Rien ne quitte ce navigateur.
+scheil__hover = { $pct } % solide  ·  Scheil { $T }
+scheil__hoverEq = équilibre { $T }
+scheil__start = départ { $pct } %
+pd__amountsNA = quantités de phases indisponibles ({ $why })
+hdr__tunit__k = Température en kelvins (cliquer pour °C)
+hdr__tunit__c = Température en °C (cliquer pour les kelvins)
+hdr__gasr__title = Constante des gaz parfaits : { $label }
+hdr__chiw__title = Pondération du liquide mixte : { $label }
+guide__howTo = Mode d'emploi : { $title }
+guide__off = Ces notes viennent de l'interrupteur? en haut de la page, qui les masque lorsqu'il est désactivé. Survolez une commande pour voir son rôle ou, sur un téléphone, appuyez longuement dessus.
+guide__on__tip = Guide activé : notes pas à pas dans chaque section et aide sur les commandes (survol, ou appui long sur un téléphone). Cliquez pour le désactiver.
+guide__off__tip = Guide désactivé. Cliquez pour afficher les notes pas à pas et l'aide sur les commandes destinées aux nouveaux utilisateurs.
+dbm__library = Bibliothèque de bases de données
+dbm__library__tip = Ce qui est fourni aujourd'hui, ce qui est en cours d'évaluation à partir de la littérature, et ce qui est prévu. S'ouvre dans sa propre fenêtre.
+dbm__request = Demander une base de données
+dbm__request__tip = Comment envoyer les articles publiés pour un système que la bibliothèque ne couvre pas encore.
+tern__isotherms = isothermes en { $unit }
+tern__primary = primaire : { $ph }
+tern__isoLoading = Sections isothermes en cours de chargement…
+tern__loadFail = Impossible de charger les données ternaires.
+cryst__loadFail = Impossible de charger les données de cristallisation.
+ternlive__calc = calcul en cours (le premier clic à une température prend quelques secondes)…
+ternlive__loadFail = échec du chargement du moteur de calcul : { $why }
+ternlive__noPhases = phases non calculées ({ $why })
+ternlive__noConv = le moteur de calcul n'a pas convergé à cette composition.
+ternlive__liqG = G du liquide = { $g } J/mol-atom
+ternlive__melt = bain liquide : { $list }
+hist__saved = Points enregistrés
+hist__clear = effacer
+live__pressLoaded = Appuyez sur Calculer pour résoudre la base de données chargée à la température choisie.
+live__loadedOpt = Chargée : { $sys }
+live__solving = Résolution du diagramme à { $T } (quelques secondes)…
+live__dbFail = Impossible de charger la base de données : { $why }
+live__fewSamples = trop peu d'échantillons de phases calculables à cette température
+live__solved = Résolu à { $T } en { $s } s. Cliquez sur une composition pour lire les phases et la quantité de chacune, et l'épingler à la liste (aperçu au survol sur ordinateur).
+live__fail = Impossible de résoudre ce système à { $T } ({ $why }). Essayez une autre température, ou écrivez par courriel à info@odinzen.io.
+live__outside = hors du domaine échantillonné
+live__calcFirst = Appuyez d'abord sur Calculer, puis touchez le diagramme pour épingler des points.
+bld__compName = Nom du constituant { $n }
+bld__tm = Température de fusion
+bld__dh = Enthalpie de fusion (kJ/mol)
+bld__ax__x = fraction molaire { $b }
+bld__eutBin = Eutectique :  fraction molaire de { $b } { $x },  { $T }   ·   températures de fusion { $a } { $Ta }, { $b } { $Tb }
+bld__noEutBin = Aucun eutectique dans le domaine. Les deux branches du liquidus ne se rejoignent pas (essayez un W plus grand ou vérifiez les données).
+bld__eutTern = Eutectique ternaire :  { $T }  à  { $list }   ·   champs colorés selon le premier solide à cristalliser
+bld__noEutTern = Aucun eutectique trouvé. Vérifiez les données d'entrée.
+bld__q__none = Aucun eutectique trouvé
+bld__q__check = Vérifiez les températures de fusion et les enthalpies de fusion.
+bld__q__h3 = Eutectique à quatre constituants
+bld__q__sub = La plus basse température de fusion sur tout le simplexe des compositions à quatre constituants.
+bld__q__comp = Composition eutectique (fraction molaire) : { $list }
+bld__lg__primary = { $c } primaire
+bld__lg__eut = eutectique
+bld__finding = Recherche de l'eutectique…
+w__and = et
+bld__noTm = Cette base de données ne donne pas de température de fusion pour { $names }; le constructeur conserve donc son exemple générique. Saisissez vos propres valeurs pour construire ce système.
+zoom__alt = figure agrandie
+zoom__out = zoom arrière
+zoom__in = zoom avant
+zoom__fit = ajuster
+zoom__close = fermer
+zoom__hint = pincer ou faire défiler pour zoomer &middot; glisser pour déplacer &middot; toucher deux fois pour réinitialiser
+zoom__btn = Agrandir cette figure
+gas__c__graphite = graphite
+gas__c__wustite = wüstite FeO
+gas__c__iron = fer
+gas__notFound = Base de données des gaz introuvable dans le répertoire de cette page.
+gas__rnote = Données gaz NASA : { $note }.
+gas__enterEl = Saisissez la quantité d'au moins un élément.
+gas__tRange = La température doit être comprise entre { $a } et { $b }.
+gas__pPos = La pression doit être positive.
+gas__coupledRange = Le mode couplé couvre { $a } à { $b } (le domaine de la phase condensée).
+gas__coupledNoConv = Le calcul couplé n'a pas convergé dans ces conditions.
+gas__coupledHead = Gaz + phase condensée couplés à { $T }, { $P } atm
+gas__coupledSub = le gaz du four et le métal/oxyde solide partagent un même potentiel d'oxygène
+gas__gasHead = <u>gaz</u> (fractions molaires) :
+gas__condHead = <u>phase condensée</u> (moles) :
+gas__condNone = aucune (tout est dans le gaz)
+gas__noConv = Le calcul du gaz n'a pas convergé dans ces conditions.
+gas__eqHead = <b>Gaz à l'équilibre à { $T }, { $P } atm</b> (fractions molaires, espèces &gt; 1e-6) :
+sg__ax__p = pression de vapeur (bar)
+sg__total = total
+sg__ox__slag = laitier &asymp; { $feo } mol% FeO, { $sio2 } mol% SiO₂ &middot; { $T }
+sg__ox__gas = gaz du four à l'équilibre : CO₂/CO = <b>{ $r }</b>
+sg__ox__po2 = pression d'oxygène : log₁₀ p(O₂) = <b>{ $v }</b> (bar)
+sg__cl__flux = flux &asymp; 40 mol% NaCl, 40 mol% KCl, 20 mol% MgCl₂ &middot; { $T }
+sg__cl__total = fumées totales : <b>{ $mbar } mbar</b> ({ $bar } bar)
+sg__cl__mg = p(MgCl₂) = <b>{ $mbar }</b> mbar &middot; seulement <b>{ $pct } %</b> des fumées
+sg__cl__note = Activités du moteur de calcul (a(NaCl) &asymp; 0.39, a(KCl) &asymp; 0.25, a(MgCl₂) &asymp; 0.01) multipliées par les pressions de vapeur mesurées des sels purs; les fumées sont donc riches en chlorures alcalins.
+sg__title__cl = Flux &harr; vapeur du four &middot; fumées de chlorures<span class="tern-badge">couplé</span>
+sg__note__cl = Une couverture de sel fondu émet des fumées parce que ses propres constituants s'évaporent, chacun selon son activité multipliée par sa pression de vapeur à l'état pur. Le moteur de calcul donne les activités du flux NaCl-KCl-MgCl₂, et les pressions de vapeur mesurées des constituants purs (NaCl et KCl d'après les ajustements d'Antoine du NIST <span class="cite" data-ref="stull1947"></span>, MgCl₂ d'après NIST-JANAF <span class="cite" data-ref="chase1998"></span>, chacune reproduisant sa température d'ébullition) les convertissent en fumées. MgCl₂ représente un cinquième du flux mais seulement quelques % des fumées, car la formation de chlorocomplexes maintient son activité bien en dessous de sa fraction molaire. Le total augmente fortement avec la température, ce qui fixe la limite pratique des fumées et des pertes de métal pour le traitement par flux salin.
+lit__noPdf = Aucun fichier PDF dans cette sélection.
+lit__selected =
+    { $n ->
+        [one] { $n } article sélectionné ({ $size }). Lu localement; rien n'a été téléversé.
+       *[other] { $n } articles sélectionnés ({ $size }). Lus localement; rien n'a été téléversé.
+    }
+lit__more = et { $n } autres
+lit__mail__body =
+    Système (à compléter, p. ex. CaO-Al2O3) :
+
+    Articles (joindre ces PDF à ce courriel) :{"\u000A"}
+lit__mail__subject = Demande de base de données ({ $n } articles)
+lit__next = <b>Étape suivante.</b> Envoyez cet ensemble d'articles à <a href="{ $href }">info@odinzen.io</a> (le lien ouvre le courriel; joignez les PDF). S'il s'agit de travaux publiés et d'un ajout limité à la base de données ouverte, le système pourra rejoindre gratuitement l'ensemble ouvert ici, selon nos capacités, avec un fichier de départ pour le calculateur ci-dessus. Les sources sont citées au nom de leurs auteurs, et la contribution vous est attribuée. Les travaux plus importants ou de longue durée, ou une évaluation privée dont le fichier vous appartient, sont payants (les demandes simples portant sur un seul système commencent à environ 3500 USD, devis selon le périmètre). Vous préférez la construire vous-même? Le module dbbuild du dépôt est ouvert et construit des systèmes à un nombre quelconque de constituants.
+xtdb__cannotRead = Impossible de lire ce fichier XTDB : { $why }
+xtdb__needBinary = { $file } : un système binaire (2 éléments) est nécessaire pour tracer un diagramme.
+xtdb__info__els = éléments { $list }
+xtdb__info__phases =
+    { $n ->
+        [one] { $n } phase : { $list }
+       *[other] { $n } phases : { $list }
+    }
+xtdb__info__diagram = Diagramme : fraction molaire x({ $b }) en fonction de la température, de { $from } à { $to }, calculé en direct à partir des énergies de Gibbs de troisième génération. Les zones grisées sont monophasées et les zones vides biphasées. Les lignes verticales sont des composés de composition fixe, et les lignes horizontales des réactions invariantes, comme un eutectique.
+xtdb__ax__T = Température / { $unit }
+xtdb__title = { $sys }  (XTDB, troisième génération)
+xtdb__reloadTip = recharger ce fichier XTDB chargé (cette session uniquement)
+xtdb__loadFail = Impossible de charger { $file } depuis le répertoire de cette page.
+dk__g__db = Base de données
+dk__db = Charger une base de données
+dk__g__calc = Calculer
+dk__eq = Équilibre
+dk__pd = Diagramme binaire
+dk__live = Ternaire en direct
+dk__v3 = Espace des phases 3D
+dk__gas = Équilibre gazeux
+dk__sg = Bain liquide et gaz
+dk__g__maps = Cartes évaluées
+dk__maps = Cartes ternaires
+dk__g__yours = Vos données
+dk__bld = Constructeur de diagrammes
+dk__xtdb = Diagrammes XTDB
+dk__req = Demander une base de données
+dk__refs = Références
+dk__about = À propos
+dk__needsDb = Cet outil fonctionne sur une base de données chargée.
+dk__noNotes = Aucune note pour cet outil. Survolez une commande pour voir son rôle.
+app__help__ios = Sur iPhone et iPad : ouvrez cette page dans Safari, touchez le bouton Partager, puis Sur l'écran d'accueil.
+app__help = Ouvrez le menu du navigateur et choisissez Installer l'application (ou Ajouter à l'écran d'accueil). Si le navigateur ne propose ni l'un ni l'autre, il ne permet pas d'installer des pages; le calculateur fonctionne quand même ici.
+app__win = Application de bureau pour Windows
+app__win__tip = Un petit programme d'installation pour Windows 10 et 11. Le même calculateur dans sa propre fenêtre : il fonctionne hors ligne et ouvre les fichiers .dat, .tdb, .utdb et .xtdb par un double-clic. S'installe pour votre seul compte utilisateur, sans droits d'administrateur. Tant que le programme d'installation n'est pas signé, Windows peut indiquer que l'éditeur est inconnu; choisissez Informations complémentaires, puis Exécuter quand même.
+app__pwa = Installer sur cet appareil
+app__pwa__tip = Place le calculateur sur votre écran d'accueil ou votre bureau avec sa propre icône. Après une première visite, il fonctionne sans connexion; rien de ce que vous calculez ne quitte l'appareil.
+app__openFail = Impossible d'ouvrir le fichier : { $why }
+svg__save = Enregistrer en SVG
+svg__save__tip = Enregistrer cette figure en image vectorielle (SVG) pour des articles et des diapositives
+svg__empty = Rien n'est encore tracé
+v3__workerFail = échec du processus de calcul en arrière-plan
+v3__noServer = impossible de joindre le serveur web local pour { $file }; est-il toujours en marche?
+v3__httpErr = { $file } : le serveur a répondu { $status }
+v3__noWebgl = Ce navigateur ne peut pas afficher le WebGL; la vue 3D est donc désactivée. Les diagrammes 2D ci-dessus montrent les mêmes résultats.
+v3__zoomHint = Zoom : Ctrl + molette (pavé tactile : pincer)
+v3__toggleField = Afficher ou masquer ce champ
+v3__queuedShort = en attente
+v3__left = environ { $time } restant
+v3__slow = plus long que d'habitude
+v3__wSection = section à { $T }
+v3__clicks =
+    { $n ->
+        [one] { $n } clic
+       *[other] { $n } clics
+    }
+v3__queued = en attente : { $list }
+v3__then = puis
+v3__stopped = Arrêté : { $why }
+v3__precomputed = précalculée
+v3__saved = enregistrée
+v3__section = Section à { $T }
+v3__sectionReady = Section à { $T } prête ({ $how })
+v3__reading = Lecture du point { $n }
+v3__liqFirst = liquidus { $T }, premier à cristalliser : { $ph }
+v3__at = à { $T }
+v3__point = Point { $n }
+v3__pointRead = Point lu
+v3__coarse = grossière
+v3__refined = affinée
+v3__surfReady = Surface prête, { $step } ({ $how })
+v3__next = Ensuite : { $step } (environ { $time })
+v3__surfStep = Surface, étape { $i } sur { $n }
+v3__loading = Chargement de la base de données…
+v3__hoverPlane = plan à { $T } (cliquer pour les phases en ce point)
+v3__hoverSurf = surface { $T } (d'après le maillage; cliquer pour le moteur de calcul)
+v3__pinQueued = Point { $n } en attente du moteur de calcul : { $comp }
+lib__kind__slag = Laitiers
+lib__kind__salt = Sels
+lib__kind__alloy = Alliages
+lib__kind__oxide = Oxydes
+lib__kind__reference = Données de référence
+lib__kind__all = Tous
+lib__shelf__available = Disponibles
+lib__shelf__available__what = Fournies avec le calculateur. Ouvrez-en une pour commencer à calculer.
+lib__shelf__in_progress = En cours d'évaluation
+lib__shelf__in_progress__what = Des données mesurées sont en cours d'extraction et d'ajustement pour constituer une base de données.
+lib__shelf__reference = Données de référence
+lib__shelf__reference__what = Jeux de données de composés purs à partir desquels les bases de données évaluées sont construites.
+lib__shelf__planned = Prévues
+lib__shelf__planned__what = Acceptées pour la collection ouverte; l'évaluation commencera après les travaux en cours.
+lib__shelf__orchid = Issus de la collection SGTE
+lib__shelf__orchid__what = Jeux de données binaires compilés par B. Hallstedt <span class="cite" data-ref="hallstedt2025"></span> et distribués par ORCHID <span class="cite" data-ref="arroyave2026"></span>, CC BY 4.0, tous ceux que le calculateur sait lire. « Vérifié » signifie que chaque phase concorde avec pycalphad <span class="cite" data-ref="otis2017"></span> et que l'évaluation et chaque paramètre remontent à une publication vérifiée ou à une règle énoncée; les autres portent la mention « À vérifier avant usage », avec ce qui n'a pas pu être sourcé. Les jeux de données vérifiés apparaissent en premier.
+lib__checked = Vérifié
+lib__traced =
+    { $n ->
+        [one] { $n } paramètre binaire sourcé
+       *[other] { $n } paramètres binaires sourcés
+    }
+lib__byRule = { $n } par une règle énoncée
+lib__otherPapers =
+    { $n ->
+        [one] { $n } autre article
+       *[other] { $n } autres articles
+    }
+lib__checkFirst = À vérifier avant usage
+lib__matchesPyc = concorde avec pycalphad à { $d } J/mol près jusqu'à { $T } K
+lib__open = Ouvrir dans le calculateur
+lib__stage__0 = Sources réunies
+lib__stage__1 = Données extraites
+lib__stage__2 = Modèle ébauché
+lib__stage__3 = Données des pôles purs établies
+lib__stageOf = Étape { $i } sur { $n } : { $label }
+lib__byAuthor = déclaré par l'auteur
+lib__byAuthor__tip = Évaluée en dehors des dossiers que lit ce catalogue; son étape est donc saisie à la main.
+lib__papers =
+    { $n ->
+        [one] { $n } article
+       *[other] { $n } articles
+    }
+lib__measured =
+    { $n ->
+        [one] { $n } valeur mesurée
+       *[other] { $n } valeurs mesurées
+    }
+lib__pdPoints =
+    { $n ->
+        [one] { $n } point de diagramme de phases
+       *[other] { $n } points de diagramme de phases
+    }
+lib__req__call = Votre système n'y est pas?
+lib__req__h3 = Demander une base de données
+lib__req__p = Envoyez les articles publiés sur votre système : il pourra être évalué et ajouté.
+lib__req__how = Fonctionnement des demandes
+lib__showing = { $a } sur { $b } affichés. Recherchez deux éléments, par exemple « Fe Ni », pour trouver un système.
+lib__noMatch = Rien dans ce rayon ne correspond au filtre.
+lib__asOf = Catalogue au { $date }.
+lib__loadFail = Le catalogue n'a pas pu être chargé depuis le répertoire de cette page.
+guide__loadcard = Commencez ici. Tous les calculateurs ci-dessous travaillent sur la base de données que vous chargez.
+guide__loadcard__1 = Appuyez sur l'un des boutons verts pour charger une base de données ouverte (laitier, sel, alliage ou acier), ou choisissez votre propre fichier.
+guide__loadcard__2 = Attendez que la ligne à côté des boutons indique ce qui a été chargé. Les sections ci-dessous se remplissent alors.
+guide__loadcard__3 = Facultatif : enregistrez la base de données chargée dans un autre format avec les boutons qui apparaissent.
+guide__syscard = Ce que contient la base de données chargée.
+guide__syscard__1 = Rien à régler ici. Lisez les éléments, la phase liquide (solution), ses cations et ses anions, et les composés solides.
+guide__pairscard = Les briques de base du modèle du bain liquide.
+guide__pairscard__1 = Faites glisser le curseur de température.
+guide__pairscard__2 = Lisez l'énergie de Gibbs de chaque paire cation-anion à cette température. Le bain liquide est un mélange de ces paires.
+guide__meltcard = Demandez ce qui est présent à une composition et une température données.
+guide__meltcard__1 = Cochez les constituants (pôles purs) que vous voulez dans le bain liquide.
+guide__meltcard__2 = Choisissez fraction molaire ou wt%, puis saisissez la quantité de chacun.
+guide__meltcard__3 = Réglez la température.
+guide__meltcard__4 = Appuyez sur Calculer l'équilibre. La réponse liste les phases présentes, la quantité de chacune et les caractéristiques propres du liquide.
+guide__pdcard = Tracer un diagramme de phases à deux constituants.
+guide__pdcard__1 = Choisissez le pôle pur A et le pôle pur B (et l'ion commun, si demandé).
+guide__pdcard__2 = Réglez le domaine de température et la fenêtre de composition.
+guide__pdcard__3 = Appuyez sur Générer le diagramme.
+guide__pdcard__4 = Survolez le diagramme pour le lire, et touchez-le pour épingler un point. Facultatif : superposez des points mesurés, ou lancez une solidification de Scheil à une composition.
+guide__terncard = Une carte du laitier intégré FeO-MgO-SiO2, calculée à l'avance.
+guide__terncard__1 = Choisissez Projection du liquidus ou Section isotherme (le curseur règle la température de la section).
+guide__terncard__2 = Survolez le triangle pour lire une composition et sa phase.
+guide__terncard__3 = Cliquez sur un point pour y calculer l'équilibre. Chaque clic est numéroté et listé ci-dessous.
+guide__crystcard = Quel silicate cristallise en premier à partir d'un laitier d'aciérie, calculé à l'avance.
+guide__crystcard__1 = Survolez le triangle pour lire une composition, sa première phase à cristalliser et son liquidus.
+guide__crystcard__2 = Touchez pour conserver un point dans la liste numérotée ci-dessous.
+guide__livecard = Un diagramme de phases à trois constituants calculé en direct pour la base de données chargée.
+guide__livecard__1 = Choisissez un système, ou chargez ci-dessus une base de données à trois cations : elle apparaît ici.
+guide__livecard__2 = Réglez la température avec le curseur.
+guide__livecard__3 = Appuyez sur Calculer à cette température.
+guide__livecard__4 = Survolez le diagramme pour lire les phases stables, et touchez-le pour épingler un point à la liste.
+guide__vis3dcard = Le liquidus sous forme de surface 3D, la température en hauteur.
+guide__vis3dcard__1 = Choisissez un système et appuyez sur Lancer la vue 3D. La ligne d'état indique le calcul en cours et le temps restant.
+guide__vis3dcard__2 = Faites glisser pour faire pivoter la vue. Maintenez Ctrl et faites défiler, ou pincez sur un pavé tactile, pour zoomer; un défilement simple fait défiler la page.
+guide__vis3dcard__3 = Déplacez le curseur de température et relâchez-le. L'ancienne section s'estompe, et la nouvelle apparaît dans le plan vert lorsque la ligne d'état indique qu'elle est prête.
+guide__vis3dcard__4 = Cliquez sur le plan pour les phases à cette composition et à cette température, ou sur la surface pour le liquidus en ce point. Les clics sont numérotés et listés.
+guide__buildercard = Construire un diagramme eutectique simple à partir de vos propres valeurs.
+guide__buildercard__1 = Choisissez le nombre de constituants et un préréglage de départ.
+guide__buildercard__2 = Modifiez avec les curseurs la température de fusion et l'enthalpie de fusion de chaque constituant, ainsi que l'interaction W.
+guide__buildercard__3 = Observez le déplacement du diagramme et de l'eutectique, et appuyez sur Enregistrer cet eutectique pour conserver un résultat.
+guide__gascard = Équilibre d'un gaz chaud d'espèces de C, H, O et N.
+guide__gascard__1 = Saisissez les moles de chaque élément, ou appuyez sur un préréglage.
+guide__gascard__2 = Réglez la température et la pression.
+guide__gascard__3 = Appuyez sur Calculer. Facultatif : cochez gaz réel, ou couplez le gaz au fer, à la wüstite et au graphite.
+guide__slaggascard = Le gaz sous lequel se trouve un laitier fondu FeO-SiO2 à saturation en fer.
+guide__slaggascard__1 = Faites glisser le curseur de silice.
+guide__slaggascard__2 = Choisissez une température.
+guide__slaggascard__3 = Lisez l'activité de FeO et le rapport CO2/CO du gaz en équilibre avec le laitier.
+guide__xtdbcard = Diagrammes binaires à partir de fichiers XTDB de troisième génération.
+guide__xtdbcard__1 = Appuyez sur un exemple, ou choisissez un fichier .xtdb.
+guide__xtdbcard__2 = Le diagramme se trace de lui-même. Lisez les notes au-dessus.
+guide__xtdbcard__3 = Facultatif : enregistrez le fichier dans un autre format.
+guide__litcard = Demander une base de données construite pour votre système.
+guide__litcard__1 = Sélectionnez un dossier de PDF (ou des PDF individuels). Ils sont listés dans votre navigateur uniquement et ne sont jamais téléversés.
+guide__litcard__2 = Envoyez par courriel la liste obtenue à info@odinzen.io.
+tip__file = Choisissez un fichier de base de données sur votre ordinateur : .dat (ChemSage), .tdb ou .utdb (famille Thermo-Calc), ou .xtdb. Il est lu dans ce navigateur et n'est jamais téléversé.
+tip__example = Charger la base de données ouverte des laitiers silicatés de fer et de magnésium fournie avec cette page.
+tip__temp = La température à laquelle les énergies des paires ci-dessous sont évaluées.
+tip__compbasis = Choisissez si les quantités ci-dessous sont des fractions molaires ou des pourcentages massiques.
+tip__eqT = La température du calcul d'équilibre.
+tip__solve = Trouver les phases présentes à cette composition et à cette température, et la quantité de chacune.
+tip__pdA = L'extrémité gauche du diagramme (0 % B).
+tip__pdB = L'extrémité droite du diagramme (100 % B).
+tip__pdCommon = L'ion commun aux deux pôles purs, qui fixe le joint tracé.
+tip__pdTmin = Température la plus basse du diagramme.
+tip__pdTmax = Température la plus haute du diagramme.
+tip__pdXmin = Ne tracer qu'une partie de l'axe des compositions, à partir de ce pourcentage de B.
+tip__pdXmax = ... jusqu'à ce pourcentage de B.
+tip__pdgen = Calculer et tracer le diagramme dans votre navigateur. Les domaines plus larges prennent plus de temps.
+tip__scheil-x = La composition de départ du chemin de solidification.
+tip__scheil-go = Suivre le bain liquide pendant son refroidissement, sans diffusion dans le solide (Scheil), à côté du chemin d'équilibre.
+tip__mode-proj = Le premier solide à cristalliser à chaque composition, avec les températures du liquidus.
+tip__mode-iso = Les phases stables à une température, choisie avec le curseur.
+tip__live-sys = Le système à trois constituants à résoudre.
+tip__live-t = La température de la section.
+tip__live-go = Résoudre tout le diagramme à cette température. Cela prend quelques secondes.
+tip__v3-sys = Le système à trois constituants à afficher.
+tip__v3-t = La température du plan vert. Relâchez le curseur pour calculer la section à cette température.
+tip__v3-clip = Masquer la partie de la surface au-dessus du plan, pour que la section soit visible d'en haut.
+tip__v3-go = Lancer le calcul en arrière-plan de la surface 3D.
+tip__bld-nseg = Nombre de constituants du diagramme (2, 3 ou 4).
+tip__bld-preset = Partir d'un jeu de valeurs prêt à l'emploi.
+tip__bW-a = Intensité de l'attraction (négative) ou de la répulsion (positive) des constituants dans le liquide.
+tip__bW-b = Variation de W avec la température.
+tip__bld-save = Conserver cet eutectique dans la liste ci-dessous, pour le comparer aux modifications ultérieures.
+tip__gas-T = Température du gaz.
+tip__gas-P = Pression totale, en atmosphères.
+tip__gas-go = Calculer l'équilibre gazeux.
+tip__gas-real = Corriger le comportement non idéal du gaz à haute pression (Peng-Robinson).
+tip__gas-couple = Laisser le gaz réagir avec le fer, la wüstite (FeO) et le graphite à un même potentiel d'oxygène.
+tip__sg-x = La teneur en silice du laitier.
+tip__sg-temp = La température du laitier et du gaz.
+tip__xtdb-file = Choisissez un fichier XTDB sur votre ordinateur. Il est lu dans ce navigateur uniquement.
+tip__lit-dir = Choisissez un dossier d'articles. Les fichiers sont listés ici et ne sont jamais téléversés.
+
+## Engine messages (ids and English in en.ftl; each variable keeps its name, { $text1 } is itself translated)
+
+eng__0adcc3f334 = mélange des espèces que le fichier attribue à des groupes chimiques différents, dans une phase à plusieurs cations; les groupes chimiques mixtes n'y sont pris en charge que dans un terme G sans constituant additionnel
+eng__85de3c9e6c = mélange des espèces que le fichier attribue à des groupes chimiques différents, dans une phase à plusieurs anions; les groupes chimiques mixtes n'y sont pris en charge que dans un terme G sans constituant additionnel
+eng__702345a9e0 = un terme d'excès porte un second entier avant ses coefficients; il n'est lu comme anion additionnel que dans les fichiers écrits par Hephaestus, et sa signification dans les autres fichiers n'est pas documentée
+eng__4adfe9d1c7 = la phase { $text1 } porte des chaînes de remplacement de groupes chimiques, qui modifient l'interpolation de l'excès entre groupes chimiques mixtes; les groupes chimiques mixtes ne sont pas pris en charge, donc son énergie n'est pas calculée
+eng__dbc1df2016 = la phase { $text1 } présente un mélange sur plus d'un sous-réseau ou entre plus de deux constituants; le moteur XTDB n'évalue qu'un seul sous-réseau de mélange binaire, donc .tdb ou .dat peuvent la contenir
+eng__ceeabb5583 = la phase { $text1 } est de type SUBM, qui n'est pas lu : aucune des sources ayant servi à écrire le moteur ne documente la façon dont un fichier ChemSage enregistre ses termes d'excès
+eng__6801a67572 = est un terme réciproque (R) d'une forme autre qu'une constante ou qu'une puissance de la fraction d'un seul quadruplet pur, ce qui n'est pas pris en charge
+eng__41e266171b = terme SUBI entre deux espèces neutres dans une phase dont le cation n'est pas un cation unique de charge 1 : la mise à l'échelle appliquée par le fichier n'est pas connue
+eng__e8f8257403 = terme SUBI entre trois espèces neutres dans une phase dont le cation n'est pas un cation unique de charge 1 : la mise à l'échelle appliquée par le fichier n'est pas connue
+eng__576fe04900 = la phase { $text1 } utilise le modèle magnétique d'Inden (TC, BMAGN), que le lecteur ChemSage utilisé ici n'évalue pas; .tdb ou .utdb peuvent la contenir
+eng__5a9fcd7eaa = impossible d'écrire { $text1 } : la source contient une donnée ignorée à la lecture, sans modélisation ({ $text2 }), qu'un fichier converti perdrait sans avertissement
+eng__2d9dbb76e2 = a un exposant r de constituant additionnel différent de 1, ce qui n'est pris en charge que pour r >= 1 dans une phase à anion unique
+eng__fd8dfd079a = un terme d'excès réciproque de { $text1 } liste ses ions par ordre décroissant; FactSage ignore ce terme et l'export ne peut pas le réordonner
+eng__a31ce5f9f1 = la phase { $text1 } utilise le modèle magnétique d'Inden (TC, BMAGN), que le moteur XTDB n'évalue pas; .tdb ou .utdb peuvent la contenir
+eng__d60c05114d = la phase { $text1 } utilise le liquide à deux états de troisième génération (LIQ2STATE), que TDB et ChemSage .dat ne peuvent pas contenir; .xtdb le peut
+eng__382ddc8ad2 = vis3d : la phase CEF { $text1 } mélange plus d'une paire de cations ou plus de deux constituants; seules les solutions le long d'une ligne sont échantillonnées
+eng__2bf5b06cf9 = vis3d : le liquidus nécessite 0 < t_lo < t_hi, n_temps >= 3, t_tol et x_tol positifs, et lattice_n dans 1..2000
+eng__e0d52108cd = { $text1 } porte un terme de pression ChemSage (indice { $int2 }); Hephaestus l'évalue à zéro et seul .dat le conserve tel quel
+eng__278e11f9c8 = { $text1 } a un terme en ln(T) (exposant ChemSage 99), que le lecteur TDB n'accepte pas; .dat ou .xtdb peuvent le contenir
+eng__4bce327a1c = le pôle pur { $text1 } de { $text2 } compte { $num3 } atomes dans TDB mais { $num4 } ici : il s'agit d'une espèce moléculaire, que ce moteur compte comme un seul atome
+eng__f868408cc0 = le constituant de mélange anionique additionnel n'est pas un anion de la phase (les anions sont numérotés après les cations)
+eng__f9e7470746 = { $text1 } est une capacité calorifique d'Einstein de troisième génération (LNTH), que TDB et ChemSage .dat ne peuvent pas contenir; .xtdb le peut
+eng__f9cdfa1374 = le constituant { $text1 } de { $text2 } compte { $num3 } atomes; un constituant SUBL de ChemSage en compte un, donc seuls .tdb ou .utdb le conservent
+eng__3c941b5dd4 = le constituant { $text1 } de { $text2 } compte { $num3 } atomes; le moteur XTDB en compte un par constituant, donc .tdb ou .utdb le conservent
+eng__81f01b5f63 = le lecteur TDB rejette le texte converti ({ $text1 }) : les expressions XTDB utilisent une syntaxe hors du sous-ensemble TDB
+eng__14e2b92b1f = la phase { $text1 } est un liquide MQMQA (quadruplets), que le moteur XTDB ne lit pas; .utdb ou .dat peuvent la contenir
+eng__2759c45470 = { $text1 } désigne un anion additionnel ou un quadruplet pur réciproque, qui n'a pas d'emplacement uTDB; .dat peut le contenir
+eng__aeb132b4fd = phase { $text1 } : les charges ioniques { $num2 }, { $num3 } ne sont pas des nombres entiers, donc la paire { $text4 } ne fixe pas la composition des ions
+eng__64839cf597 = { $text1 } nécessite une expression plus longue que les { $int2 } caractères lus par le moteur XTDB; .tdb ou .dat peuvent le contenir
+eng__ad5827d853 = { $text1 } : seul un sous-réseau de mélange binaire, ou deux mélangeant la même paire, peut être échantillonné le long d'une ligne
+eng__c3989e6d3d = la phase { $text1 } présente un mélange ternaire ou quaternaire sur un sous-réseau, que l'export ne prend pas encore en charge
+eng__8a5f7c4678 = vis3d : les limites de phases à { $num1 } K n'ont pas convergé vers { $num2 } en { $int3 } passes d'affinement (déplacement des conodes { $num4 })
+eng__f3e8ca9a09 = { $text1 } est un paramètre du liquide à deux états (GD), que TDB et ChemSage .dat ne peuvent pas contenir; .xtdb le peut
+eng__169c8f5097 = la phase { $text1 } est un liquide MQMQA (quadruplets), que le TDB standard ne peut pas contenir; .utdb ou .dat le peuvent
+eng__5d57f4afe6 = terme réciproque SUBI de deux cations avec Va et une espèce neutre, à plus d'un paramètre
+eng__c48454af6c = ligne { $int1 } : l'enregistrement SUBI { $text2 } ({ $text3 } avec { $text4 }) ne contient pas les quantités d'éléments que donnent les autres enregistrements
+eng__cbf18f31b9 = { $text1 } a { $int2 } plages de température; le moteur XTDB en lit 8 par fonction; .tdb ou .dat peuvent le contenir
+eng__9acf90e80d = gem : aucun équilibre trouvé, un état se situe { $num1 } J/mol sous le meilleur résultat après { $int2 } reprises
+eng__02bc54d18b = impossible d'écrire XTDB : la source contient { $text1 }, qu'un fichier converti perdrait sans avertissement
+eng__142c034494 = la phase { $text1 } est un liquide MQMQA SUBG; la phase :Q de uTDB est SUBQ, donc seul .dat peut la contenir
+eng__d3ebf2a37e = phase { $text1 } : la paire { $text2 } ne correspond pas aux compositions que ses ions tirent des autres paires
+eng__f2e6959bbf = la composition de l'espèce { $text1 } dépasse les { $int2 } caractères que conserve le lecteur TDB
+eng__3329a79e52 = phase { $text1 } : la composition de l'ion { $text2 } ne se déduit ni de son nom ni des enregistrements de paires
+eng__488063d6fb = { $text1 } porte des métadonnées ChemSage MQMX non nulles, qui n'ont pas d'emplacement uTDB; .dat les conserve
+eng__7c6dee3801 = ternaire RKMP avec un nombre de paramètres autre que 1 ou 3, ou quaternaire avec plus de 1
+eng__ebce073ca1 = impossible d'écrire { $text1 } : la source contient { $text2 }, qu'un fichier converti perdrait sans avertissement
+eng__3370dc2474 = ligne { $int1 } : l'espèce neutre SUBI { $text2 } a une énergie différente sous le cation { $text3 } ({ $num4 } contre { $num5 } J à { $num6 } K)
+eng__7817b58b4e = { $text1 } a un quatrième exposant (ternaire anionique), qui n'a pas d'emplacement uTDB; .dat peut le contenir
+eng__7ad38e7724 = mélange deux cations et deux anions à la fois (réciproque), ce qui n'est pas pris en charge
+eng__ede1b3ddf7 = a un constituant additionnel sur un terme de mélange anionique, ce qui n'est pas pris en charge
+eng__23a16e17a8 = type de phase { $text1 } non pris en charge (seulement SUBQ/SUBG/SUBL(M)/IDMX/RKMP(M)/QKTO/SUBI)
+eng__0fc8c0e5ea = impossible d'écrire { $text1 } : la phase { $text2 } est un liquide ionique SUBI, que l'export ne prend pas en charge
+eng__eac5b97e47 = la phase { $text1 } présente un mélange ternaire ou quaternaire, que l'export ne prend pas encore en charge
+eng__278597a53d = un paramètre d'interaction avec un terme non polynomial est hors du sous-ensemble v1
+eng__5e159e6473 = vis3d : niveaux de température espacés de { $num1 } K; { $num2 } K au plus est permis (augmentez n_temps)
+eng__df1e1bf093 = ternaire avec un nombre de paramètres autre que 1 ou 3, ou quaternaire avec plus de 1
+eng__f74cd91862 = terme SUBI de trois cations avec une espèce neutre, que le modèle n'autorise pas
+eng__15472ee55d = la composition de l'espèce { $text1 } dépasse les { $int2 } caractères du moteur XTDB
+eng__e759bcb498 = un type PARAMETER qui modifie l'énergie de Gibbs est hors du sous-ensemble v1
+eng__ec2b685f65 = terme SUBI de deux cations avec une espèce neutre, que le modèle n'autorise pas
+eng__66fb0b8836 = un terme d'excès désigne à la fois un cation additionnel et un anion additionnel
+eng__92ac37fdd2 = phase { $text1 } : le terme d'excès { $char2 } entre { $text3 } et { $text4 } { $text5 }, donc son énergie n'est pas calculée
+eng__bad2d23cbe = un composé annoté avec une valeur autre que 1 (= COMPOUND PHASE = x)
+eng__e2d34c354b = un terme réciproque (R) désigne un cation sans anion, ou l'inverse
+eng__20688084d9 = vis3d : le liquide n'a pas pu être équilibré à x2 = { $num1 }, x3 = { $num2 }, T = { $num3 } K
+eng__7b1e61b7bf = le paramètre { $text1 }({ $text2 },{ $text3 }) dépasse les { $int4 } caractères que contient un descripteur TDB
+eng__16cf9291e7 = interaction magnétique de plus de deux constituants sur un sous-réseau
+eng__80abb1bee1 = R = { $num1 }, réglage de la constante des gaz parfaits, qui remplace le R propre à cette base de données, { $num2 } ({ $text3 })
+eng__a5185f317d = le constituant { $text1 } de { $text2 } compte { $num3 } atomes dans la source mais { $num4 } comme espèce TDB
+eng__1733c6bae3 = le fichier indique R = { $num1 }; une valeur indiquée ne peut pas être déclarée autrement
+eng__58644ec5c9 = vis3d : { $text1 } n'a pas d'énergie de Gibbs finie à l'extrémité de sa ligne, T = { $num2 } K
+eng__f2d64364d0 = la phase stœchiométrique { $text1 } a { $int2 } éléments; le moteur XTDB en lit 1 à 8
+eng__0e86bcd93c = TPfun { $text1 } utilise { $text2 }, que TDB et ChemSage .dat ne peuvent pas contenir; .xtdb le peut
+eng__8f31f099ab = utilise un code d'excès autre que Q, G ou R, ce qui n'est pas pris en charge
+eng__578d74c0a0 = la phase { $text1 } est une phase ChemSage { $text2 }, que l'export ne prend pas encore en charge
+eng__5bfe1fd769 = espèce QKTO dans plus d'un groupe (la forme de Toop n'est pas lue)
+eng__b3b84eafde = les enregistrements SUBI donnent à un constituant une quantité négative d'un élément
+eng__f93e5e75a8 = une interaction sur deux sous-réseaux à la fois est hors du sous-ensemble v1
+eng__9780306885 = vis3d : la phase { $int1 } n'est pas un liquide MQMQA à trois cations et un seul anion
+eng__cddd975641 = vis3d : le composé { $text1 } n'a pas de cation ou pas d'énergie de Gibbs finie à { $num2 } K
+eng__eed55f8686 = le produit de deux fonctions non constantes est hors du sous-ensemble v1
+eng__903482c4dc = l'interaction { $text1 } de { $text2 } dépasse les { $int3 } caractères du moteur XTDB
+eng__7b2fc5438d = { $text1 } { $text2 } dépasse les { $int3 } caractères d'un champ de nom ChemSage
+eng__cfd6af5ef0 = le pôle pur { $text1 } de { $text2 } dépasse les { $int3 } caractères du moteur XTDB
+eng__871a014a4e = { $text1 } utilise { $text2 }, que TDB et ChemSage .dat ne peuvent pas contenir; .xtdb le peut
+eng__a58b6bb689 = vis3d : le liquide { $text1 } désigne un élément absent de la base de données
+eng__caf2ac2722 = phase { $text1 } : le constituant { $text2 } n'est ni un élément ni une espèce déclarée
+eng__376218f9d8 = constituant du second sous-réseau SUBI à charge positive
+eng__44363e8a2c = l'ion { $text1 } de { $text2 }, charge comprise, dépasse { $int3 } caractères
+eng__4846fa8a25 = la puissance d'une fonction non constante est hors du sous-ensemble v1
+eng__9f518d8dd7 = le liquide ionique à deux sous-réseaux (:Y) est hors du sous-ensemble v1
+eng__dae54c2add = LN d'autre chose que T ou un nombre est hors du sous-ensemble v1
+eng__0125bd9aa4 = phase magnétique sans terme constant dans la base d'excès
+eng__1418a6834d = vis3d : le liquidus à x2 = { $num1 }, x3 = { $num2 } se situe sous t_lo = { $num3 } K
+eng__164959a9bb = vis3d : le liquidus à x2 = { $num1 }, x3 = { $num2 } se situe au-dessus de t_hi = { $num3 } K
+eng__1ceac0377e = le modèle { $text1 } de la phase { $text2 }, que le moteur de calcul n'évalue pas
+eng__244539719f = espèce QKTO avec un nombre d'équivalents par particule autre que un
+eng__42e87d17ae = vis3d : la phase CEF { $text1 } ne contient aucun cation à une extrémité de sa ligne
+eng__50f961b43e = phase { $text1 } : les enregistrements de paires donnent à l'ion { $text2 } une quantité négative de { $text3 }
+eng__5ff371e4e0 = chaque sous-réseau doit apparaître une fois dans un paramètre d'excès
+eng__9ab526efeb = phase SUBI sans Va dont le cation n'est pas un ion monoatomique
+eng__a56c6e62a0 = phase magnétique avec une base d'excès de plus de six termes
+eng__b3a3658578 = vis3d : les limites de phases à { $num1 } K stagnent à un déplacement des conodes de { $num2 }
+eng__c72290114c = un paramètre d'interaction par morceaux est hors du sous-ensemble v1
+eng__c2f07e88ff = gem : aucune combinaison de phases n'atteint cette composition globale
+eng__3d09d736b6 = réels de pré-type non nuls sur la ligne d'espèce non pris en charge
+eng__b357c146d5 = terme d'excès SUBI sans cation, ou avec des cations seulement
+eng__d2544335fd = une interaction à trois constituants est hors du sous-ensemble v1
+eng__113495b16e = phase SUBI avec un nombre de constituants invraisemblable
+eng__468fb43180 = une phase :Q doit avoir deux sous-réseaux (cations : anions)
+eng__5fe7977191 = l'élément { $text1 } n'est pas un nom d'élément TDB d'une ou deux lettres
+eng__7d03493d35 = terme réciproque avec plus d'une paire sur un sous-réseau
+eng__f50b5ba1f2 = l'attribut { $text1 } d'une balise { $text2 }, { $text3 }..., dépasse { $int4 } caractères
+eng__207b948274 = vis3d : { $text1 } contient un élément hors du système du liquide
+eng__278cd8e327 = vis3d : lattice_n hors limites ou relative différent de 0 ou 1
+eng__8ee2cc8212 = interaction magnétique RKMPM d'un nombre d'espèces autre que deux
+eng__96d5042303 = cation :Q sans charge déclarée (SPECIES .../+n)
+eng__aa7da4b220 = plus de quatre constituants en mélange sur un sous-réseau
+eng__be6c2b1fc2 = terme réciproque SUBI de deux cations et deux espèces neutres
+eng__2c925d875f = vis3d : le liquide { $text1 } nécessite trois éléments cationiques distincts
+eng__2d93f151a6 = Non indiqué dans le fichier; valeur { $num1 } utilisée, selon la convention des { $text2 }
+eng__2fd5bae9be = plus de { $int1 } paramètres, la taille de table du moteur XTDB
+eng__3168477d4b = le constituant { $text1 } de { $text2 } est nommé avec la charge { $num3 } mais porte { $num4 }
+eng__460d769d7d = la puissance d'une fonction n'est pas finie (diviseur nul?)
+eng__5c3eb98949 = le paramètre { $text1 } { $text2 }, que le moteur de calcul n'évalue pas
+eng__62bd10a72c = le produit de trois fonctions est hors du sous-ensemble v1
+eng__6bf74087e9 = anion :Q sans charge déclarée (SPECIES .../-n)
+eng__a34fc3a193 = terme ternaire SUBI avec un nombre de paramètres autre que 1 ou 3
+eng__a4243329df = le modèle de phase ordre-désordre est hors du sous-ensemble v1
+eng__bb71fb82e9 = la phase { $int1 } ne peut pas être restreinte aux éléments présents
+eng__db2a30bceb = phase magnétique avec un facteur antiferromagnétique nul
+eng__f7f801bcfb = vis3d : l'étiquette d'assemblage { $text1 } dépasse { $int2 } caractères
+eng__0a309c2568 = un paramètre magnétique de { $text1 } sur un pôle pur sans G
+eng__1ce046fa10 = seules les options de données d'énergie de Gibbs (1-6) sont prises en charge
+eng__375207aa8f = vis3d : { $text1 } n'a pas d'énergie de Gibbs finie à y = { $num2 }, T = { $num3 } K
+eng__3edde884d9 = plus de { $int1 } fonctions, la taille de table du moteur XTDB
+eng__b9db9e18e4 = impossible de déterminer la composition du constituant { $text1 } de { $text2 }
+eng__c458cafcbe = terme d'excès SUBI avec un nombre de constituants autre que 3 ou 4
+eng__daed736266 = un tableau de constituants de { $text1 } dépasse { $int2 } caractères
+eng__184fe0ba59 = { $text1 } : ses deux sous-réseaux de mélange contiennent des paires différentes
+eng__9cb76c8af8 = vis3d : aucun liquide MQMQA à trois cations et un seul anion
+eng__c8b4c9aaca = un terme d'excès SUBI désigne un constituant hors limites
+eng__cecf13d341 = constituant de mélange cationique additionnel hors limites
+eng__0526057087 = interaction RKMP d'un nombre d'espèces autre que 2, 3 ou 4
+eng__e02e5555c9 = la phase { $text1 } a { $int2 } sous-réseaux; le moteur XTDB en lit 8
+eng__ea8337d5b6 = vis3d : le liquide { $text1 } nécessite trois cations et un anion
+eng__ef3c1349b2 = paramètres magnétiques de la phase stœchiométrique { $text1 }
+eng__1c891edd75 = type PARAMETER { $text1 }, que Hephaestus ne lit pas
+eng__2fedce66f3 = plus d'éléments ou de phases que les { $int1 } du moteur XTDB
+eng__34d353e6a4 = le pôle pur { $text1 } de { $text2 } est relu à { $num3 } au lieu de { $num4 } à { $num5 } K
+eng__5d8e28e4bc = terme d'excès avec mélange sur plus de deux sous-réseaux
+eng__5ec9dd6799 = une fonction multipliée par une puissance de T est hors du sous-ensemble v1
+eng__e49e57205c = plus de 15 définitions distinctes de type magnétique
+eng__eb6046af57 = les options de volume molaire constant ne sont pas prises en charge
+eng__f3567c1705 = le tableau de paramètres ne correspond pas au nombre de sous-réseaux
+eng__4fbf1c1cf9 = l'espèce { $text1 } nécessiterait deux compositions différentes
+eng__b96e0d61e7 = gem : { $num1 } de la composition globale n'est attribué à aucune phase
+eng__da051eb7c1 = terme QKTO avec une puissance négative ou invraisemblable
+eng__864ef351f1 = l'enregistrement magnétique ChemSage (Tc, moment) de { $text1 }
+eng__d1712595d3 = une interaction RKMP désigne une espèce hors limites
+eng__fee16c5874 = { $text1 } a le code d'excès { $char2 }, que uTDB ne définit pas
+eng__00260a9b78 = terme réciproque avec plus d'un paramètre
+eng__20f59f58be = vis3d : le liquidus nécessite au moins un solide
+eng__2ee8a9d94b = la fonction { $text1 } est utilisée mais ne peut pas être évaluée ({ $text2 })
+eng__40d6c362af = un enregistrement SUBI désigne un constituant hors limites
+eng__5b73f61b90 = plus de 8 constituants sur un sous-réseau de { $text1 }
+eng__b26191c8cc = type de mélange d'excès non pris en charge dans une phase SUBL
+eng__da2730f5bf = une paire MQ désigne un constituant absent de la phase
+eng__e8d002b92e = force motrice : la phase { $int1 } n'a pas pu être évaluée
+eng__0cf90e9d5c = TDB : fonction { $text1 } référencée mais jamais définie
+eng__62c6790d2b = ligne { $int1 } : la phase SUBI { $text2 } n'a pas d'enregistrement pour { $text3 } avec { $text4 }
+eng__65c8cabdf2 = impossible de déterminer la composition de la paire { $text1 } dans { $text2 }
+eng__b75217a10f = la fonction d'Einstein de troisième génération GEIN
+eng__d31c85b550 = espèce sans atome dans une phase IDMX/RKMP
+eng__f8588e9742 = désigne son propre anion comme anion additionnel
+eng__04ebc7b08d = paramètre d'excès sans sous-réseau de mélange
+eng__34be5aae66 = un terme d'excès SUBI désigne deux fois un constituant
+eng__415c155e8f = les options de volume molaire P-T ne sont pas prises en charge
+eng__cb609722a8 = la division par une somme est hors du sous-ensemble v1
+eng__d92f6c3cbd = phase SUBI avec un nombre de sous-réseaux autre que deux
+eng__edfca78b1d = { $text1 } (suspendez la phase pour calculer sans elle)
+eng__8ccfec5528 = vis3d : aucune facette de l'enveloppe ne couvre un point de sondage à { $num1 } K
+eng__1449bd6ca8 = l'espèce { $text1 } est listée avec deux compositions
+eng__1cfa2e9bd6 = le constituant { $text1 } de { $text2 } n'est pas un nom TDB valide
+eng__3f59a89d44 = vis3d : aucune facette de l'enveloppe ne couvre x2 = { $num1 }, x3 = { $num2 }
+eng__5020d7f352 = une instruction de paire MQ nécessite un cation et un anion
+eng__7815269b54 = phase SUBI avec deux enregistrements pour une même paire
+eng__84c15f6db1 = des plages de température à l'intérieur du paramètre { $text1 }
+eng__8ba3f811e2 = vis3d : { $text1 } n'a pas d'énergie de Gibbs finie à { $num2 } K
+eng__8f247e2dbb = cation SUBI dont la charge n'est pas positive
+eng__99299b7cb8 = MQZ désigne un constituant absent de la phase
+eng__9dfd16afeb = paramètre MQ sans tableau de constituants
+eng__acb9ac3aa4 = MQX désigne un constituant absent de la phase
+eng__fd5c222eb2 = plus de 8 plages de température dans TPfun { $text1 }
+eng__1670324a4f = la puissance d'une somme est hors du sous-ensemble v1
+eng__27189f4132 = interaction magnétique RKMPM hors limites
+eng__2e3bbfc457 = vis3d : plus d'un liquide MQMQA désigné
+eng__901a28fdc6 = les chaînes de remplacement de groupes chimiques de { $text1 }
+eng__9d92469af9 = nombre, T, fonction ou '(' attendu
+eng__b435f233ee = vis3d : composition hors du triangle
+eng__0a4d16d6eb = terme QKTO d'un nombre d'espèces autre que 2 ou 3
+eng__19461c2b55 = { $text1 }R# dans ses expressions est la valeur intégrée { $num2 }
+eng__4e6f0a1cdc = la phase { $text1 } est absente de la relecture TDB
+eng__657125cf09 = impossible de déterminer la composition de { $text1 } dans { $text2 }
+eng__7fe4690cf7 = impossible de lire l'expression de TPfun { $text1 } : { $text2 }
+eng__aaa475c815 = paire de phase :Q sans paramètre MQG
+eng__bf858bc4ed = phase SUBI sans enregistrement ou avec trop d'enregistrements
+eng__c9d3c6ca5a = le nom de phase { $text1 } ne peut pas être un Id de phase XTDB
+eng__f2a96307dd = un terme QKTO désigne une espèce hors limites
+eng__0430ae35f8 = gem : échec de l'affinage des potentiels chimiques
+eng__1d7909161d = puissance fractionnaire d'un nombre négatif
+eng__40d7ee249a = le constituant n'est pas une espèce déclarée
+eng__5a03566c04 = PARAMETER sans tableau de constituants
+eng__86406989bc = l'élément « { $text1 } » ne peut pas être un jeton ChemSage
+eng__a0beecc1ef = indice de constituant d'excès hors limites
+eng__6c11666f39 = une espèce utilise un élément non déclaré
+eng__867869bb31 = déduit des constantes de ce fichier
+eng__af75f27b99 = un attribut { $text1 } de plus de { $int2 } caractères
+eng__0d2492b86d = cation ternaire MQX absent de la phase
+eng__1fa784772d = un terme { $text1 }(...) est hors du sous-ensemble v1
+eng__2c84ffcfa7 = terme d'excès SUBI sans paramètre
+eng__48cc560ed5 = MQZ nécessite quatre nombres de coordination
+eng__514937974e = CONSTITUENT pour une phase non déclarée
+eng__86f32a5f8b = interaction RKMP sans paramètre
+eng__8f3961d7b5 = sous-réseau vide dans le tableau de paramètres
+eng__af4f0e4975 = le nom de phase { $text1 } n'est pas un nom TDB valide
+eng__b98c4dc569 = LN d'un nombre non positif
+eng__d58459b066 = vis3d : échec de l'enveloppe inférieure ({ $int1 } échantillons)
+eng__f75ea8fdd5 = phase de solution sans paramètre G
+eng__325594822d = gem : quantité négative ou non finie
+eng__421186ba6a = la phase stœchiométrique { $text1 } n'a pas d'atome
+eng__8edd9bd837 = sa fonction TPfun R n'est pas un nombre unique
+eng__9e52b9529a = trop d'intervalles après développement
+eng__211290da10 = espèce à plus de 8 éléments
+eng__6ffc930f51 = phase :Q avec un sous-réseau vide
+eng__b1c75ceac2 = tableau de constituants dans l'Id de paramètre
+eng__cf1732b51c = déclaré par vous pour cette base de données
+eng__2a9319a0b1 = MQX nécessite quatre noms de constituants
+eng__856ad464db = MQZ nécessite quatre noms de constituants
+eng__bb5bb66643 = sa FUNCTION R n'est pas une constante
+eng__ddbb0789b7 = impossible de lire l'expression de { $text1 } : { $text2 }
+eng__fb20358695 = ce n'est pas un fichier XTDB (<XTDB manquant)
+eng__fb5ee0bc15 = nombre de phases de solution invraisemblable
+eng__42dee2f38a = limite inférieure de température manquante
+eng__7869bc4a78 = sous-réseau sans constituant
+eng__7dc05be602 = enregistrement magnétique dans une phase SUBI
+eng__d183747d74 = interaction magnétique réciproque
+eng__d306410983 = un terme QKTO désigne deux fois une espèce
+eng__eb8b9750e1 = vis3d : { $text1 } est une seconde phase MQMQA
+eng__ebba6a6752 = le moteur ne traite que les systèmes à 3 cations
+eng__3ee8d2b3e2 = phase SUBL sans sous-réseau
+eng__5c9c01e83c = { $text1 } « { $text2 } » ne peut pas être un jeton ChemSage
+eng__5da21b2ad1 = PHASE sans nombre de sous-réseaux
+eng__6210522dee = trop d'intervalles de température
+eng__6b36aa000e = phase avec un sous-réseau vide
+eng__b81a0e3e11 = nombre de termes additionnels négatif
+eng__c128fcfd5c = trop de termes après développement
+eng__db25aca2fe = espèce avec trop d'éléments
+eng__e16dcf4d14 = référence à une fonction vide
+eng__0c7c894809 = trop de bornes d'intervalle
+eng__3e5850f06b = vis3d : lattice_n hors limites
+eng__6c6ebc3570 = { $text1 } à la fin de l'expression
+eng__7be1879aab = texte inattendu dans l'expression
+eng__822ebff008 = phase SUBI avec deux lacunes
+eng__b33b1e8e56 = trop de termes dans un segment
+eng__ca38c0391b = gem : échec du programme linéaire ({ $int1 })
+eng__f4c5dee33b = exposant qui n'est pas un nombre
+eng__2dca8b7a26 = choix { $int1 } de la constante des gaz parfaits inconnu
+eng__3b8764e186 = la configuration { $text1 } de la phase { $text2 }
+eng__4dadbd2be7 = nombre de sous-réseaux non pris en charge
+eng__638876184a = un paramètre est défini deux fois
+eng__70fc98744d = expression trop profondément imbriquée
+eng__87b5de5468 = phase { $text1 } : trop de sous-réseaux
+eng__0aa927fb3a = limite inférieure de température invalide
+eng__42eee8cff9 = pôle pur sans intervalle
+eng__56bf54076d = référence imbriquée non résolue
+eng__6c50e95710 = gem : composition globale vide
+eng__744e2b863c = plus de 8 sous-réseaux dans { $text1 }
+eng__8f88bcf3d7 = limite supérieure de température invalide
+eng__a5ba4e5961 = CONSTITUENT sans phase
+eng__c405df33f2 = la phase { $text1 } a changé de structure dans TDB
+eng__c462fe0c48 = référence circulaire entre fonctions
+eng__8246e09139 = PHASE sans code de modèle
+eng__998138bff3 = plus de { $int1 } fonctions TPfun
+eng__9be878e7cd = gem : plus de 64 éléments
+eng__022fd0436e = stœchiométrie d'espèce invalide
+eng__21a8c63e9f = nombre d'éléments invraisemblable
+eng__5e3f841a37 = nombre de paires/quadruplets invalide
+eng__63835c68fc = ses constantes divergent ({ $text1 })
+eng__6635ae0db6 = vis3d : plus de { $int1 } échantillons
+eng__c345e035e1 = vis3d : { $int1 } phases, place pour { $int2 }
+eng__c53b33d568 = un Id de paramètre non analysé { $text1 }
+eng__d8c5fd14c6 = la pression doit être positive
+eng__dcfeb1fa0b = aucun cation dans la composition
+eng__579511f39d = vis3d : arguments invalides
+eng__f2b137e8ae = ses constantes divergent (
+eng__7705b7c6f1 = FUNCTION sans nom
+eng__d515940b3a = nombre d'ordres RK négatif
+eng__07c28c62bc = non indiqué dans le fichier
+eng__6af60917e2 = fin de fichier inattendue
+eng__73d369db40 = ELEMENT sans nom
+eng__b9fc4dc91d = vis3d : aucune phase nommée { $text1 }
+eng__d69c29b19f = trop de paramètres MQ
+eng__177ac2188f = trop de constituants
+eng__26a2e622f1 = plus de { $int1 } références
+eng__513c33f710 = aucune espèce NASA trouvée
+eng__5153801bbb = vis3d : aucun maillage de sortie
+eng__727ec3a2a8 = aucune phase liquide MQMQA
+eng__7fe877f0c3 = échec du calcul d'équilibre ({ $int1 })
+eng__8a8207ac03 = plus de 512 espèces
+eng__93c1148626 = nombre de termes d'excès invalide
+eng__9f5771f695 = plus de { $int1 } paramètres
+eng__fa8b636eef = phase dans l'Id de paramètre
+eng__486bdf1c6a = vis3d : mémoire insuffisante
+eng__aa5fd2db85 = PHASE sans nom
+eng__ae457355a5 = nombre de termes de Gibbs invalide
+eng__eec11b8a5b = constantes MQ manquantes
+eng__f53c764214 = trop de sous-réseaux
+eng__14ff66169e = plus de { $int1 } éléments
+eng__29c66083e9 = entier attendu
+eng__324d9fae78 = puissance non finie
+eng__62be15bdc4 = taille de sous-réseau invalide
+eng__65fe22005b = trop de paramètres
+eng__e76f5194ac = lu dans ce fichier
+eng__29fa238df1 = rapport de sites manquant
+eng__326ece6da3 = trop de fonctions
+eng__45465c540d = plus de { $int1 } espèces
+eng__6c0c7bbb2c = gem : arguments invalides
+eng__530d00397e = plus de { $int1 } phases
+eng__5ddfa0ce56 = nombre attendu
+eng__bc957a8afa = trop d'éléments
+eng__3658877899 = division par zéro
+eng__75d30c9468 = trop d'espèces
+eng__9cd9093381 = trop de phases
+eng__1ec9a0f4e7 = vis3d : aucune enveloppe
+eng__7fc5441f4d = nom ou nombre
+eng__1105c0cc10 = nom de fonction
+eng__613bb09ea4 = données de gaz NASA
+eng__6bf5c220c0 = mémoire insuffisante
+eng__ff4d251a6d = base de données nulle
+eng__1fed653b0e = nom d'espèce
+eng__9c70b91f17 = impossible d'ouvrir { $text1 }
+eng__6e8c98cfcc = ligne TDB { $int1 } : { $text2 }
+eng__7dc4b38c72 = fichiers .xtdb
+eng__873f6d3646 = fichiers .utdb
+eng__a75901e329 = échec du positionnement dans le fichier
+eng__dc45d00dd8 = échec de la lecture de la position dans le fichier
+eng__4be904e104 = nombre invalide
+eng__8382ffd258 = fichiers .tdb
+eng__96899f2f35 = fichiers .dat
+eng__fdaac1877b = entrée nulle
+eng__7d9ed55c56 = ligne { $int1 } : { $text2 }
+eng__118fc46c3d = R = { $num1 }, { $text2 }
+
+## Library catalogue (ids and English in en.ftl)
+
+cat__5af762ef65 = CaO-FeO-MgO-Al2O3-SiO2 à saturation en fer : la famille des laitiers de haut fourneau et d'aciérie, avec le spinelle, la mélilite et les aluminosilicates. Son liquide présente encore une démixtion dans une partie du domaine basique.
+cat__8ac4d04ecc = Fe-C, le système de base de l'acier : liquide, ferrite, austénite, cémentite et graphite, avec l'ordre magnétique dans la ferrite et l'austénite.
+cat__42de44ffd1 = Le sel caloporteur MgCl2-KCl-NaCl pour le solaire thermodynamique à concentration et les réacteurs à sels fondus, assemblé à partir de ses trois binaires.
+cat__56f624c017 = Bain liquide CaO-Al2O3-SiO2 anhydre avec ses silicates, aluminates et aluminosilicates de calcium, la base des laitiers de haut fourneau et de poche.
+cat__b810edd267 = CaO-FeO-MgO-SiO2 : le laitier basique ferrifère avec l'olivine, les pyroxènes, la magnésiowüstite et les silicates de calcium.
+cat__73f0970545 = NaCl-KCl : un liquidus à minimum au-dessus de la solution solide continue (Na,K)Cl, avec son solvus à basse température.
+cat__bca8affc1b = Métal liquide à base de gallium pour le refroidissement et l'électronique flexible, et la base de l'évaluation Ga-In-Sn-Sb.
+cat__216d9da606 = Métal liquide Ga-In-Sn avec de l'antimoine, pour la croissance de cristaux semi-conducteurs (Ga,In)Sb à partir de bains à bas point de fusion.
+cat__2448c94f45 = Bain liquide FeO-MgO-SiO2 avec ses phases solides, évalué à partir de la littérature ouverte avec le liquide MQMQA.
+cat__03d218f2a1 = Données de composés purs pour les chlorures métalliques, briques de base des flux salins et des électrolytes.
+cat__0e02ff936a = Sel fondu NaCl-MgCl2 avec ses solides, un côté du ternaire caloporteur MgCl2-KCl-NaCl.
+cat__0d214ce463 = FeO-Al2O3 saturé en fer : liquide oxyde, wüstite, spinelle hercynite, corindon et fer.
+cat__18f63112ce = CaO-MgO : liquide oxyde et la solution solide chaux-périclase avec sa lacune de miscibilité.
+cat__19d8d8f11d = Sel de nitrates utilisé comme caloporteur et pour le stockage thermique dans le solaire thermodynamique à concentration.
+cat__56f0368393 = Fe-O : wüstite, magnétite, hématite, le liquide oxyde Fe2+/Fe3+, le fer et l'oxygène gazeux.
+cat__b6e3e6a436 = Sel fondu LiCl-KCl, l'électrolyte utilisé en pyrotraitement et dans les piles thermiques.
+cat__cf31f2a19c = Alliage Al-Zn sous un flux salin NaCl-KCl-MgCl2, alliage et sel dans un seul .utdb unifié.
+cat__79dded5d7f = Bain liquide de silicate de sodium, la base du verre sodocalcique et un fondant dans les laitiers.
+cat__327d1f3403 = CaO-FeO saturé en fer : liquide oxyde, la solution solide chaux-wüstite et le fer.
+cat__0d97751dd6 = KCl-MgCl2, le binaire de stockage du solaire à concentration, avec le sel double KMgCl3.
+cat__13849563d2 = Données de composés purs pour les oxydes réfractaires qui garnissent les fours et les poches.
+cat__5aea8173a9 = Données de composés purs pour les silicates qui cristallisent à partir des laitiers et des magmas.
+cat__96f7f99900 = Données de référence pour Na2O, K2O et Li2O, les oxydes fondants du verre et des laitiers.
+cat__c666b72249 = MgO-Al2O3 : liquide oxyde, solutions solides de périclase et de spinelle, corindon.
+cat__05d4e561c3 = Sel fluoré utilisé comme caloporteur et support du combustible dans les réacteurs à sels fondus.
+cat__eaf05c0905 = paramètres binaires dont la référence de source n'est pas définie dans le fichier : { $num1 } sur { $num2 }
+cat__2d24efdbc9 = Données de composés purs pour les sulfures métalliques, briques de base des mattes.
+cat__7ce78052fb = paramètres binaires issus d'articles non vérifiables : { $num1 } sur { $num2 }
+cat__ec281594f2 = Al-C avec des données unaires de troisième génération (modèle d'Einstein), au format .xtdb.
+cat__27f7293cd4 = Données de référence standard des éléments, sur lesquelles repose toute base de données.
+cat__0aa7b1c272 = Données de référence de la phase gazeuse pour les calculs de vapeur et d'atmosphère.
+cat__56fe78cfca = Alliage Al-Zn avec le sel fondu LiCl-KCl dans un seul .utdb unifié.
+cat__d0e89c5dc4 = Électrolyte de carbonates fondus pour les piles à combustible et le captage du carbone.
+cat__772173616c = Cuivre-oxygène, utile pour l'affinage du cuivre et les couches d'oxyde.
+cat__2246fc4984 = Acier Fe-C avec un laitier FeO-MgO-SiO2 dans un seul .utdb unifié.
+cat__8a9f340809 = l'article d'évaluation n'a pas d'enregistrement DOI permettant de le vérifier
+cat__45df4ca628 = l'enregistrement DOI de l'évaluation ne correspond pas à la citation
+cat__5cce7d04fb = pycalphad ne peut pas lire ce fichier, il n'a donc pas été comparé
+cat__fa94bff0a9 = pycalphad lit ce fichier différemment (jusqu'à { $num1 } J/mol)
+cat__1209bf70fa = paramètres binaires issus de bases de données compilées : { $num1 } sur { $num2 }
+cat__0102306918 = paramètres binaires de source inconnue : { $num1 } sur { $num2 }
+cat__4eeefd579a = paramètres binaires issus d'ajustements ultérieurs : { $num1 } sur { $num2 }
+cat__054ab8ae95 = paramètres binaires issus de travaux non publiés : { $num1 } sur { $num2 }
+cat__841239b563 = Le système de brasure Pb-Sn au format .xtdb classique.
+cat__47062998e2 = Phases de l'alliage Al-Zn au format .tdb de Thermo-Calc.
+cat__37c9b69a7c = l'évaluation n'est pas un article de revue
+cat__416cb7dbd5 = l'évaluation est un travail non publié
+cat__2070a25aa9 = Laitier à cinq oxydes saturé en fer
+cat__94d16514fd = Base de données de sels NaCl-KCl-MgCl2
+cat__b0f0f06ee1 = Base de données de laitiers CaO-Al2O3-SiO2
+cat__6a5d75ca9c = Démonstration : recyclage de l'aluminium
+cat__6069beac66 = Al-C (troisième génération)
+cat__85af23762d = NaNO3-KNO3 (sel solaire)
+cat__46367c66b5 = Laitier CaO-FeO-MgO-SiO2
+cat__b79cdb54e3 = Fe-O avec fer ferrique
+cat__4acc67ee9b = aucune évaluation indiquée
+cat__4c0640f1d8 = Côté FeO-Al2O3 des laitiers
+cat__52f8161515 = Base de données ouverte de l'acier
+cat__b716068b51 = Côté MgO-Al2O3 des laitiers
+cat__cc9b76363f = Démonstration : alliage et sel
+cat__e475786a54 = Base de données ouverte des alliages
+cat__9addcacb52 = Base de données ouverte des laitiers
+cat__f9a0716c69 = Base de données ouverte des sels
+cat__5bda4c0ee1 = Oxydes réfractaires
+cat__6f51d21b52 = Côté CaO-MgO des laitiers
+cat__91d37e1692 = Minéraux silicatés
+cat__a73fef8889 = Côté CaO-FeO des laitiers
+cat__176c64c028 = Démonstration : aciérie
+cat__2f1263686f = Sel NaCl-MgCl2
+cat__bad0a9e98a = Pb-Sn (classique)
+cat__07dd8e984c = Éléments (SER)
+cat__237de2ec98 = Sel KCl-MgCl2
+cat__3f1ce27de0 = Sel NaCl-KCl
+cat__a46d011b3b = Oxydes alcalins
+cat__dcd7b8ec75 = Espèces gazeuses
+cat__86876fcb92 = Chlorures
+cat__f41fbe7b13 = Sulfures

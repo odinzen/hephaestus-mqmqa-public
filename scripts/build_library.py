@@ -13,7 +13,7 @@ can move.
 
 Stages and counts come from the snapshot; titles, blurbs and shelves come from the shelf list.
 The page shows titles and blurbs in the interface language: after changing one, run
-scripts/build_catalog_msgs.py and add its French and German to web/i18n (tests/test_web_i18n.py
+scripts/build_catalog_msgs.py and add its French and German to web/i18n/fr.ftl and de.ftl (tests/test_web_i18n.py
 lists what is missing).
 The build refuses, rather than guesses, whenever something could put a private system on a
 public page: a proprietary classification, an unlisted public system, or a shelf entry the
